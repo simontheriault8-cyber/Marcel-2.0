@@ -181,12 +181,14 @@ export class JobDatabaseService {
     const raw = this.sipStatus()[padded] || {};
     const pfor = raw["PFOR"];
     if (!pfor) return null;
+    const norm = (val: any): "o" | "f" => (val === "limité" ? "o" : val);
     if (typeof pfor === "string") {
-      return { admission: pfor as any, traitement: pfor as any };
+      const normalized = norm(pfor);
+      return { admission: normalized, traitement: normalized };
     }
     return {
-      admission: pfor.admission || "o",
-      traitement: pfor.traitement || "o",
+      admission: norm(pfor.admission || "o"),
+      traitement: norm(pfor.traitement || "o"),
     };
   }
 
@@ -338,14 +340,15 @@ export class JobDatabaseService {
   getJobPrograms(jobId: string, phase?: 'admission' | 'traitement' | 'both'): Record<string, string> {
     const raw = this.sipStatus()[jobId] || {};
     const targetPhase = phase || this.sipPhase();
+    const norm = (s: any): string => (s === 'limité' ? 'o' : s);
     const result: Record<string, string> = {};
     for (const [prog, val] of Object.entries(raw)) {
       if (typeof val === 'string') {
-        result[prog] = val;
+        result[prog] = norm(val);
       } else if (val && typeof val === 'object') {
         if (targetPhase === 'both') {
-          const adm = (val as any)['admission'];
-          const trt = (val as any)['traitement'];
+          const adm = norm((val as any)['admission']);
+          const trt = norm((val as any)['traitement']);
           if (adm === 'o' || trt === 'o') {
             result[prog] = 'o';
           } else if (adm === 'f' && trt === 'f') {
@@ -354,7 +357,7 @@ export class JobDatabaseService {
             result[prog] = trt || adm || 'o';
           }
         } else {
-          result[prog] = (val as any)[targetPhase] || (val as any)['admission'] || 'o';
+          result[prog] = norm((val as any)[targetPhase] || (val as any)['admission'] || 'o');
         }
       }
     }

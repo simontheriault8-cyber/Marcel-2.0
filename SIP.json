@@ -1,5 +1,5 @@
 {
-  "date": "23/11/2026",
+  "date": "30/11/2026",
   "programs": {
     "00003": {
       "aucun": {
@@ -239,7 +239,7 @@
         "traitement": "o"
       },
       "PFS-MR": {
-        "admission": "f",
+        "admission": "o",
         "traitement": "o"
       }
     },
@@ -255,11 +255,11 @@
     },
     "00155": {
       "PFS-MR": {
-        "admission": "f",
+        "admission": "o",
         "traitement": "o"
       },
       "Semi-qual": {
-        "admission": "f",
+        "admission": "o",
         "traitement": "o"
       }
     },
@@ -489,8 +489,8 @@
         "traitement": "o"
       },
       "PFOS": {
-        "admission": "f",
-        "traitement": "f"
+        "admission": "o",
+        "traitement": "o"
       },
       "PFOR": {
         "admission": "o",
@@ -502,10 +502,6 @@
         "admission": "f",
         "traitement": "o"
       },
-      "PFOS": {
-        "admission": "f",
-        "traitement": "f"
-      },
       "EDO": {
         "admission": "f",
         "traitement": "o"
@@ -513,8 +509,8 @@
     },
     "00197": {
       "EDO": {
-        "admission": "f",
-        "traitement": "f"
+        "admission": "o",
+        "traitement": "o"
       }
     },
     "00198": {
@@ -523,12 +519,12 @@
         "traitement": "f"
       },
       "PFOS": {
-        "admission": "f",
+        "admission": "o",
         "traitement": "o"
       },
       "EDO": {
-        "admission": "f",
-        "traitement": "f"
+        "admission": "o",
+        "traitement": "o"
       }
     },
     "00203": {
@@ -799,8 +795,8 @@
         "traitement": "o"
       },
       "PFS-MR": {
-        "admission": "f",
-        "traitement": "f"
+        "admission": "o",
+        "traitement": "o"
       }
     },
     "00337": {
@@ -1035,8 +1031,8 @@
         "traitement": "o"
       },
       "PFS-MR": {
-        "admission": "o",
-        "traitement": "o"
+        "admission": "f",
+        "traitement": "f"
       }
     },
     "00386": {
@@ -1225,8 +1221,8 @@
         "traitement": "f"
       },
       "EDO": {
-        "admission": "f",
-        "traitement": "f"
+        "admission": "o",
+        "traitement": "o"
       }
     }
   },
