@@ -9,6 +9,7 @@ export function createSnapshot(this: any): RoleSnapshot {
       allTasks: JSON.parse(JSON.stringify(this.allTasks())),
       selectedTask: this.selectedTask() ? JSON.parse(JSON.stringify(this.selectedTask())) : null,
       selectedRejectionKeys: new Set(this.selectedRejectionKeys()),
+      customReasonNotes: { ...this.customReasonNotes() },
       taskNotCompletedKeys: new Set(this.taskNotCompletedKeys()),
       compliantDocKeys: new Set(this.compliantDocKeys()),
       collapsedGroups: new Set(this.collapsedGroups()),
@@ -122,6 +123,7 @@ export function applySnapshot(this: any, snapshot: RoleSnapshot) {
     this.allTasks.set(snapshot.allTasks);
     this.selectedTask.set(snapshot.selectedTask);
     this.selectedRejectionKeys.set(new Set(snapshot.selectedRejectionKeys));
+    this.customReasonNotes.set({ ...(snapshot.customReasonNotes || {}) });
     this.taskNotCompletedKeys.set(new Set(snapshot.taskNotCompletedKeys));
     this.compliantDocKeys.set(new Set(snapshot.compliantDocKeys));
     this.collapsedGroups.set(new Set(snapshot.collapsedGroups));
@@ -247,6 +249,7 @@ export function createFreshSnapshot(this: any, role: 'recruiter' | 'gestionnaire
       allTasks: this.dataService.getTasks(role),
       selectedTask: null,
       selectedRejectionKeys: new Set(),
+      customReasonNotes: {},
       taskNotCompletedKeys: new Set(),
       compliantDocKeys: new Set(),
       collapsedGroups: new Set(),

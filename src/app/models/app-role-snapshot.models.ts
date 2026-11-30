@@ -51,6 +51,7 @@ export interface RoleSnapshot {
   allTasks: Task[];
   selectedTask: Task | null;
   selectedRejectionKeys: Set<string>;
+  customReasonNotes?: Record<string, string>;
   taskNotCompletedKeys: Set<string>;
   compliantDocKeys: Set<string>;
   collapsedGroups: Set<string>;

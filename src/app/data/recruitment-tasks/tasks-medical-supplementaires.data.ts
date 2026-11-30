@@ -1,4 +1,5 @@
 import { Task } from "./recruitment-tasks.models";
+import { EMAILS_REJECTIONS_FR, EMAILS_REJECTIONS_EN } from "../../i18n/dictionaries/emails-rejections.dict";
 
 export const TASKS_MEDICAL_SUPPLEMENTAIRES: Task[] = [
     {
@@ -90,6 +91,15 @@ export const TASKS_MEDICAL_SUPPLEMENTAIRES: Task[] = [
           nameFr: "Questionnaire médical - DND 4585",
           nameEn: "Medical Questionnaire - DND 4585",
           reasons: [
+            {
+              id: "medq_expire",
+              labelFr: EMAILS_REJECTIONS_FR["medqExpire.label"],
+              labelEn: EMAILS_REJECTIONS_EN["medqExpire.label"],
+              instructionFr: EMAILS_REJECTIONS_FR["medqExpire.instruction"],
+              instructionEn: EMAILS_REJECTIONS_EN["medqExpire.instruction"],
+              logNoteFr: "Questionnaire médical expiré",
+              logNoteEn: "Medical questionnaire expired",
+            },
             {
               id: "medq_inexist",
               labelFr: "Inexistant au dossier",

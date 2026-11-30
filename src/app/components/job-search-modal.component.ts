@@ -63,6 +63,7 @@ export class JobSearchModalComponent {
 
   setTab(tab: ModalTab) {
     this.activeTab.set(tab);
+    this.sharedState.hasOpenedReoTab.set(true);
     if (tab === "pfor") {
       this.sharedState.isPostulantPfor.set(true);
     } else if (tab === "reorientation") {

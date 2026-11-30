@@ -1,4 +1,23 @@
-import { Task } from "./recruitment-tasks.models";
+import { Task, RejectionReason } from "./recruitment-tasks.models";
+import { EMAILS_REJECTIONS_FR, EMAILS_REJECTIONS_EN } from "../../i18n/dictionaries/emails-rejections.dict";
+
+function createNameMismatchReason(
+  id: string,
+  docNameFr: string,
+  docNameEn: string,
+  logNoteFr: string,
+  logNoteEn: string
+): RejectionReason {
+  return {
+    id,
+    labelFr: EMAILS_REJECTIONS_FR["citoyennete.nameMismatchLabel"],
+    labelEn: EMAILS_REJECTIONS_EN["citoyennete.nameMismatchLabel"],
+    instructionFr: EMAILS_REJECTIONS_FR["citoyennete.nameMismatchInstruction"].replace("{docName}", docNameFr),
+    instructionEn: EMAILS_REJECTIONS_EN["citoyennete.nameMismatchInstruction"].replace("{docName}", docNameEn),
+    logNoteFr,
+    logNoteEn,
+  };
+}
 
 export const TASKS_CITOYENNETE: Task[] = [
     {
@@ -71,6 +90,13 @@ export const TASKS_CITOYENNETE: Task[] = [
                 "For the reopening of your file, we will need you to upload the most up-to-date version of this document to your applicant portal.",
               logNoteFr: "Mise à jour du certificat de naissance",
             },
+            createNameMismatchReason(
+              "naiss_nom_mismatch",
+              "certificat de naissance",
+              "birth certificate",
+              "Le nom sur le certificat de naissance ne correspond pas au nom au dossier",
+              "Name on birth certificate does not match name on file"
+            ),
           ],
         },
         {
@@ -133,6 +159,13 @@ export const TASKS_CITOYENNETE: Task[] = [
                 "For the reopening of your file, we will need you to upload the most up-to-date version of this document to your applicant portal.",
               logNoteFr: "Mise à jour du certificat de citoyenneté",
             },
+            createNameMismatchReason(
+              "cit_nom_mismatch",
+              "certificat de citoyenneté",
+              "citizenship certificate",
+              "Le nom sur le certificat de citoyenneté ne correspond pas au nom au dossier",
+              "Name on citizenship certificate does not match name on file"
+            ),
           ],
         },
         {
@@ -179,6 +212,13 @@ export const TASKS_CITOYENNETE: Task[] = [
                 "For the reopening of your file, we will need you to upload the most up-to-date version of this document to your applicant portal.",
               logNoteFr: "Mise à jour de la carte de citoyenneté",
             },
+            createNameMismatchReason(
+              "cc_nom_mismatch",
+              "carte de citoyenneté",
+              "citizenship card",
+              "Le nom sur la carte de citoyenneté ne correspond pas au nom au dossier",
+              "Name on citizenship card does not match name on file"
+            ),
           ],
         },
         {
@@ -235,6 +275,13 @@ export const TASKS_CITOYENNETE: Task[] = [
                 "For the reopening of your file, we will need you to upload the most up-to-date version of this document to your applicant portal.",
               logNoteFr: "Mise à jour de la carte de résident permanent",
             },
+            createNameMismatchReason(
+              "pr_nom_mismatch",
+              "carte de résident permanent",
+              "permanent resident card",
+              "Le nom sur la carte de résident permanent ne correspond pas au nom au dossier",
+              "Name on permanent resident card does not match name on file"
+            ),
           ],
         },
         {

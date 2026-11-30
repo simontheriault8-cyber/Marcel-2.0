@@ -1,5 +1,16 @@
 import { AppLang, TranslationService } from "../../i18n";
 
+export function getPortalInactiveNotice(lang: 'fr' | 'en', isHtml: boolean): string {
+  const frText = "Le portail du postulant est actuellement inactif et inaccessible, donc, si vous avez des tâches à compléter qui requièrent que vous fournissiez un document quelconque, veuillez les fournir en pièce jointe dans un courriel en réponse à ce présent courriel. Si vos tâches à compléter requièrent de remplir un formulaire sur le portail du postulant, alors nous sommes désolés du délai occasionné, mais vous devrez attendre la réouverture du portail pour pouvoir compléter ces tâches.";
+  const enText = "The applicant portal is currently inactive and inaccessible; therefore, if you have pending tasks that require you to provide any documents, please attach them in a reply email to this message. If your tasks require filling out a form on the applicant portal, we apologize for the delay, but you will need to wait until the portal reopens to complete those tasks.";
+  const text = lang === 'fr' ? frText : enText;
+
+  if (isHtml) {
+    return `<p style="font-weight: bold; background-color: #ffedd5; color: #9a3412; padding: 12px; margin-bottom: 16px; border-left: 4px solid #f97316; border-radius: 4px;">${text}</p>\n`;
+  }
+  return `${text}\n\n`;
+}
+
 export function wrapBilingualEmail(
   frBlock: string,
   enBlock: string,
@@ -8,6 +19,11 @@ export function wrapBilingualEmail(
   i18n?: TranslationService,
   htmlDivider = '<hr class="my-6 border-slate-200" />\n',
 ): string {
+  const noticeFr = getPortalInactiveNotice('fr', isHtml);
+  const noticeEn = getPortalInactiveNotice('en', isHtml);
+  const fullFr = noticeFr + frBlock;
+  const fullEn = noticeEn + enBlock;
+
   if (isHtml) {
     const banner = isEn
       ? (i18n?.tLang("reoEmail.bannerFollowHtml", "en") ??
@@ -15,8 +31,8 @@ export function wrapBilingualEmail(
       : (i18n?.tLang("reoEmail.bannerFollowHtml", "fr") ??
           '<p><span style="background-color: yellow; font-weight: bold; padding: 2px 4px; border-radius: 3px;">English message will follow.</span></p>\n');
     return isEn
-      ? `${banner}${enBlock}${htmlDivider}${frBlock}`
-      : `${banner}${frBlock}${htmlDivider}${enBlock}`;
+      ? `${banner}${fullEn}${htmlDivider}${fullFr}`
+      : `${banner}${fullFr}${htmlDivider}${fullEn}`;
   }
 
   const banner = isEn
@@ -25,8 +41,8 @@ export function wrapBilingualEmail(
   const plainDivider =
     "\n\n______________________________________________________________________________\n\n";
   return isEn
-    ? `${banner}${enBlock}${plainDivider}${frBlock}`
-    : `${banner}${frBlock}${plainDivider}${enBlock}`;
+    ? `${banner}${fullEn}${plainDivider}${fullFr}`
+    : `${banner}${fullFr}${plainDivider}${fullEn}`;
 }
 
 export function buildAge57IneligibleEmail(

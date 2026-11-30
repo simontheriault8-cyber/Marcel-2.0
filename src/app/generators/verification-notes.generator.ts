@@ -18,7 +18,9 @@ export function getStructuredRejections(this: any) {
     const isVisible = this.visibleTasks().some((vt: Task) => vt.nameFr === task.nameFr);
     
     const hasRejections = task.documents.some(doc => 
-      doc.reasons.some(reason => this.isReasonSelected(doc, reason))
+      typeof this.hasRejections === 'function'
+        ? this.hasRejections(doc)
+        : doc.reasons.some(reason => this.isReasonSelected(doc, reason))
     );
     const isNotCompleted = taskNotCompletedKeys.has(task.nameFr);
 
@@ -31,7 +33,18 @@ export function getStructuredRejections(this: any) {
     }
     for (const doc of task.documents) {
       for (const reason of doc.reasons) {
-        if (this.isReasonSelected(doc, reason)) {
+        if (reason.subReasons && reason.subReasons.length > 0) {
+          const selectedSubs = reason.subReasons.filter(sr => this.isReasonSelected(doc, sr));
+          if (selectedSubs.length > 0) {
+            if (!tasksMap.has(task)) tasksMap.set(task, []);
+            for (const sr of selectedSubs) {
+              tasksMap.get(task)!.push({ doc, reason: sr });
+            }
+          } else if (this.isReasonSelected(doc, reason)) {
+            if (!tasksMap.has(task)) tasksMap.set(task, []);
+            tasksMap.get(task)!.push({ doc, reason });
+          }
+        } else if (this.isReasonSelected(doc, reason)) {
           if (!tasksMap.has(task)) {
             tasksMap.set(task, []);
           }
@@ -54,7 +67,9 @@ export function getRejectionReasonsForCompliantNote(this: any): string {
     const isVisible = this.visibleTasks().some((vt: Task) => vt.nameFr === task.nameFr);
     const isNotCompleted = taskNotCompletedKeys.has(task.nameFr);
     const hasRejections = task.documents.some(doc => 
-      doc.reasons.some(reason => this.isReasonSelected(doc, reason))
+      typeof this.hasRejections === 'function'
+        ? this.hasRejections(doc)
+        : doc.reasons.some(reason => this.isReasonSelected(doc, reason))
     );
 
     if (!isVisible && !hasRejections && !isNotCompleted) {
@@ -68,13 +83,26 @@ export function getRejectionReasonsForCompliantNote(this: any): string {
     }
     for (const doc of task.documents) {
       for (const reason of doc.reasons) {
-        if (this.isReasonSelected(doc, reason)) {
-          if (isEn) {
-            notes.push(this.i18n.translateReasonLogNote(reason.logNoteFr, reason.id, reason.logNoteEn));
-          } else {
-            notes.push(reason.logNoteFr);
+        const reasonsToEmit = reason.subReasons && reason.subReasons.length > 0
+          ? (() => {
+              const subs = reason.subReasons.filter(sr => this.isReasonSelected(doc, sr));
+              if (subs.length > 0) return subs;
+              return this.isReasonSelected(doc, reason) ? [reason] : [];
+            })()
+          : (this.isReasonSelected(doc, reason) ? [reason] : []);
+
+        for (const r of reasonsToEmit) {
+          let logNote = isEn
+            ? this.i18n.translateReasonLogNote(r.logNoteFr, r.id, r.logNoteEn)
+            : r.logNoteFr;
+          if (r.hasCustomReasonInput && typeof this.getCustomReasonNote === 'function') {
+            const customNote = (this.getCustomReasonNote(doc, r) || '').trim();
+            if (customNote) {
+              logNote = `${logNote} (${customNote})`;
+            }
           }
-          if (!reason.isConfirmation) {
+          notes.push(logNote);
+          if (!r.isConfirmation) {
             hasNormalReassignment = true;
           }
         }
@@ -353,7 +381,9 @@ export function getRejectionAndReminderNoteText(this: any): string {
     const isVisible = this.visibleTasks().some((vt: Task) => vt.nameFr === task.nameFr);
     const isNotCompleted = taskNotCompletedKeys.has(task.nameFr);
     const hasRejections = task.documents.some(doc => 
-      doc.reasons.some(reason => this.isReasonSelected(doc, reason))
+      typeof this.hasRejections === 'function'
+        ? this.hasRejections(doc)
+        : doc.reasons.some(reason => this.isReasonSelected(doc, reason))
     );
 
     if (!isVisible && !hasRejections && !isNotCompleted) {
@@ -367,12 +397,29 @@ export function getRejectionAndReminderNoteText(this: any): string {
     }
     for (const doc of task.documents) {
       for (const reason of doc.reasons) {
-        if (this.isReasonSelected(doc, reason)) {
-          notes.push(isEn ? this.i18n.translateReasonLogNote(reason.logNoteFr, reason.id, reason.logNoteEn) : reason.logNoteFr);
-          if (reason.id === "emp_nom_parent") {
+        const reasonsToEmit = reason.subReasons && reason.subReasons.length > 0
+          ? (() => {
+              const subs = reason.subReasons.filter(sr => this.isReasonSelected(doc, sr));
+              if (subs.length > 0) return subs;
+              return this.isReasonSelected(doc, reason) ? [reason] : [];
+            })()
+          : (this.isReasonSelected(doc, reason) ? [reason] : []);
+
+        for (const r of reasonsToEmit) {
+          let logNote = isEn
+            ? this.i18n.translateReasonLogNote(r.logNoteFr, r.id, r.logNoteEn)
+            : r.logNoteFr;
+          if (r.hasCustomReasonInput && typeof this.getCustomReasonNote === 'function') {
+            const customNote = (this.getCustomReasonNote(doc, r) || '').trim();
+            if (customNote) {
+              logNote = `${logNote} (${customNote})`;
+            }
+          }
+          notes.push(logNote);
+          if (r.id === "emp_nom_parent") {
             hasNameMismatch = true;
           }
-          if (!reason.isConfirmation) {
+          if (!r.isConfirmation) {
             hasNormalReassignment = true;
           }
         }

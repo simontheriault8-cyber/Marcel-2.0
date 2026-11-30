@@ -422,6 +422,15 @@ export class ReorientationComponent {
       return true;
     }
 
+    const hasFailedCe = this.sharedState.dossierJobFailedCe1() ||
+                        this.sharedState.dossierJobFailedCe2() ||
+                        this.sharedState.dossierJobFailedCe3();
+    const isTabOpened = this.sharedState.hasOpenedReoTab();
+
+    if (!isTabOpened && !hasFailedCe) {
+      return false;
+    }
+
     if (this.isPforApplicant()) {
       if (this.pforType() === "cmr") {
         const hasCmrDomain =

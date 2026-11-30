@@ -1,4 +1,5 @@
 import { Task } from "./recruitment-tasks.models";
+import { EMAILS_REJECTIONS_FR, EMAILS_REJECTIONS_EN } from "../../i18n/dictionaries/emails-rejections.dict";
 
 export const TASKS_IDENTITE: Task[] = [
     {
@@ -269,6 +270,15 @@ export const TASKS_IDENTITE: Task[] = [
               instructionEn:
                 "For the reopening of your file, we will need you to upload the most up-to-date version of this document to your applicant portal.",
               logNoteFr: "Mise à jour du passeport",
+            },
+            {
+              id: "pass_sig_manq",
+              labelFr: EMAILS_REJECTIONS_FR["passSigManq.label"],
+              labelEn: EMAILS_REJECTIONS_EN["passSigManq.label"],
+              instructionFr: EMAILS_REJECTIONS_FR["passSigManq.instruction"],
+              instructionEn: EMAILS_REJECTIONS_EN["passSigManq.instruction"],
+              logNoteFr: "Signature manquante sur le passeport",
+              logNoteEn: "Missing signature on passport",
             },
           ],
         },

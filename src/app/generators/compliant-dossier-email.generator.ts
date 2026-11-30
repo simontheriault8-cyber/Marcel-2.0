@@ -1,5 +1,6 @@
 import { Task, DocumentItem, RejectionReason } from "../../services/recruitment-data.service";
 import { JOB_URLS } from "../data/job-urls.data";
+import { getPortalInactiveNotice } from "../components/shared/email-blocks.helper";
 import {
   PORTAL_CANDIDATE_URL,
   PORTAL_CMC_ADMISSIONS_URL,
@@ -14,7 +15,7 @@ import {
   getEligibleProgramsCmrUrl,
   getBasicTrainingUrl,
 } from "../data/app-links.data";
-import { getRejectionInstructionText } from "../helpers/rejection-instruction.helper";
+import { getDocumentRejectionInstructions, formatGroupedRejectionLabels, getTaskNotCompletedInstructions } from "../helpers/rejection-instruction.helper";
 
 export function cleanInstructionForText(this: any, instruction: string, indent: string = '        '): string {
     if (!instruction) return '';
@@ -61,8 +62,11 @@ export function getCompliantNonMandatoryTasksPlain(this: any, lang: 'fr' | 'en' 
         const taskName = task.nameFr;
         text += `\n\n• ${taskName}`;
         if (notCompleted) {
-          text += `\n    ◦ Vous n'avez pas complété cette tâche sur votre portail.`;
-          text += `\n      → Veuillez vous connecter à votre portail et la compléter.`;
+          const notComp = getTaskNotCompletedInstructions(this, task, 'fr');
+          text += `\n    ◦ ${notComp.headline}`;
+          for (const instr of notComp.instructions) {
+            text += `\n      → ${this.cleanInstructionForText(instr, '        ')}`;
+          }
         }
         const groupedItems = new Map<DocumentItem, { doc: DocumentItem; reason: RejectionReason }[]>();
         for (const item of items) {
@@ -70,30 +74,17 @@ export function getCompliantNonMandatoryTasksPlain(this: any, lang: 'fr' | 'en' 
           groupedItems.get(item.doc)!.push(item);
         }
         for (const [doc, docItems] of groupedItems.entries()) {
-          const labels = docItems.map((i) => {
+          const labelsStr = formatGroupedRejectionLabels(doc, docItems, 'fr', (i) => {
             if (task.nameFr.includes("Documents Supplémentaires")) {
               return this.getDisplayLabelForAdditionalDoc(i.doc, i.reason);
             }
             return i.reason.labelFr;
           });
-          let labelsStr = "";
-          if (labels.length === 1) {
-            labelsStr = labels[0];
-          } else if (labels.length === 2) {
-            labelsStr = `${labels[0]} et ${labels[1]}`;
-          } else {
-            labelsStr = labels.slice(0, -1).join(', ') + ' et ' + labels[labels.length - 1];
-          }
 
           text += `\n    ◦ ${doc.nameFr} : ${labelsStr}`;
 
-          const uniqueInstructions = new Set<string>();
-          for (const item of docItems) {
-            const instr = getRejectionInstructionText(this, item.reason, 'fr');
-            if (!uniqueInstructions.has(instr)) {
-              uniqueInstructions.add(instr);
-              text += `\n      → ${this.cleanInstructionForText(instr, '        ')}`;
-            }
+          for (const instr of getDocumentRejectionInstructions(this, docItems, 'fr')) {
+            text += `\n      → ${this.cleanInstructionForText(instr, '        ')}`;
           }
           const uniqueLinks = new Set<string>();
           for (const item of docItems) {
@@ -111,8 +102,11 @@ export function getCompliantNonMandatoryTasksPlain(this: any, lang: 'fr' | 'en' 
         const taskName = task.nameEn || task.nameFr;
         text += `\n\n• ${taskName}`;
         if (notCompleted) {
-          text += `\n    ◦ You have not completed this task on your portal.`;
-          text += `\n      → Please log in to your portal and complete it.`;
+          const notComp = getTaskNotCompletedInstructions(this, task, 'en');
+          text += `\n    ◦ ${notComp.headline}`;
+          for (const instr of notComp.instructions) {
+            text += `\n      → ${this.cleanInstructionForText(instr, '        ')}`;
+          }
         }
         const groupedItems = new Map<DocumentItem, { doc: DocumentItem; reason: RejectionReason }[]>();
         for (const item of items) {
@@ -120,7 +114,7 @@ export function getCompliantNonMandatoryTasksPlain(this: any, lang: 'fr' | 'en' 
           groupedItems.get(item.doc)!.push(item);
         }
         for (const [doc, docItems] of groupedItems.entries()) {
-          const labels = docItems.map((i) => {
+          const labelsStr = formatGroupedRejectionLabels(doc, docItems, 'en', (i) => {
             if (task.nameFr.includes("Documents Supplémentaires")) {
               const dossierJobs = this.getDossierJobObjects();
               const matchingJobs = dossierJobs.filter((j) => this.isAdditionalDocRequiredForJob(i.doc.nameFr, j.id));
@@ -132,24 +126,11 @@ export function getCompliantNonMandatoryTasksPlain(this: any, lang: 'fr' | 'en' 
             }
             return i.reason.labelEn || i.reason.labelFr;
           });
-          let labelsStr = "";
-          if (labels.length === 1) {
-            labelsStr = labels[0];
-          } else if (labels.length === 2) {
-            labelsStr = `${labels[0]} and ${labels[1]}`;
-          } else {
-            labelsStr = labels.slice(0, -1).join(', ') + ' and ' + labels[labels.length - 1];
-          }
 
           text += `\n    ◦ ${doc.nameEn || doc.nameFr} : ${labelsStr}`;
 
-          const uniqueInstructions = new Set<string>();
-          for (const item of docItems) {
-            const instr = getRejectionInstructionText(this, item.reason, 'en');
-            if (!uniqueInstructions.has(instr)) {
-              uniqueInstructions.add(instr);
-              text += `\n      → ${this.cleanInstructionForText(instr, '        ')}`;
-            }
+          for (const instr of getDocumentRejectionInstructions(this, docItems, 'en')) {
+            text += `\n      → ${this.cleanInstructionForText(instr, '        ')}`;
           }
           const uniqueLinks = new Set<string>();
           for (const item of docItems) {
@@ -201,9 +182,12 @@ export function getCompliantNonMandatoryTasksHtml(this: any, lang: 'fr' | 'en' =
         html += `<li style="margin-bottom: 15px;"><span style="text-decoration: underline; font-weight: bold;">${taskName}</span>`;
         html += `<ul style="margin-top: 5px; list-style-type: circle; padding-left: 20px;">`;
         if (notCompleted) {
+          const notComp = getTaskNotCompletedInstructions(this, task, 'fr');
           html += `<li style="margin-bottom: 10px;">`;
-          html += `<span style="color: #FF0000; font-weight: bold;">Vous n'avez pas complété cette tâche sur votre portail.</span>`;
-          html += `<div style="margin-left: 20px; margin-top: 6px; margin-bottom: 8px; line-height: 1.5; color: #000000;">&rarr; Veuillez vous connecter à votre portail et la compléter.</div>`;
+          html += `<span style="color: #FF0000; font-weight: bold;">${notComp.headline}</span>`;
+          for (const instr of notComp.instructions) {
+            html += `<div style="margin-left: 20px; margin-top: 6px; margin-bottom: 8px; line-height: 1.5; color: #000000;">&rarr; ${instr.replace(/\n/g, "<br>")}</div>`;
+          }
           html += `</li>`;
         }
         const groupedItems = new Map<DocumentItem, { doc: DocumentItem; reason: RejectionReason }[]>();
@@ -212,31 +196,18 @@ export function getCompliantNonMandatoryTasksHtml(this: any, lang: 'fr' | 'en' =
           groupedItems.get(item.doc)!.push(item);
         }
         for (const [doc, docItems] of groupedItems.entries()) {
-          const labels = docItems.map((i) => {
+          const labelsStr = formatGroupedRejectionLabels(doc, docItems, 'fr', (i) => {
             if (task.nameFr.includes("Documents Supplémentaires")) {
               return this.getDisplayLabelForAdditionalDoc(i.doc, i.reason);
             }
             return i.reason.labelFr;
           });
-          let labelsStr = "";
-          if (labels.length === 1) {
-            labelsStr = labels[0];
-          } else if (labels.length === 2) {
-            labelsStr = `${labels[0]} et ${labels[1]}`;
-          } else {
-            labelsStr = labels.slice(0, -1).join(', ') + ' et ' + labels[labels.length - 1];
-          }
 
           html += `<li style="margin-bottom: 10px;">`;
           html += `<span style="background-color: yellow; padding: 0 2px;"><strong>${doc.nameFr} : <span style="color: #FF0000;">${labelsStr}</span></strong></span>`;
 
-          const uniqueInstructions = new Set<string>();
-          for (const item of docItems) {
-            const instr = getRejectionInstructionText(this, item.reason, 'fr');
-            if (!uniqueInstructions.has(instr)) {
-              uniqueInstructions.add(instr);
-              html += `<div style="margin-left: 20px; margin-top: 6px; margin-bottom: 8px; line-height: 1.5; color: #000000;">&rarr; ${instr.replace(/\n/g, "<br>")}</div>`;
-            }
+          for (const instr of getDocumentRejectionInstructions(this, docItems, 'fr', true)) {
+            html += `<div style="margin-left: 20px; margin-top: 6px; margin-bottom: 8px; line-height: 1.5; color: #000000;">&rarr; ${instr.replace(/\n/g, "<br>")}</div>`;
           }
           const uniqueLinks = new Set<string>();
           for (const item of docItems) {
@@ -258,9 +229,12 @@ export function getCompliantNonMandatoryTasksHtml(this: any, lang: 'fr' | 'en' =
         html += `<li style="margin-bottom: 15px;"><span style="text-decoration: underline; font-weight: bold;">${taskName}</span>`;
         html += `<ul style="margin-top: 5px; list-style-type: circle; padding-left: 20px;">`;
         if (notCompleted) {
+          const notComp = getTaskNotCompletedInstructions(this, task, 'en');
           html += `<li style="margin-bottom: 10px;">`;
-          html += `<span style="color: #FF0000; font-weight: bold;">You have not completed this task on your portal.</span>`;
-          html += `<div style="margin-left: 20px; margin-top: 6px; margin-bottom: 8px; line-height: 1.5; color: #000000;">&rarr; Please log in to your portal and complete it.</div>`;
+          html += `<span style="color: #FF0000; font-weight: bold;">${notComp.headline}</span>`;
+          for (const instr of notComp.instructions) {
+            html += `<div style="margin-left: 20px; margin-top: 6px; margin-bottom: 8px; line-height: 1.5; color: #000000;">&rarr; ${instr.replace(/\n/g, "<br>")}</div>`;
+          }
           html += `</li>`;
         }
         const groupedItems = new Map<DocumentItem, { doc: DocumentItem; reason: RejectionReason }[]>();
@@ -269,7 +243,7 @@ export function getCompliantNonMandatoryTasksHtml(this: any, lang: 'fr' | 'en' =
           groupedItems.get(item.doc)!.push(item);
         }
         for (const [doc, docItems] of groupedItems.entries()) {
-          const labels = docItems.map((i) => {
+          const labelsStr = formatGroupedRejectionLabels(doc, docItems, 'en', (i) => {
             if (task.nameFr.includes("Documents Supplémentaires")) {
               const dossierJobs = this.getDossierJobObjects();
               const matchingJobs = dossierJobs.filter((j) => this.isAdditionalDocRequiredForJob(i.doc.nameFr, j.id));
@@ -281,25 +255,12 @@ export function getCompliantNonMandatoryTasksHtml(this: any, lang: 'fr' | 'en' =
             }
             return i.reason.labelEn || i.reason.labelFr;
           });
-          let labelsStr = "";
-          if (labels.length === 1) {
-            labelsStr = labels[0];
-          } else if (labels.length === 2) {
-            labelsStr = `${labels[0]} and ${labels[1]}`;
-          } else {
-            labelsStr = labels.slice(0, -1).join(', ') + ' and ' + labels[labels.length - 1];
-          }
 
           html += `<li style="margin-bottom: 10px;">`;
           html += `<span style="background-color: yellow; padding: 0 2px;"><strong>${doc.nameEn || doc.nameFr} : <span style="color: #FF0000;">${labelsStr}</span></strong></span>`;
 
-          const uniqueInstructions = new Set<string>();
-          for (const item of docItems) {
-            const instr = getRejectionInstructionText(this, item.reason, 'en');
-            if (!uniqueInstructions.has(instr)) {
-              uniqueInstructions.add(instr);
-              html += `<div style="margin-left: 20px; margin-top: 6px; margin-bottom: 8px; line-height: 1.5; color: #000000;">&rarr; ${instr.replace(/\n/g, "<br>")}</div>`;
-            }
+          for (const instr of getDocumentRejectionInstructions(this, docItems, 'en', true)) {
+            html += `<div style="margin-left: 20px; margin-top: 6px; margin-bottom: 8px; line-height: 1.5; color: #000000;">&rarr; ${instr.replace(/\n/g, "<br>")}</div>`;
           }
           const uniqueLinks = new Set<string>();
           for (const item of docItems) {

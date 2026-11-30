@@ -945,6 +945,10 @@ export const REJECTION_REASONS_LOG_NOTES: Record<string, RejectionReasonLogNote>
     fr: 'Mise à jour du passeport',
     en: 'Passport update requested'
   },
+  'pass_sig_manq': {
+    fr: 'Signature manquante sur le passeport',
+    en: 'Missing signature on passport'
+  },
 
   // Other Official ID
   'autre_floue': {
@@ -997,6 +1001,10 @@ export const REJECTION_REASONS_LOG_NOTES: Record<string, RejectionReasonLogNote>
     fr: 'Certificat de naissance est une photocopie',
     en: 'Birth certificate is a photocopy'
   },
+  'naiss_nom_mismatch': {
+    fr: 'Le nom sur le certificat de naissance ne correspond pas au nom au dossier',
+    en: 'Name on birth certificate does not match name on file'
+  },
 
   // Citizenship Certificate & Card
   'cit_p1': {
@@ -1027,6 +1035,14 @@ export const REJECTION_REASONS_LOG_NOTES: Record<string, RejectionReasonLogNote>
     fr: 'Mise à jour de la carte de citoyenneté',
     en: 'Citizenship card update requested'
   },
+  'cit_nom_mismatch': {
+    fr: 'Le nom sur le certificat de citoyenneté ne correspond pas au nom au dossier',
+    en: 'Name on citizenship certificate does not match name on file'
+  },
+  'cc_nom_mismatch': {
+    fr: 'Le nom sur la carte de citoyenneté ne correspond pas au nom au dossier',
+    en: 'Name on citizenship card does not match name on file'
+  },
 
   // Permanent Resident Card
   'pr_floue': {
@@ -1048,6 +1064,10 @@ export const REJECTION_REASONS_LOG_NOTES: Record<string, RejectionReasonLogNote>
   'pr_maj': {
     fr: 'Mise à jour de la carte de résident permanent',
     en: 'Permanent Resident card update requested'
+  },
+  'pr_nom_mismatch': {
+    fr: 'Le nom sur la carte de résident permanent ne correspond pas au nom au dossier',
+    en: 'Name on permanent resident card does not match name on file'
   },
 
   // Invalid Citizenship Documents
@@ -1123,6 +1143,38 @@ export const REJECTION_REASONS_LOG_NOTES: Record<string, RejectionReasonLogNote>
     fr: 'DND 2170 incomplet',
     en: 'DND 2170 incomplete'
   },
+  'emp_incomp_a': {
+    fr: 'DND 2170 incomplet (Partie A)',
+    en: 'DND 2170 incomplete (Part A)'
+  },
+  'emp_incomp_b': {
+    fr: 'DND 2170 incomplet (Partie B)',
+    en: 'DND 2170 incomplete (Part B)'
+  },
+  'emp_incomp_c': {
+    fr: 'DND 2170 incomplet (Partie C)',
+    en: 'DND 2170 incomplete (Part C)'
+  },
+  'emp_incomp_d': {
+    fr: 'DND 2170 incomplet (Partie D)',
+    en: 'DND 2170 incomplete (Part D)'
+  },
+  'emp_incomp_e': {
+    fr: 'DND 2170 incomplet (Partie E)',
+    en: 'DND 2170 incomplete (Part E)'
+  },
+  'emp_incomp_f': {
+    fr: 'DND 2170 incomplet (Partie F)',
+    en: 'DND 2170 incomplete (Part F)'
+  },
+  'emp_incomp_g': {
+    fr: 'DND 2170 incomplet (Partie G)',
+    en: 'DND 2170 incomplete (Part G)'
+  },
+  'emp_incomp_h': {
+    fr: 'DND 2170 incomplet (Partie H)',
+    en: 'DND 2170 incomplete (Part H)'
+  },
   'emp_inexist': {
     fr: 'Aucun DND2170 au dossier',
     en: 'No DND 2170 on file'
@@ -1186,6 +1238,10 @@ export const REJECTION_REASONS_LOG_NOTES: Record<string, RejectionReasonLogNote>
   'med_doc_invalide': {
     fr: 'Mauvais document soumis pour le questionnaire sur les médicaments',
     en: 'Wrong document submitted for medication questionnaire'
+  },
+  'medq_expire': {
+    fr: 'Questionnaire médical expiré',
+    en: 'Medical questionnaire expired'
   },
   'medq_inexist': {
     fr: 'Aucun questionnaire médical au dossier',

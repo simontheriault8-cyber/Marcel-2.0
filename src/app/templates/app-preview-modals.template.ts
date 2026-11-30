@@ -553,16 +553,66 @@ export const APP_PREVIEW_MODALS_TEMPLATE = `
                                     </svg>
                                   </div>
                                   <span
-                                    class="text-xs text-slate-600 leading-snug pt-0.5 transition-colors"
+                                    class="text-xs text-slate-600 leading-snug pt-0.5 transition-colors flex-1 flex items-center justify-between gap-2"
                                     [class.font-semibold]="
                                       isReasonSelected(doc, reason)
                                     "
                                     [class.text-slate-800]="
                                       isReasonSelected(doc, reason)
                                     "
-                                    >{{ i18n.lang() === 'en' ? (reason.labelEn || reason.labelFr) : reason.labelFr }}</span
                                   >
+                                    <span>{{ i18n.lang() === 'en' ? (reason.labelEn || reason.labelFr) : reason.labelFr }}</span>
+                                    @if (reason.subReasons && reason.subReasons.length > 0) {
+                                      <span class="text-[10px] font-medium text-slate-400">
+                                        ({{ i18n.t('taskWorkspace.subReasonsPartsHint') }})
+                                      </span>
+                                    }
+                                  </span>
                                 </label>
+                                @if (reason.subReasons && reason.subReasons.length > 0 && isReasonSelected(doc, reason)) {
+                                  <div class="ml-7 mt-1 mb-2 pl-3 border-l-2 border-red-200">
+                                    <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">
+                                      {{ i18n.t('taskWorkspace.subReasonsMissingPartsTitle') }}
+                                    </div>
+                                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                                      @for (subReason of reason.subReasons; track subReason.id) {
+                                        <label
+                                          class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg cursor-pointer transition-all select-none border text-xs"
+                                          [class.bg-red-50]="isReasonSelected(doc, subReason)"
+                                          [class.border-red-200]="isReasonSelected(doc, subReason)"
+                                          [class.text-red-900]="isReasonSelected(doc, subReason)"
+                                          [class.font-semibold]="isReasonSelected(doc, subReason)"
+                                          [class.bg-slate-50]="!isReasonSelected(doc, subReason)"
+                                          [class.border-slate-200]="!isReasonSelected(doc, subReason)"
+                                          [class.text-slate-600]="!isReasonSelected(doc, subReason)"
+                                          [class.hover:bg-slate-100]="!isReasonSelected(doc, subReason)"
+                                        >
+                                          <input
+                                            type="checkbox"
+                                            class="h-3.5 w-3.5 rounded border-slate-300 text-slate-800 focus:ring-0 accent-slate-800 cursor-pointer"
+                                            [checked]="isReasonSelected(doc, subReason)"
+                                            (change)="toggleReason(task, doc, subReason, reason)"
+                                          />
+                                          <span>{{ i18n.lang() === 'en' ? (subReason.labelEn || subReason.labelFr) : subReason.labelFr }}</span>
+                                        </label>
+                                      }
+                                    </div>
+                                  </div>
+                                }
+                                @if (reason.hasCustomReasonInput && isReasonSelected(doc, reason)) {
+                                  <div class="ml-7 mt-1 mb-2 pl-3 border-l-2 border-red-200">
+                                    <label class="block text-[11px] font-semibold text-slate-600 mb-1.5">
+                                      {{ i18n.t('taskWorkspace.customReasonLabel') }}
+                                    </label>
+                                    <textarea
+                                      rows="2"
+                                      class="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-800 placeholder:text-slate-400 focus:border-red-300 focus:outline-none focus:ring-2 focus:ring-red-100 transition-all"
+                                      [value]="getCustomReasonNote(doc, reason)"
+                                      [placeholder]="i18n.t('taskWorkspace.customReasonPlaceholder')"
+                                      (input)="setCustomReasonNote(doc, reason, $any($event.target).value)"
+                                    ></textarea>
+                                  </div>
+                                }
                               }
                             }
                           }

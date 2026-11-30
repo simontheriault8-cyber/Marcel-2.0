@@ -10,6 +10,9 @@ export interface RejectionReason {
   linkEn?: string;
   isConfirmation?: boolean;
   isAdditionalDoc?: boolean;
+  parentId?: string;
+  subReasons?: RejectionReason[];
+  hasCustomReasonInput?: boolean;
 }
 
 export interface DocumentItem {

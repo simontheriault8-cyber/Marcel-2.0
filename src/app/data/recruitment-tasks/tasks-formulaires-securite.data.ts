@@ -1,4 +1,5 @@
 import { Task } from "./recruitment-tasks.models";
+import { EMAILS_REJECTIONS_FR, EMAILS_REJECTIONS_EN } from "../../i18n/dictionaries/emails-rejections.dict";
 
 export const TASKS_FORMULAIRES_SECURITE: Task[] = [
     {
@@ -182,6 +183,7 @@ export const TASKS_FORMULAIRES_SECURITE: Task[] = [
               instructionEn:
                 "The form is incomplete. Please complete it again in your portal.",
               logNoteFr: "DND 2977 incomplet",
+              hasCustomReasonInput: true,
             },
             {
               id: "sec_inexist",
@@ -242,6 +244,23 @@ export const TASKS_FORMULAIRES_SECURITE: Task[] = [
               instructionEn:
                 "The form is incomplete. Please complete it again in your portal.",
               logNoteFr: "DND 2170 incomplet",
+              subReasons: ["A", "B", "C", "D", "E", "F", "G", "H"].map((part) => {
+                const lower = part.toLowerCase();
+                const detailFr = EMAILS_REJECTIONS_FR[`empIncomp.detail.${lower}`];
+                const detailEn = EMAILS_REJECTIONS_EN[`empIncomp.detail.${lower}`];
+                const introFr = EMAILS_REJECTIONS_FR['empIncomp.singleIntro'].replace('{part}', part);
+                const introEn = EMAILS_REJECTIONS_EN['empIncomp.singleIntro'].replace('{part}', part);
+                return {
+                  id: `emp_incomp_${lower}`,
+                  parentId: "emp_incomp",
+                  labelFr: `Partie ${part}`,
+                  labelEn: `Part ${part}`,
+                  instructionFr: `${introFr} ${detailFr}`,
+                  instructionEn: `${introEn} ${detailEn}`,
+                  logNoteFr: `DND 2170 incomplet (Partie ${part})`,
+                  logNoteEn: `DND 2170 incomplete (Part ${part})`,
+                };
+              }),
             },
             {
               id: "emp_inexist",

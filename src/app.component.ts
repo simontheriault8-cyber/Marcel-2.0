@@ -567,6 +567,9 @@ export class AppComponent implements OnInit {
   // Set of selected rejection IDs
   selectedRejectionKeys = signal<Set<string>>(new Set());
 
+  // Custom free-text notes per rejection reason key (e.g. DND 2977 Incomplete reason)
+  customReasonNotes = signal<Record<string, string>>({});
+
   // Set of tasks marked as not completed
   taskNotCompletedKeys = signal<Set<string>>(new Set());
 
@@ -848,7 +851,7 @@ export class AppComponent implements OnInit {
   selectTask(task: Task) { return TaskComplianceHelper.selectTask.call(this, task); }
   toggleTaskNotCompleted(task: Task) { return TaskComplianceHelper.toggleTaskNotCompleted.call(this, task); }
   isTaskNotCompleted(task: Task) { return TaskComplianceHelper.isTaskNotCompleted.call(this, task); }
-  toggleReason(task: Task, doc: DocumentItem, reason: RejectionReason) { return TaskComplianceHelper.toggleReason.call(this, task, doc, reason); }
+  toggleReason(task: Task, doc: DocumentItem, reason: RejectionReason, parentReason?: RejectionReason) { return TaskComplianceHelper.toggleReason.call(this, task, doc, reason, parentReason); }
   toggleJobReason(task: Task, job: JobEntry, doc: DocumentItem, reason: RejectionReason) { return TaskComplianceHelper.toggleJobReason.call(this, task, job, doc, reason); }
   hasAdditionalJobDocsRejections(task: Task) { return TaskComplianceHelper.hasAdditionalJobDocsRejections.call(this, task); }
   isAdditionalJobDocsCompliant(task?: Task) { return TaskComplianceHelper.isAdditionalJobDocsCompliant.call(this, task); }
@@ -862,6 +865,8 @@ export class AppComponent implements OnInit {
     isCompliant: boolean,) { return TaskComplianceHelper.setCompliantState.call(this, task, doc, isCompliant); }
   isJobReasonSelected(job: JobEntry, doc: DocumentItem, reason: RejectionReason) { return TaskComplianceHelper.isJobReasonSelected.call(this, job, doc, reason); }
   isReasonSelected(doc: DocumentItem, reason: RejectionReason) { return TaskComplianceHelper.isReasonSelected.call(this, doc, reason); }
+  getCustomReasonNote(doc: DocumentItem, reason: RejectionReason): string { return TaskComplianceHelper.getCustomReasonNote.call(this, doc, reason); }
+  setCustomReasonNote(doc: DocumentItem, reason: RejectionReason, value: string): void { return TaskComplianceHelper.setCustomReasonNote.call(this, doc, reason, value); }
   hasRejections(doc: DocumentItem) { return TaskComplianceHelper.hasRejections.call(this, doc); }
   hasConfirmationReasons(doc: DocumentItem) { return TaskComplianceHelper.hasConfirmationReasons.call(this, doc); }
   hasAdditionalDocReasons(doc: DocumentItem) { return TaskComplianceHelper.hasAdditionalDocReasons.call(this, doc); }

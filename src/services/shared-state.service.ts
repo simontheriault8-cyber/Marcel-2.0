@@ -63,6 +63,7 @@ export class SharedStateService {
   reoMergedEmailHtml = signal<string>("");
   reoMergedEmailPlain = signal<string>("");
   reoMergedNote = signal<string>("");
+  hasOpenedReoTab = signal<boolean>(false);
 
   isPostulantPfor = signal<boolean>(false);
 
@@ -143,6 +144,7 @@ export class SharedStateService {
     this.reoMergedEmailHtml.set("");
     this.reoMergedEmailPlain.set("");
     this.reoMergedNote.set("");
+    this.hasOpenedReoTab.set(false);
     this.hasReassignedTasks.set(false);
     this.hasReoEmailGenerated.set(false);
     this.isPostulantPfor.set(false);

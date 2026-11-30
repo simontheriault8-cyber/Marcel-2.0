@@ -2,6 +2,17 @@ import { getTodayDateString } from "../models/app-role-snapshot.models";
 import { Task, DocumentItem, RejectionReason } from "../../services/recruitment-data.service";
 import { JobEntry } from "../../services/jobs-data";
 
+function getAllDocReasons(doc: DocumentItem): RejectionReason[] {
+  const all: RejectionReason[] = [];
+  for (const r of doc.reasons) {
+    all.push(r);
+    if (r.subReasons && r.subReasons.length > 0) {
+      all.push(...r.subReasons);
+    }
+  }
+  return all;
+}
+
 export function isGroupCompliant(this: any, group: { tasks: Task[] }): boolean {
     return group.tasks.length > 0 && group.tasks.every((t) => this.isTaskCompliant(t));
   }
@@ -35,31 +46,38 @@ export function setGroupCompliant(this: any, group: { tasks: Task[] }, event?: E
         if (!task.nameFr.includes("Documents Supplémentaires")) {
           task.documents.forEach((doc) => {
             currentKeys.add(this.getDocKey(task, doc));
-            // Enlever les motifs de rejet
-            doc.reasons.forEach((reason) => {
-              currentRejections.delete(this.getReasonKey(doc, reason));
-              dossierJobs.forEach((j) => {
-                currentRejections.delete(this.getJobReasonKey(j, doc, reason));
+              // Enlever les motifs de rejet
+              getAllDocReasons(doc).forEach((reason) => {
+                currentRejections.delete(this.getReasonKey(doc, reason));
+                dossierJobs.forEach((j) => {
+                  currentRejections.delete(this.getJobReasonKey(j, doc, reason));
+                });
               });
             });
-          });
-        } else {
-          currentKeys.add(`${task.nameFr}::metiers_docs`);
-          task.documents.forEach((doc) => {
-            doc.reasons.forEach((reason) => {
-              currentRejections.delete(this.getReasonKey(doc, reason));
-              dossierJobs.forEach((j) => {
-                currentRejections.delete(this.getJobReasonKey(j, doc, reason));
+          } else {
+            currentKeys.add(`${task.nameFr}::metiers_docs`);
+            task.documents.forEach((doc) => {
+              getAllDocReasons(doc).forEach((reason) => {
+                currentRejections.delete(this.getReasonKey(doc, reason));
+                dossierJobs.forEach((j) => {
+                  currentRejections.delete(this.getJobReasonKey(j, doc, reason));
+                });
               });
             });
-          });
-        }
+          }
       });
     }
 
     this.compliantDocKeys.set(currentKeys);
     this.taskNotCompletedKeys.set(currentNotCompleted);
     this.selectedRejectionKeys.set(currentRejections);
+    if (this.customReasonNotes) {
+      const nextNotes = { ...this.customReasonNotes() };
+      for (const k of Object.keys(nextNotes)) {
+        if (!currentRejections.has(k)) delete nextNotes[k];
+      }
+      this.customReasonNotes.set(nextNotes);
+    }
   }
 
 export function hasGroupRejections(this: any, group: { tasks: Task[] }): boolean {
@@ -426,6 +444,9 @@ export function restartApp(this: any, triggerShared: boolean = true) {
     this.resetSgtInstructions();
     this.selectedTask.set(null);
     this.selectedRejectionKeys.set(new Set());
+    if (this.customReasonNotes) {
+      this.customReasonNotes.set({});
+    }
     this.taskNotCompletedKeys.set(new Set());
     this.compliantDocKeys.set(new Set());
     this.collapsedGroups.set(new Set());
@@ -566,7 +587,7 @@ export function setAllCompliant(this: any) {
         if (!task.nameFr.includes("Documents Supplémentaires")) {
           task.documents.forEach((doc) => {
             currentKeys.add(this.getDocKey(task, doc));
-            doc.reasons.forEach((reason) => {
+            getAllDocReasons(doc).forEach((reason) => {
               currentRejections.delete(this.getReasonKey(doc, reason));
               dossierJobs.forEach((j: JobEntry) => {
                 currentRejections.delete(this.getJobReasonKey(j, doc, reason));
@@ -576,7 +597,7 @@ export function setAllCompliant(this: any) {
         } else {
           currentKeys.add(`${task.nameFr}::metiers_docs`);
           task.documents.forEach((doc) => {
-            doc.reasons.forEach((reason) => {
+            getAllDocReasons(doc).forEach((reason) => {
               currentRejections.delete(this.getReasonKey(doc, reason));
               dossierJobs.forEach((j: JobEntry) => {
                 currentRejections.delete(this.getJobReasonKey(j, doc, reason));
@@ -589,6 +610,13 @@ export function setAllCompliant(this: any) {
       this.compliantDocKeys.set(currentKeys);
       this.taskNotCompletedKeys.set(currentNotCompleted);
       this.selectedRejectionKeys.set(currentRejections);
+      if (this.customReasonNotes) {
+        const nextNotes = { ...this.customReasonNotes() };
+        for (const k of Object.keys(nextNotes)) {
+          if (!currentRejections.has(k)) delete nextNotes[k];
+        }
+        this.customReasonNotes.set(nextNotes);
+      }
       this.selectedEmailBankTemplate.set('');
     }
   }
@@ -631,12 +659,15 @@ export function toggleTaskNotCompleted(this: any, task: Task) {
       });
 
       // Clear selected rejection reasons for all documents in this task
+      const removedKeys: string[] = [];
       this.selectedRejectionKeys.update((set) => {
         const newSet = new Set(set);
         const dossierJobs = this.getDossierJobObjects();
         task.documents.forEach((doc) => {
-          doc.reasons.forEach((reason) => {
-            newSet.delete(this.getReasonKey(doc, reason));
+          getAllDocReasons(doc).forEach((reason) => {
+            const rk = this.getReasonKey(doc, reason);
+            newSet.delete(rk);
+            removedKeys.push(rk);
             dossierJobs.forEach((j) => {
               newSet.delete(this.getJobReasonKey(j, doc, reason));
             });
@@ -644,6 +675,13 @@ export function toggleTaskNotCompleted(this: any, task: Task) {
         });
         return newSet;
       });
+      if (this.customReasonNotes && removedKeys.length > 0) {
+        this.customReasonNotes.update((notes: Record<string, string>) => {
+          const next = { ...notes };
+          removedKeys.forEach((k) => delete next[k]);
+          return next;
+        });
+      }
     }
   }
 
@@ -651,7 +689,7 @@ export function isTaskNotCompleted(this: any, task: Task): boolean {
     return this.taskNotCompletedKeys().has(task.nameFr);
   }
 
-export function toggleReason(this: any, task: Task, doc: DocumentItem, reason: RejectionReason) {
+export function toggleReason(this: any, task: Task, doc: DocumentItem, reason: RejectionReason, parentReason?: RejectionReason) {
     const reasonKey = this.getReasonKey(doc, reason);
 
     // If we select a rejection, the document is no longer "Compliant"
@@ -665,32 +703,57 @@ export function toggleReason(this: any, task: Task, doc: DocumentItem, reason: R
       });
     }
 
+    const keysToClearNotes: string[] = [];
     this.selectedRejectionKeys.update((set) => {
       const newSet = new Set(set);
       if (newSet.has(reasonKey)) {
         newSet.delete(reasonKey);
+        keysToClearNotes.push(reasonKey);
+        if (reason.subReasons && reason.subReasons.length > 0) {
+          reason.subReasons.forEach((sr) => {
+            const srKey = this.getReasonKey(doc, sr);
+            newSet.delete(srKey);
+            keysToClearNotes.push(srKey);
+          });
+        }
       } else {
         newSet.add(reasonKey);
+        if (parentReason) {
+          newSet.add(this.getReasonKey(doc, parentReason));
+        }
         
         // Uncheck others if "Inexistant au dossier" is selected, and vice versa
+        const allReasons = getAllDocReasons(doc);
         if (reason.id.includes("inexist")) {
-          // Uncheck all other reasons for this document
-          doc.reasons.forEach(r => {
+          // Uncheck all other reasons (and sub-reasons) for this document
+          allReasons.forEach(r => {
             if (r.id !== reason.id) {
-               newSet.delete(this.getReasonKey(doc, r));
+              const rk = this.getReasonKey(doc, r);
+              newSet.delete(rk);
+              keysToClearNotes.push(rk);
             }
           });
         } else {
           // If we check another reason, uncheck "Inexistant au dossier"
-          doc.reasons.forEach(r => {
+          allReasons.forEach(r => {
             if (r.id.includes("inexist")) {
-               newSet.delete(this.getReasonKey(doc, r));
+              const rk = this.getReasonKey(doc, r);
+              newSet.delete(rk);
+              keysToClearNotes.push(rk);
             }
           });
         }
       }
       return newSet;
     });
+
+    if (this.customReasonNotes && keysToClearNotes.length > 0) {
+      this.customReasonNotes.update((notes: Record<string, string>) => {
+        const next = { ...notes };
+        keysToClearNotes.forEach((k) => delete next[k]);
+        return next;
+      });
+    }
   }
 
 export function toggleJobReason(this: any, task: Task, job: JobEntry, doc: DocumentItem, reason: RejectionReason) {
@@ -770,7 +833,7 @@ export function toggleAdditionalJobDocsCompliant(this: any, task: Task) {
         const dossierJobs = this.getDossierJobObjects();
         task.documents.forEach((doc) => {
           if (!this.isSubsidizedDoc(doc) && !this.isTaskBasedAdditionalDoc(doc)) {
-            doc.reasons.forEach((r) => {
+            getAllDocReasons(doc).forEach((r) => {
               newSet.delete(this.getReasonKey(doc, r));
               dossierJobs.forEach((j) => {
                 newSet.delete(this.getJobReasonKey(j, doc, r));
@@ -799,21 +862,44 @@ export function toggleCompliant(this: any, task: Task, doc: DocumentItem) {
     } else {
       // If turning ON:
       // 1. Clear rejections (cannot be both compliant and rejected)
+      const clearedNoteKeys: string[] = [];
       this.selectedRejectionKeys.update((set) => {
         const newSet = new Set(set);
         const dossierJobs = this.getDossierJobObjects();
-        doc.reasons.forEach((r) => {
-          newSet.delete(this.getReasonKey(doc, r));
+        getAllDocReasons(doc).forEach((r) => {
+          const rk = this.getReasonKey(doc, r);
+          newSet.delete(rk);
+          clearedNoteKeys.push(rk);
           dossierJobs.forEach((j) => {
             newSet.delete(this.getJobReasonKey(j, doc, r));
           });
         });
         return newSet;
       });
+      if (this.customReasonNotes && clearedNoteKeys.length > 0) {
+        this.customReasonNotes.update((notes: Record<string, string>) => {
+          const next = { ...notes };
+          clearedNoteKeys.forEach((k) => delete next[k]);
+          return next;
+        });
+      }
 
       // 2. Set Compliant State explicitly
       this.setCompliantState(task, doc, true);
     }
+  }
+
+export function getCustomReasonNote(this: any, doc: DocumentItem, reason: RejectionReason): string {
+    const key = this.getReasonKey(doc, reason);
+    return this.customReasonNotes?.()[key] || '';
+  }
+
+export function setCustomReasonNote(this: any, doc: DocumentItem, reason: RejectionReason, value: string): void {
+    const key = this.getReasonKey(doc, reason);
+    this.customReasonNotes.update((notes: Record<string, string>) => ({
+      ...notes,
+      [key]: value,
+    }));
   }
 
   // Helpers
@@ -863,7 +949,7 @@ export function isReasonSelected(this: any, doc: DocumentItem, reason: Rejection
   }
 
 export function hasRejections(this: any, doc: DocumentItem): boolean {
-    return doc.reasons.some((r) => this.isReasonSelected(doc, r));
+    return getAllDocReasons(doc).some((r) => this.isReasonSelected(doc, r));
   }
 
 export function hasConfirmationReasons(this: any, doc: DocumentItem): boolean {
