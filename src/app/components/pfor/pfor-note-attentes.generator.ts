@@ -1,6 +1,7 @@
 import { JobEntry } from "../../../services/jobs-data";
 import { CMR_JOB_DOMAINS } from "../../data/reorientation-criteria.data";
 import {
+  getPortalInactiveNotice,
   renderHighlyCompetitiveBadge,
   renderHighlyCompetitiveNote,
   renderMergedTasksBoxFromState,
@@ -231,7 +232,7 @@ export function buildPforGestionDesAttentesEmail(this: any, isHtml: boolean): st
     );
 
     if (isHtml) {
-      let h = "";
+      let h = getPortalInactiveNotice("fr", true, this.i18n);
 
       // FRENCH SECTION
       h += '<p class="mt-4">Bonjour,</p>\n';
@@ -315,7 +316,7 @@ export function buildPforGestionDesAttentesEmail(this: any, isHtml: boolean): st
       const frHtml = h;
 
       // ENGLISH SECTION
-      let hEn = "";
+      let hEn = getPortalInactiveNotice("en", true, this.i18n);
       hEn += '<p class="mt-4">Hello,</p>\n';
       if (this.isCandidateTooOld()) {
         hEn += '<p class="mt-4">Following the analysis of your application file for the <strong>Regular Officer Training Plan (ROTP)</strong>, we note that you require a reorientation. Indeed, you exceed the maximum eligibility age for this program.</p>\n';
@@ -410,7 +411,7 @@ export function buildPforGestionDesAttentesEmail(this: any, isHtml: boolean): st
         enHtml;
     } else {
       // PLAIN TEXT VERSION
-      let t = "";
+      let t = getPortalInactiveNotice("fr", false, this.i18n);
 
       // FRENCH PLAIN
       t += "Bonjour,\n\n";
@@ -486,7 +487,7 @@ export function buildPforGestionDesAttentesEmail(this: any, isHtml: boolean): st
       const frPlain = t.trim();
 
       // ENGLISH PLAIN
-      let tEn = "";
+      let tEn = getPortalInactiveNotice("en", false, this.i18n);
       tEn += "Hello,\n\n";
       if (this.isCandidateTooOld()) {
         tEn += "Following the analysis of your application file for the Regular Officer Training Plan (ROTP), we note that you require a reorientation. Indeed, you exceed the maximum eligibility age for this program.\n\n";

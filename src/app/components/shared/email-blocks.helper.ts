@@ -1,12 +1,48 @@
 import { AppLang, TranslationService } from "../../i18n";
 
-export function getPortalInactiveNotice(lang: 'fr' | 'en', isHtml: boolean): string {
-  const frText = "Le portail du postulant est actuellement inactif et inaccessible, donc, si vous avez des tâches à compléter qui requièrent que vous fournissiez un document quelconque, veuillez les fournir en pièce jointe dans un courriel en réponse à ce présent courriel. Si vos tâches à compléter requièrent de remplir un formulaire sur le portail du postulant, alors nous sommes désolés du délai occasionné, mais vous devrez attendre la réouverture du portail pour pouvoir compléter ces tâches.";
-  const enText = "The applicant portal is currently inactive and inaccessible; therefore, if you have pending tasks that require you to provide any documents, please attach them in a reply email to this message. If your tasks require filling out a form on the applicant portal, we apologize for the delay, but you will need to wait until the portal reopens to complete those tasks.";
-  const text = lang === 'fr' ? frText : enText;
+const PORTAL_NOTICE_FR =
+  "Le portail du postulant est actuellement inactif et inaccessible, donc, si vous avez des tâches à compléter qui requièrent que vous fournissiez un document quelconque, veuillez les fournir en pièce jointe dans un courriel en réponse à ce présent courriel. Si vos tâches à compléter requièrent de remplir un formulaire sur le portail du postulant, alors nous sommes désolés du délai occasionné, mais vous devrez attendre la réouverture du portail pour pouvoir compléter ces tâches.";
+const PORTAL_NOTICE_EN =
+  "The applicant portal is currently inactive and inaccessible; therefore, if you have pending tasks that require you to provide any documents, please attach them in a reply email to this message. If your tasks require filling out a form on the applicant portal, we apologize for the delay, but you will need to wait until the portal reopens to complete those tasks.";
+
+export function hasPortalInactiveNotice(content: string): boolean {
+  if (!content) return false;
+  return (
+    content.includes("Le portail du postulant est actuellement inactif et inaccessible") ||
+    content.includes("The applicant portal is currently inactive and inaccessible")
+  );
+}
+
+export function stripPortalInactiveNotice(content: string, isHtml: boolean): string {
+  if (!content) return "";
+  if (isHtml) {
+    return content
+      .replace(
+        /<p[^>]*>[\s\S]*?(?:Le portail du postulant est actuellement inactif et inaccessible|The applicant portal is currently inactive and inaccessible)[\s\S]*?<\/p>\s*/gi,
+        "",
+      )
+      .trim();
+  }
+  return content
+    .replace(
+      /(?:Le portail du postulant est actuellement inactif et inaccessible[^\n]*\n*|The applicant portal is currently inactive and inaccessible[^\n]*\n*)/gi,
+      "",
+    )
+    .trim();
+}
+
+export function getPortalInactiveNotice(
+  lang: "fr" | "en",
+  isHtml: boolean,
+  i18n?: TranslationService,
+): string {
+  const fallback = lang === "fr" ? PORTAL_NOTICE_FR : PORTAL_NOTICE_EN;
+  const text = i18n?.tLang
+    ? i18n.tLang("emailHeader.portalInactiveNotice", lang) || fallback
+    : fallback;
 
   if (isHtml) {
-    return `<p style="font-weight: bold; background-color: #ffedd5; color: #9a3412; padding: 12px; margin-bottom: 16px; border-left: 4px solid #f97316; border-radius: 4px;">${text}</p>\n`;
+    return `<p style="font-weight: bold; background-color: #fdba74; mso-highlight: #fdba74; color: #000000; padding: 10px 12px; margin-bottom: 16px; border-left: 4px solid #ea580c; border-radius: 4px;"><strong>${text}</strong></p>\n`;
   }
   return `${text}\n\n`;
 }
@@ -19,8 +55,12 @@ export function wrapBilingualEmail(
   i18n?: TranslationService,
   htmlDivider = '<hr class="my-6 border-slate-200" />\n',
 ): string {
-  const noticeFr = getPortalInactiveNotice('fr', isHtml);
-  const noticeEn = getPortalInactiveNotice('en', isHtml);
+  const noticeFr = hasPortalInactiveNotice(frBlock)
+    ? ""
+    : getPortalInactiveNotice("fr", isHtml, i18n);
+  const noticeEn = hasPortalInactiveNotice(enBlock)
+    ? ""
+    : getPortalInactiveNotice("en", isHtml, i18n);
   const fullFr = noticeFr + frBlock;
   const fullEn = noticeEn + enBlock;
 
@@ -276,6 +316,10 @@ export function extractMergedTasksBody(
         )
         .trim();
     }
+  }
+
+  if (extracted) {
+    extracted = stripPortalInactiveNotice(extracted, isHtml);
   }
 
   return extracted;

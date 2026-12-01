@@ -9,17 +9,22 @@ import {
 } from "./reorientation-email-sections.helper";
 
 export function buildReoBilingualEmail(this: any, isHtml: boolean): string {
-  const jobIds: string[] = this.eligibleJobs();
-  if (!this.showResultsPanel() && jobIds.length === 0) {
-    if (isHtml) {
-      return '<p class="text-slate-500 italic text-center mt-10">Sélectionnez au moins un critère de scolarité ou d\'expérience pour évaluer les métiers admissibles et générer le courriel de réorientation.</p>';
-    }
-    return "Sélectionnez au moins un critère de scolarité ou d'expérience pour générer le courriel.";
-  }
-
   const isEn = this.i18n?.isEn
     ? this.i18n.isEn()
     : this.i18n?.lang?.() === "en";
+  const jobIds: string[] = this.eligibleJobs();
+  if (!this.showResultsPanel()) {
+    if (isHtml) {
+      return (
+        this.i18n?.t?.("reoEmail.incompleteCriteriaHtml") ??
+        '<p class="text-slate-500 italic text-center mt-10">Sélectionnez au moins un critère de scolarité ou d\'expérience pour évaluer les métiers admissibles et générer le courriel de réorientation.</p>'
+      );
+    }
+    return (
+      this.i18n?.t?.("reoEmail.incompleteCriteriaPlain") ??
+      "Sélectionnez au moins un critère de scolarité ou d'expérience pour générer le courriel."
+    );
+  }
 
   if (this.age() !== null && this.age()! >= 57) {
     return buildAge57IneligibleEmail(this, isHtml, isEn);

@@ -2,6 +2,7 @@ import { Injectable, signal, computed, inject, effect } from "@angular/core";
 import { TranslationService } from "../app/i18n";
 import { JOBS_DICTIONARY } from "../app/i18n/dictionaries/jobs.dict";
 import { getForcesHelpCentreUrl } from "../app/data/app-links.data";
+import { getPortalInactiveNotice, hasPortalInactiveNotice } from "../app/components/shared/email-blocks.helper";
 
 export const DEFAULT_SIG_FR = `Cordialement,
 
@@ -301,15 +302,26 @@ export class SharedStateService {
     text = text.replace(regexEn, sigEn ? sigEn : "");
 
     const isEnMode = this.i18n?.isEn ? this.i18n.isEn() : false;
-    if (isEnMode && text.includes("______________________________________________________________________________")) {
-      const parts = text.split("______________________________________________________________________________");
+    const divider = "______________________________________________________________________________";
+    if (text.includes(divider)) {
+      const parts = text.split(divider);
       if (parts.length >= 2) {
-        let frPart = parts[0].trim();
-        let enPart = parts[1].trim();
-        frPart = frPart.replace(/^English message will follow\.\s*/i, "");
-        enPart = enPart.replace(/^Un message en français suivra\.\s*/i, "");
-        text = `Un message en français suivra.\n\n${enPart}\n\n______________________________________________________________________________\n\n${frPart}`;
+        let frPart = parts[0].trim().replace(/^(?:English message will follow\.?|English version will follow\.?)\s*/i, "");
+        let enPart = parts.slice(1).join(divider).trim().replace(/^Un message en français suivra\.?\s*/i, "");
+        if (!hasPortalInactiveNotice(frPart)) {
+          frPart = getPortalInactiveNotice('fr', false, this.i18n) + frPart;
+        }
+        if (!hasPortalInactiveNotice(enPart)) {
+          enPart = getPortalInactiveNotice('en', false, this.i18n) + enPart;
+        }
+        if (isEnMode) {
+          text = `Un message en français suivra.\n\n${enPart}\n\n${divider}\n\n${frPart}`;
+        } else {
+          text = `English message will follow.\n\n${frPart}\n\n${divider}\n\n${enPart}`;
+        }
       }
+    } else if (!hasPortalInactiveNotice(text)) {
+      text = getPortalInactiveNotice(isEnMode ? 'en' : 'fr', false, this.i18n) + text;
     }
     
     return text;
@@ -330,26 +342,61 @@ export class SharedStateService {
     html = html.replace(regexEn, htmlSigEn ? "<p>" + htmlSigEn + "</p>" : "");
 
     const isEnMode = this.i18n?.isEn ? this.i18n.isEn() : false;
-    if (isEnMode && (html.includes("______________________________________________________________________________") || html.includes("<hr"))) {
-      let divider = "<br><p>______________________________________________________________________________</p><br>";
-      let parts: string[] = [];
-      if (html.includes(divider)) {
-        parts = html.split(divider);
-      } else if (html.includes("<p>______________________________________________________________________________</p>")) {
-        divider = "<p>______________________________________________________________________________</p>";
+    let divider = "<br><p>______________________________________________________________________________</p><br>";
+    let parts: string[] = [];
+    if (html.includes(divider)) {
+      parts = html.split(divider);
+    } else if (html.includes("<p>______________________________________________________________________________</p>")) {
+      divider = "<p>______________________________________________________________________________</p>";
+      parts = html.split(divider);
+    } else if (/<hr\b[^>]*>/i.test(html)) {
+      const hrMatch = html.match(/<hr\b[^>]*>/i);
+      if (hrMatch) {
+        divider = hrMatch[0];
         parts = html.split(divider);
       }
-      if (parts.length >= 2) {
-        let frPart = parts[0];
-        let enPart = parts[1];
-        frPart = frPart.replace(/<div[^>]*>/, '').replace(/<p><span[^>]*>English message will follow\.<\/span><\/p>/gi, '').replace(/<p><strong>English message will follow\.<\/strong><\/p>/gi, '').trim();
-        enPart = enPart.replace(/<\/div>\s*$/, '').trim();
+    }
+
+    if (parts.length >= 2) {
+      let frPart = parts[0]
+        .replace(/<div[^>]*>/i, '')
+        .replace(/<p>(?:<span[^>]*>)?\s*English (?:message|version) will follow\.?\s*(?:<\/span>)?<\/p>/gi, '')
+        .replace(/<p><strong>\s*English (?:message|version) will follow\.?\s*<\/strong><\/p>/gi, '')
+        .trim();
+      let enPart = parts.slice(1).join(divider)
+        .replace(/<\/div>\s*$/i, '')
+        .replace(/<p>(?:<span[^>]*>)?\s*Un message en français suivra\.?\s*(?:<\/span>)?<\/p>/gi, '')
+        .replace(/<p><strong>\s*Un message en français suivra\.?\s*<\/strong><\/p>/gi, '')
+        .trim();
+
+      if (!hasPortalInactiveNotice(frPart)) {
+        frPart = getPortalInactiveNotice('fr', true, this.i18n) + frPart;
+      }
+      if (!hasPortalInactiveNotice(enPart)) {
+        enPart = getPortalInactiveNotice('en', true, this.i18n) + enPart;
+      }
+
+      if (isEnMode) {
         html = `<div style="font-family: Calibri, sans-serif; font-size: 11pt; color: #000;">` +
           `<p><span style="background-color: yellow;">Un message en français suivra.</span></p>` +
           enPart +
           divider +
           frPart +
           `</div>`;
+      } else {
+        html = `<div style="font-family: Calibri, sans-serif; font-size: 11pt; color: #000;">` +
+          `<p><span style="background-color: yellow;">English message will follow.</span></p>` +
+          frPart +
+          divider +
+          enPart +
+          `</div>`;
+      }
+    } else if (!hasPortalInactiveNotice(html)) {
+      const notice = getPortalInactiveNotice(isEnMode ? 'en' : 'fr', true, this.i18n);
+      if (/<div[^>]*>/i.test(html)) {
+        html = html.replace(/(<div[^>]*>)/i, `$1\n${notice}`);
+      } else {
+        html = notice + html;
       }
     }
     

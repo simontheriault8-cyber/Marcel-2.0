@@ -1,4 +1,5 @@
 import { getInapteMedicalSubject } from "./gd-inapte-medical-email.generator";
+import { getPortalInactiveNotice } from "../components/shared/email-blocks.helper";
 import {
   TEAMS_CEREMONY_URL_MS,
   TEAMS_CEREMONY_URL_LIVE,
@@ -201,8 +202,8 @@ export function getRappelCeremonieSectionHtmlEn(this: any): string {
 
 export function getRappelCeremonieEmailPlain(this: any): string {
     const isEn = this.i18n?.isEn ? this.i18n.isEn() : (this.i18n?.lang?.() === 'en');
-    const fr = this.getRappelCeremonieSectionPlainFr();
-    const en = this.getRappelCeremonieSectionPlainEn();
+    const fr = getPortalInactiveNotice('fr', false, this.i18n) + this.getRappelCeremonieSectionPlainFr();
+    const en = getPortalInactiveNotice('en', false, this.i18n) + this.getRappelCeremonieSectionPlainEn();
     const sigFr = this.getSignatureFr();
     const sigEn = this.getSignatureEn();
     if (isEn) {
@@ -213,8 +214,8 @@ export function getRappelCeremonieEmailPlain(this: any): string {
 
 export function getRappelCeremonieEmailHtml(this: any): string {
     const isEn = this.i18n?.isEn ? this.i18n.isEn() : (this.i18n?.lang?.() === 'en');
-    const fr = this.getRappelCeremonieSectionHtmlFr();
-    const en = this.getRappelCeremonieSectionHtmlEn();
+    const fr = getPortalInactiveNotice('fr', true, this.i18n) + this.getRappelCeremonieSectionHtmlFr();
+    const en = getPortalInactiveNotice('en', true, this.i18n) + this.getRappelCeremonieSectionHtmlEn();
     const sigFr = this.getHtmlSignatureFr();
     const sigEn = this.getHtmlSignatureEn();
     let html = `<div style="font-family: Calibri, sans-serif; font-size: 11pt; color: #000;">`;
@@ -248,8 +249,8 @@ export function getTentativeOffreGdSectionPlainEn(this: any): string {
 
 export function getTentativeOffreGdEmailPlain(this: any): string {
     const isEn = this.i18n?.isEn ? this.i18n.isEn() : (this.i18n?.lang?.() === 'en');
-    const fr = this.getTentativeOffreGdSectionPlainFr();
-    const en = this.getTentativeOffreGdSectionPlainEn();
+    const fr = getPortalInactiveNotice('fr', false, this.i18n) + this.getTentativeOffreGdSectionPlainFr();
+    const en = getPortalInactiveNotice('en', false, this.i18n) + this.getTentativeOffreGdSectionPlainEn();
     const sigFr = this.getSignatureFr();
     const sigEn = this.getSignatureEn();
     if (isEn) {
@@ -276,8 +277,8 @@ export function getTentativeOffreGdSectionHtmlEn(this: any): string {
 
 export function getTentativeOffreGdEmailHtml(this: any): string {
     const isEn = this.i18n?.isEn ? this.i18n.isEn() : (this.i18n?.lang?.() === 'en');
-    const fr = this.getTentativeOffreGdSectionHtmlFr();
-    const en = this.getTentativeOffreGdSectionHtmlEn();
+    const fr = getPortalInactiveNotice('fr', true, this.i18n) + this.getTentativeOffreGdSectionHtmlFr();
+    const en = getPortalInactiveNotice('en', true, this.i18n) + this.getTentativeOffreGdSectionHtmlEn();
     const sigFr = this.getHtmlSignatureFr();
     const sigEn = this.getHtmlSignatureEn();
     let html = `<div style="font-family: Calibri, sans-serif; font-size: 11pt; color: #000;">`;
@@ -305,10 +306,10 @@ export function getVerificationCadetEmailPlain(this: any): string {
     const isEn = this.i18n?.isEn ? this.i18n.isEn() : (this.i18n?.lang?.() === 'en');
     if (isEn) {
       const sigEn = this.getSignatureEn();
-      return `Hello,\n\nCould you please confirm if the following applicant has an assigned cadet service number and if possible provide their cadet information record?\n\nLast Name : \nFirst Name : \nDOB : \n\n${sigEn}`;
+      return getPortalInactiveNotice('en', false, this.i18n) + `Hello,\n\nCould you please confirm if the following applicant has an assigned cadet service number and if possible provide their cadet information record?\n\nLast Name : \nFirst Name : \nDOB : \n\n${sigEn}`;
     }
     const sigFr = this.getSignatureFr();
-    return `Bonjour,\n\nPourriez-vous me confirmer si le postulant suivant a un matricule attribué comme cadet et si possible avoir sa fiche de renseignements de cadet?\n\nNom : \nPrénom : \nDDN : \n\n${sigFr}`;
+    return getPortalInactiveNotice('fr', false, this.i18n) + `Bonjour,\n\nPourriez-vous me confirmer si le postulant suivant a un matricule attribué comme cadet et si possible avoir sa fiche de renseignements de cadet?\n\nNom : \nPrénom : \nDDN : \n\n${sigFr}`;
   }
 
 export function getVerificationCadetEmailHtml(this: any): string {
@@ -316,6 +317,7 @@ export function getVerificationCadetEmailHtml(this: any): string {
     if (isEn) {
       const sigEn = this.getHtmlSignatureEn();
       return `<div style="font-family: Calibri, sans-serif; font-size: 11pt; color: #000;">` +
+        getPortalInactiveNotice('en', true, this.i18n) +
         `<p style="margin-top: 0cm; margin-bottom: 12.0pt; line-height: normal; font-family: Calibri, sans-serif; font-size: 11.0pt; color: #000000;">Hello,</p>` +
         `<p style="margin-top: 0cm; margin-bottom: 12.0pt; line-height: normal; font-family: Calibri, sans-serif; font-size: 11.0pt; color: #000000;">Could you please confirm if the following applicant has an assigned cadet service number and if possible provide their cadet information record?</p>` +
         `<p style="margin-top: 0cm; margin-bottom: 12.0pt; line-height: normal; font-family: Calibri, sans-serif; font-size: 11.0pt; color: #000000;">Last Name : <br>First Name : <br>DOB : </p>` +
@@ -324,6 +326,7 @@ export function getVerificationCadetEmailHtml(this: any): string {
     }
     const sigFr = this.getHtmlSignatureFr();
     return `<div style="font-family: Calibri, sans-serif; font-size: 11pt; color: #000;">` +
+      getPortalInactiveNotice('fr', true, this.i18n) +
       `<p style="margin-top: 0cm; margin-bottom: 12.0pt; line-height: normal; font-family: Calibri, sans-serif; font-size: 11.0pt; color: #000000;">Bonjour,</p>` +
       `<p style="margin-top: 0cm; margin-bottom: 12.0pt; line-height: normal; font-family: Calibri, sans-serif; font-size: 11.0pt; color: #000000;">Pourriez-vous me confirmer si le postulant suivant a un matricule attribué comme cadet et si possible avoir sa fiche de renseignements de cadet?</p>` +
       `<p style="margin-top: 0cm; margin-bottom: 12.0pt; line-height: normal; font-family: Calibri, sans-serif; font-size: 11.0pt; color: #000000;">Nom : <br>Prénom : <br>DDN : </p>` +
@@ -366,8 +369,8 @@ export function getBrisBailEntreposageSectionPlainEn(this: any): string {
 
 export function getBrisBailEntreposageEmailPlain(this: any): string {
     const isEn = this.i18n?.isEn ? this.i18n.isEn() : (this.i18n?.lang?.() === 'en');
-    const fr = this.getBrisBailEntreposageSectionPlainFr();
-    const en = this.getBrisBailEntreposageSectionPlainEn();
+    const fr = getPortalInactiveNotice('fr', false, this.i18n) + this.getBrisBailEntreposageSectionPlainFr();
+    const en = getPortalInactiveNotice('en', false, this.i18n) + this.getBrisBailEntreposageSectionPlainEn();
     const sigFr = this.getSignatureFr();
     const sigEn = this.getSignatureEn();
     if (isEn) {
@@ -414,8 +417,8 @@ export function getBrisBailEntreposageSectionHtmlEn(this: any): string {
 
 export function getBrisBailEntreposageEmailHtml(this: any): string {
     const isEn = this.i18n?.isEn ? this.i18n.isEn() : (this.i18n?.lang?.() === 'en');
-    const fr = this.getBrisBailEntreposageSectionHtmlFr();
-    const en = this.getBrisBailEntreposageSectionHtmlEn();
+    const fr = getPortalInactiveNotice('fr', true, this.i18n) + this.getBrisBailEntreposageSectionHtmlFr();
+    const en = getPortalInactiveNotice('en', true, this.i18n) + this.getBrisBailEntreposageSectionHtmlEn();
     const sigFr = this.getHtmlSignatureFr();
     const sigEn = this.getHtmlSignatureEn();
     let html = `<div style="font-family: Calibri, sans-serif; font-size: 11pt; color: #000;">`;
@@ -443,10 +446,10 @@ export function getDemandeNavTanEmailPlain(this: any): string {
     const isEn = this.i18n?.isEn ? this.i18n.isEn() : (this.i18n?.lang?.() === 'en');
     if (isEn) {
       const sigEn = this.getSignatureEn();
-      return `Hello,\n\nCould you please provide a NAV/TAN number for the following applicant:\n\nSN: XXXXXXXX\nRANK : APPL/POST CIV\nFIRST NAME : XXXXXXX\nNAME : XXXXXXX\nPON :  281(QUEBEC)\nUIC : 0202(QC)\nPROV OF EMPLOYMENT :  QC\nCSPN Date : day-to-day -month-year\n\n${sigEn}`;
+      return getPortalInactiveNotice('en', false, this.i18n) + `Hello,\n\nCould you please provide a NAV/TAN number for the following applicant:\n\nSN: XXXXXXXX\nRANK : APPL/POST CIV\nFIRST NAME : XXXXXXX\nNAME : XXXXXXX\nPON :  281(QUEBEC)\nUIC : 0202(QC)\nPROV OF EMPLOYMENT :  QC\nCSPN Date : day-to-day -month-year\n\n${sigEn}`;
     }
     const sigFr = this.getSignatureFr();
-    return `Bonjour,\n\nPourriez-vous nous donner un numéro de NAV/TAN pour le postulant suivant svp:\n\nSN: XXXXXXXX\nRANK : APPL/POST CIV\nFIRST NAME : XXXXXXX\nNAME : XXXXXXX\nPON :  281(QUEBEC)\nUIC : 0202(QC)\nPROV OF EMPLOYMENT :  QC\nDate de CSPN : jour-au jour -mois-année\n\n${sigFr}`;
+    return getPortalInactiveNotice('fr', false, this.i18n) + `Bonjour,\n\nPourriez-vous nous donner un numéro de NAV/TAN pour le postulant suivant svp:\n\nSN: XXXXXXXX\nRANK : APPL/POST CIV\nFIRST NAME : XXXXXXX\nNAME : XXXXXXX\nPON :  281(QUEBEC)\nUIC : 0202(QC)\nPROV OF EMPLOYMENT :  QC\nDate de CSPN : jour-au jour -mois-année\n\n${sigFr}`;
   }
 
 export function getDemandeNavTanEmailHtml(this: any): string {
@@ -454,6 +457,7 @@ export function getDemandeNavTanEmailHtml(this: any): string {
     if (isEn) {
       const sigEn = this.getHtmlSignatureEn();
       return `<div style="font-family: Calibri, sans-serif; font-size: 11pt; color: #000;">` +
+        getPortalInactiveNotice('en', true, this.i18n) +
         `<p style="margin-top: 0cm; margin-bottom: 12.0pt; line-height: normal; font-family: Calibri, sans-serif; font-size: 11.0pt; color: #000000;">Hello,</p>` +
         `<p style="margin-top: 0cm; margin-bottom: 12.0pt; line-height: normal; font-family: Calibri, sans-serif; font-size: 11.0pt; color: #000000;">Could you please provide a NAV/TAN number for the following applicant:</p>` +
         `<p style="margin-top: 0cm; margin-bottom: 12.0pt; line-height: normal; font-family: Calibri, sans-serif; font-size: 11.0pt; color: #000000;">` +
@@ -471,6 +475,7 @@ export function getDemandeNavTanEmailHtml(this: any): string {
     }
     const sigFr = this.getHtmlSignatureFr();
     return `<div style="font-family: Calibri, sans-serif; font-size: 11pt; color: #000;">` +
+      getPortalInactiveNotice('fr', true, this.i18n) +
       `<p style="margin-top: 0cm; margin-bottom: 12.0pt; line-height: normal; font-family: Calibri, sans-serif; font-size: 11.0pt; color: #000000;">Bonjour,</p>` +
       `<p style="margin-top: 0cm; margin-bottom: 12.0pt; line-height: normal; font-family: Calibri, sans-serif; font-size: 11.0pt; color: #000000;">Pourriez-vous nous donner un numéro de NAV/TAN pour le postulant suivant svp:</p>` +
       `<p style="margin-top: 0cm; margin-bottom: 12.0pt; line-height: normal; font-family: Calibri, sans-serif; font-size: 11.0pt; color: #000000;">` +
@@ -492,10 +497,10 @@ export function getDemandeAutorisationCspnEmailPlain(this: any): string {
     const isEn = this.i18n?.isEn ? this.i18n.isEn() : (this.i18n?.lang?.() === 'en');
     if (isEn) {
       const sigEn = this.getSignatureEn();
-      return `Hello,\n\nHere is an authorization request for a CSPN.\n\nAlpha : XXX\nNM : XXX\nLast Name : XXX\nFirst Name : XXX\nOccupation : XXX\n\n${sigEn}`;
+      return getPortalInactiveNotice('en', false, this.i18n) + `Hello,\n\nHere is an authorization request for a CSPN.\n\nAlpha : XXX\nNM : XXX\nLast Name : XXX\nFirst Name : XXX\nOccupation : XXX\n\n${sigEn}`;
     }
     const sigFr = this.getSignatureFr();
-    return `Bonjour,\n\nVoici une demande d’autorisation pour un CSPN.\n\nAlpha : XXX\nNM : XXX\nNom : XXX\nPrénom : XXX\nMétier : XXX\n\n${sigFr}`;
+    return getPortalInactiveNotice('fr', false, this.i18n) + `Bonjour,\n\nVoici une demande d’autorisation pour un CSPN.\n\nAlpha : XXX\nNM : XXX\nNom : XXX\nPrénom : XXX\nMétier : XXX\n\n${sigFr}`;
   }
 
 export function getDemandeAutorisationCspnEmailHtml(this: any): string {
@@ -503,6 +508,7 @@ export function getDemandeAutorisationCspnEmailHtml(this: any): string {
     if (isEn) {
       const sigEn = this.getHtmlSignatureEn();
       return `<div style="font-family: Calibri, sans-serif; font-size: 11pt; color: #000;">` +
+        getPortalInactiveNotice('en', true, this.i18n) +
         `<p style="margin-top: 0cm; margin-bottom: 12.0pt; line-height: normal; font-family: Calibri, sans-serif; font-size: 11.0pt; color: #000000;">Hello,</p>` +
         `<p style="margin-top: 0cm; margin-bottom: 12.0pt; line-height: normal; font-family: Calibri, sans-serif; font-size: 11.0pt; color: #000000;">Here is an authorization request for a CSPN.</p>` +
         `<p style="margin-top: 0cm; margin-bottom: 12.0pt; line-height: normal; font-family: Calibri, sans-serif; font-size: 11.0pt; color: #000000;">` +
@@ -517,6 +523,7 @@ export function getDemandeAutorisationCspnEmailHtml(this: any): string {
     }
     const sigFr = this.getHtmlSignatureFr();
     return `<div style="font-family: Calibri, sans-serif; font-size: 11pt; color: #000;">` +
+      getPortalInactiveNotice('fr', true, this.i18n) +
       `<p style="margin-top: 0cm; margin-bottom: 12.0pt; line-height: normal; font-family: Calibri, sans-serif; font-size: 11.0pt; color: #000000;">Bonjour,</p>` +
       `<p style="margin-top: 0cm; margin-bottom: 12.0pt; line-height: normal; font-family: Calibri, sans-serif; font-size: 11.0pt; color: #000000;">Voici une demande d’autorisation pour un CSPN.</p>` +
       `<p style="margin-top: 0cm; margin-bottom: 12.0pt; line-height: normal; font-family: Calibri, sans-serif; font-size: 11.0pt; color: #000000;">` +
@@ -557,8 +564,8 @@ export function getDocumentsConjointDeFaitSectionPlainEn(this: any): string {
 
 export function getDocumentsConjointDeFaitEmailPlain(this: any): string {
     const isEn = this.i18n?.isEn ? this.i18n.isEn() : (this.i18n?.lang?.() === 'en');
-    const fr = this.getDocumentsConjointDeFaitSectionPlainFr();
-    const en = this.getDocumentsConjointDeFaitSectionPlainEn();
+    const fr = getPortalInactiveNotice('fr', false, this.i18n) + this.getDocumentsConjointDeFaitSectionPlainFr();
+    const en = getPortalInactiveNotice('en', false, this.i18n) + this.getDocumentsConjointDeFaitSectionPlainEn();
     const sigFr = this.getSignatureFr();
     const sigEn = this.getSignatureEn();
     if (isEn) {
@@ -601,8 +608,8 @@ export function getDocumentsConjointDeFaitSectionHtmlEn(this: any): string {
 
 export function getDocumentsConjointDeFaitEmailHtml(this: any): string {
     const isEn = this.i18n?.isEn ? this.i18n.isEn() : (this.i18n?.lang?.() === 'en');
-    const fr = this.getDocumentsConjointDeFaitSectionHtmlFr();
-    const en = this.getDocumentsConjointDeFaitSectionHtmlEn();
+    const fr = getPortalInactiveNotice('fr', true, this.i18n) + this.getDocumentsConjointDeFaitSectionHtmlFr();
+    const en = getPortalInactiveNotice('en', true, this.i18n) + this.getDocumentsConjointDeFaitSectionHtmlEn();
     const sigFr = this.getHtmlSignatureFr();
     const sigEn = this.getHtmlSignatureEn();
     let html = `<div style="font-family: Calibri, sans-serif; font-size: 11pt; color: #000;">`;
@@ -630,10 +637,10 @@ export function getDemandeSdpmConjointMilitaireEmailPlain(this: any): string {
     const isEn = this.i18n?.isEn ? this.i18n.isEn() : (this.i18n?.lang?.() === 'en');
     if (isEn) {
       const sigEn = this.getSignatureEn();
-      return `Hello,\n\nProcessing requires MPRR/SDPM for the following member:\n\nService Number : XXXXX\nFirst Name : XXXXX\nLAST NAME : XXXXX\nDate of Birth : XXXXX\nReg F\n\n${sigEn}`;
+      return getPortalInactiveNotice('en', false, this.i18n) + `Hello,\n\nProcessing requires MPRR/SDPM for the following member:\n\nService Number : XXXXX\nFirst Name : XXXXX\nLAST NAME : XXXXX\nDate of Birth : XXXXX\nReg F\n\n${sigEn}`;
     }
     const sigFr = this.getSignatureFr();
-    return `Bonjour,\n\nLe traitement aurait besoin de SDPM/MPRR pour le membre suivant :\n\nMatricule : XXXXX\nPrénom : XXXXX\nNOM : XXXXX\nDate de naissance : XXXXX\nF rég\n\n${sigFr}`;
+    return getPortalInactiveNotice('fr', false, this.i18n) + `Bonjour,\n\nLe traitement aurait besoin de SDPM/MPRR pour le membre suivant :\n\nMatricule : XXXXX\nPrénom : XXXXX\nNOM : XXXXX\nDate de naissance : XXXXX\nF rég\n\n${sigFr}`;
   }
 
 export function getDemandeSdpmConjointMilitaireEmailHtml(this: any): string {
@@ -641,6 +648,7 @@ export function getDemandeSdpmConjointMilitaireEmailHtml(this: any): string {
     if (isEn) {
       const sigEn = this.getHtmlSignatureEn();
       return `<div style="font-family: Calibri, sans-serif; font-size: 11pt; color: #000;">` +
+        getPortalInactiveNotice('en', true, this.i18n) +
         `<p style="margin-top: 0cm; margin-bottom: 12.0pt; line-height: normal; font-family: Calibri, sans-serif; font-size: 11.0pt; color: #000000;">Hello,</p>` +
         `<p style="margin-top: 0cm; margin-bottom: 12.0pt; line-height: normal; font-family: Calibri, sans-serif; font-size: 11.0pt; color: #000000;">Processing requires MPRR/SDPM for the following member:</p>` +
         `<p style="margin-top: 0cm; margin-bottom: 12.0pt; line-height: normal; font-family: Calibri, sans-serif; font-size: 11.0pt; color: #000000;">` +
@@ -655,6 +663,7 @@ export function getDemandeSdpmConjointMilitaireEmailHtml(this: any): string {
     }
     const sigFr = this.getHtmlSignatureFr();
     return `<div style="font-family: Calibri, sans-serif; font-size: 11pt; color: #000;">` +
+      getPortalInactiveNotice('fr', true, this.i18n) +
       `<p style="margin-top: 0cm; margin-bottom: 12.0pt; line-height: normal; font-family: Calibri, sans-serif; font-size: 11.0pt; color: #000000;">Bonjour,</p>` +
       `<p style="margin-top: 0cm; margin-bottom: 12.0pt; line-height: normal; font-family: Calibri, sans-serif; font-size: 11.0pt; color: #000000;">Le traitement aurait besoin de SDPM/MPRR pour le membre suivant :</p>` +
       `<p style="margin-top: 0cm; margin-bottom: 12.0pt; line-height: normal; font-family: Calibri, sans-serif; font-size: 11.0pt; color: #000000;">` +
@@ -674,7 +683,8 @@ export function getTestEsomConfirmationEmailPlain(this: any): string {
     const isEn = this.i18n?.isEn ? this.i18n.isEn() : (this.i18n?.lang?.() === 'en');
     if (isEn) {
       const sigEn = this.getSignatureEn();
-      return `Hello Mr./Ms. XXXXXX,\n\n` +
+      return getPortalInactiveNotice('en', false, this.i18n) +
+        `Hello Mr./Ms. XXXXXX,\n\n` +
         `As part of your occupation choice; XXXXXXXXX, you have an aptitude test to complete; the MOST (Maritime Officer Selection Test).\n\n` +
         `This test is designed to evaluate your cognitive skills in memory, decision-making, and selective attention.\n\n` +
         `This 60-question multiple-choice test takes approximately 1.5 hours.\n\n` +
@@ -685,7 +695,8 @@ export function getTestEsomConfirmationEmailPlain(this: any): string {
         `${sigEn}`;
     }
     const sigFr = this.getSignatureFr();
-    return `Bonjour M. XXXXXX,\n\n` +
+    return getPortalInactiveNotice('fr', false, this.i18n) +
+      `Bonjour M. XXXXXX,\n\n` +
       `Dans le cadre de votre choix de métier; XXXXXXXXX, vous avez un test d’aptitudes à compléter; le ESOM (examen de sélection des officiers de la marine).\n\n` +
       `Cet examen a pour but d’évaluer vos habiletés cognitives dans les domaines de la mémorisation, de la prise de décision et de l’attention sélective.\n\n` +
       `Ce test de 60 questions est à choix multiples et il est d’une durée d’environ 1h30.\n\n` +
@@ -702,6 +713,7 @@ export function getTestEsomConfirmationEmailHtml(this: any): string {
     if (isEn) {
       const sigEn = this.getHtmlSignatureEn();
       return `<div style="font-family: Calibri, sans-serif; font-size: 11pt; color: #000;">` +
+        getPortalInactiveNotice('en', true, this.i18n) +
         `<p style="margin-top: 0cm; margin-bottom: 12.0pt; line-height: normal; font-family: Calibri, sans-serif; font-size: 11.0pt; color: #000000;">Hello Mr./Ms. XXXXXX,</p>` +
         `<p style="margin-top: 0cm; margin-bottom: 12.0pt; line-height: normal; font-family: Calibri, sans-serif; font-size: 11.0pt; color: #000000;">As part of your occupation choice; XXXXXXXXX, you have an aptitude test to complete; the MOST (Maritime Officer Selection Test).</p>` +
         `<p style="margin-top: 0cm; margin-bottom: 12.0pt; line-height: normal; font-family: Calibri, sans-serif; font-size: 11.0pt; color: #000000;">This test is designed to evaluate your cognitive skills in memory, decision-making, and selective attention.</p>` +
@@ -717,6 +729,7 @@ export function getTestEsomConfirmationEmailHtml(this: any): string {
     }
     const sigFr = this.getHtmlSignatureFr();
     return `<div style="font-family: Calibri, sans-serif; font-size: 11pt; color: #000;">` +
+      getPortalInactiveNotice('fr', true, this.i18n) +
       `<p style="margin-top: 0cm; margin-bottom: 12.0pt; line-height: normal; font-family: Calibri, sans-serif; font-size: 11.0pt; color: #000000;">Bonjour M. XXXXXX,</p>` +
       `<p style="margin-top: 0cm; margin-bottom: 12.0pt; line-height: normal; font-family: Calibri, sans-serif; font-size: 11.0pt; color: #000000;">Dans le cadre de votre choix de métier; XXXXXXXXX, vous avez un test d’aptitudes à compléter; le ESOM (examen de sélection des officiers de la marine).</p>` +
       `<p style="margin-top: 0cm; margin-bottom: 12.0pt; line-height: normal; font-family: Calibri, sans-serif; font-size: 11.0pt; color: #000000;">Cet examen a pour but d’évaluer vos habiletés cognitives dans les domaines de la mémorisation, de la prise de décision et de l’attention sélective.</p>` +

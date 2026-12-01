@@ -287,7 +287,7 @@ export function getCompliantEmailHtml(this: any): string {
     const dossierJobs = this.getDossierJobObjects().filter((j: any) => j.id !== '00003');
 
     // --- FRENCH BLOCK ---
-    let frHtml = `<p>Bonjour,</p>`;
+    let frHtml = getPortalInactiveNotice('fr', true, this.i18n) + `<p>Bonjour,</p>`;
     frHtml += `<p>Merci beaucoup d’avoir fourni vos documents et fait votre choix de profession.</p>`;
     frHtml += `<p>Afin de pouvoir continuer votre processus, vous devrez <span style="background-color: #00FF00; font-weight: bold; padding: 0 4px;">OBLIGATOIREMENT</span> :</p>`;
     
@@ -316,7 +316,7 @@ export function getCompliantEmailHtml(this: any): string {
     frHtml += `<p>` + this.getHtmlSignatureFr() + `</p>`;
 
     // --- ENGLISH BLOCK ---
-    let enHtml = `<p>Hello,</p>`;
+    let enHtml = getPortalInactiveNotice('en', true, this.i18n) + `<p>Hello,</p>`;
     enHtml += `<p>Thank you very much for providing your documents and selecting your preferred occupation.</p>`;
     enHtml += `<p>In order to continue your application process, You will be <span style="background-color: #00FF00; font-weight: bold; padding: 0 4px;">REQUIRED</span> to:</p>`;
 
@@ -367,7 +367,7 @@ export function getCompliantEmailPlain(this: any): string {
     const dossierJobs = this.getDossierJobObjects().filter((j: any) => j.id !== '00003');
 
     // --- FRENCH ---
-    let frPlain = `Bonjour,\n\n`;
+    let frPlain = getPortalInactiveNotice('fr', false, this.i18n) + `Bonjour,\n\n`;
     frPlain += `Merci beaucoup d’avoir fourni vos documents et fait votre choix de profession.\n\n`;
     frPlain += `Afin de pouvoir continuer votre processus, vous devrez OBLIGATOIREMENT :\n\n`;
     frPlain += `1-Vous informer :\n`;
@@ -389,7 +389,7 @@ export function getCompliantEmailPlain(this: any): string {
     frPlain += this.getSignatureFr();
 
     // --- ENGLISH ---
-    let enPlain = `Hello,\n\n`;
+    let enPlain = getPortalInactiveNotice('en', false, this.i18n) + `Hello,\n\n`;
     enPlain += `Thank you very much for providing your documents and selecting your preferred occupation.\n\n`;
     enPlain += `In order to continue your application process, You will be REQUIRED to:\n\n`;
     enPlain += `1- Inform yourself :\n`;
@@ -471,7 +471,7 @@ export function getCompliantPforEmailHtml(this: any): string {
     const dossierJobs = this.getDossierJobObjects().filter((j) => j.id !== '00003');
 
     // --- FRENCH BLOCK ---
-    let frHtml = `<p>Bonjour,</p>`;
+    let frHtml = getPortalInactiveNotice('fr', true, this.i18n) + `<p>Bonjour,</p>`;
     frHtml += `<p>Merci beaucoup d’avoir fourni vos documents et fait votre choix de profession.<br>`;
     frHtml += `Afin de pouvoir continuer votre processus, vous devrez <span style="background-color: #00FF00; font-weight: bold; padding: 0 4px;">OBLIGATOIREMENT</span> :</p>`;
 
@@ -509,7 +509,7 @@ export function getCompliantPforEmailHtml(this: any): string {
     frHtml += `<p>` + this.getHtmlSignatureFr() + `</p>`;
 
     // --- ENGLISH BLOCK ---
-    let enHtml = `<p>Hello,</p>`;
+    let enHtml = getPortalInactiveNotice('en', true, this.i18n) + `<p>Hello,</p>`;
     enHtml += `<p>Thank you very much for providing your documents and selecting your preferred occupation.<br>`;
     enHtml += `In order to continue your application process, You will be <span style="background-color: #00FF00; font-weight: bold; padding: 0 4px;">REQUIRED</span> to:</p>`;
 
@@ -630,7 +630,7 @@ export function getCompliantPforEmailPlain(this: any): string {
     const dossierJobs = this.getDossierJobObjects().filter((j) => j.id !== '00003');
 
     // --- FRENCH ---
-    let frPlain = `Bonjour,\n\n`;
+    let frPlain = getPortalInactiveNotice('fr', false, this.i18n) + `Bonjour,\n\n`;
     frPlain += `Merci beaucoup d’avoir fourni vos documents et fait votre choix de profession.\n`;
     frPlain += `Afin de pouvoir continuer votre processus, vous devrez OBLIGATOIREMENT :\n\n`;
     frPlain += `    1- Vous informer :\n`;
@@ -660,7 +660,7 @@ export function getCompliantPforEmailPlain(this: any): string {
     frPlain += this.getSignatureFr();
 
     // --- ENGLISH ---
-    let enPlain = `Hello,\n\n`;
+    let enPlain = getPortalInactiveNotice('en', false, this.i18n) + `Hello,\n\n`;
     enPlain += `Thank you very much for providing your documents and selecting your preferred occupation.\n`;
     enPlain += `In order to continue your application process, You will be REQUIRED to:\n\n`;
     enPlain += `1- Inform yourself :\n`;
@@ -698,7 +698,7 @@ export function getCompliantPforEmailPlain(this: any): string {
 
 export function getCompliantPforLienPaEmailHtml(this: any): string {
     const isEn = this.i18n?.isEn ? this.i18n.isEn() : (this.i18n?.lang?.() === 'en');
-    let frHtml = `<p>Bonjour,</p>`;
+    let frHtml = getPortalInactiveNotice('fr', true, this.i18n) + `<p>Bonjour,</p>`;
     frHtml += `<p>Nous vous remercions de votre intérêt envers les Forces armées canadiennes (FAC). Dans votre demande, vous avez sélectionné le Programme de Formation des Officiers de la Régulière (PFOR).</p>`;
     frHtml += `<p>Malgré que vous ayez déjà déposer tous vos documents scolaires sur votre portail du postulant, vous devez <span style="background-color: #FFFF00;">obligatoirement</span> les déposer aussi sur le portail du Collège militaire royal du Canada (CMR) afin de poursuivre le traitement de votre demande. Le Collège militaire royal du Canada (CMR) doit évaluer votre potentiel académique en regardant tous ces documents. Veuillez lire les instructions en entier avant de procéder sur le site web du CMR.</p>`;
     frHtml += `<p><strong>Voici comment procéder pour leur transmettre :</strong></p>`;
@@ -722,7 +722,7 @@ export function getCompliantPforLienPaEmailHtml(this: any): string {
     frHtml += `<p>` + this.getHtmlSignatureFr() + `</p>`;
 
     // --- ENGLISH BLOCK ---
-    let enHtml = `<p>Hello,</p>`;
+    let enHtml = getPortalInactiveNotice('en', true, this.i18n) + `<p>Hello,</p>`;
     enHtml += `<p>Thank you for your interest in the Canadian Armed Forces (CAF). In your application, you selected the Regular Officer Training Plan (ROTP).</p>`;
     enHtml += `<p>Even though you have already uploaded all your academic documents on your applicant portal, you <span style="background-color: #FFFF00;">must</span> also upload them on the Royal Military College of Canada (RMC) portal in order to continue processing your application. The Royal Military College of Canada (RMC) must evaluate your academic potential by reviewing all these documents. Please read the full instructions before proceeding on the RMC website.</p>`;
     enHtml += `<p><strong>Here is how to proceed to submit them to them:</strong></p>`;
@@ -763,7 +763,7 @@ export function getCompliantPforLienPaEmailHtml(this: any): string {
 
 export function getCompliantPforLienPaEmailPlain(this: any): string {
     const isEn = this.i18n?.isEn ? this.i18n.isEn() : (this.i18n?.lang?.() === 'en');
-    let frPlain = `Bonjour,\n\n`;
+    let frPlain = getPortalInactiveNotice('fr', false, this.i18n) + `Bonjour,\n\n`;
     frPlain += `Nous vous remercions de votre intérêt envers les Forces armées canadiennes (FAC). Dans votre demande, vous avez sélectionné le Programme de Formation des Officiers de la Régulière (PFOR).\n\n`;
     frPlain += `Malgré que vous ayez déjà déposer tous vos documents scolaires sur votre portail du postulant, vous devez OBLIGATOIREMENT les déposer aussi sur le portail du Collège militaire royal du Canada (CMR) afin de poursuivre le traitement de votre demande. Le Collège militaire royal du Canada (CMR) doit évaluer votre potentiel académique en regardant tous ces documents. Veuillez lire les instructions en entier avant de procéder sur le site web du CMR.\n\n`;
     frPlain += `Voici comment procéder pour leur transmettre :\n\n`;
@@ -780,7 +780,7 @@ export function getCompliantPforLienPaEmailPlain(this: any): string {
     frPlain += `Nous vous remercions de votre intérêt à joindre les Forces armées canadiennes.\n\n`;
     frPlain += this.getSignatureFr();
 
-    let enPlain = `Hello,\n\n`;
+    let enPlain = getPortalInactiveNotice('en', false, this.i18n) + `Hello,\n\n`;
     enPlain += `Thank you for your interest in the Canadian Armed Forces (CAF). In your application, you selected the Regular Officer Training Plan (ROTP).\n\n`;
     enPlain += `Even though you have already uploaded all your academic documents on your applicant portal, you MUST also upload them on the Royal Military College of Canada (RMC) portal in order to continue processing your application. The Royal Military College of Canada (RMC) must evaluate your academic potential by reviewing all these documents. Please read the full instructions before proceeding on the RMC website.\n\n`;
     enPlain += `Here is how to proceed to submit them to them:\n\n`;

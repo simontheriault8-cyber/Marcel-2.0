@@ -1,5 +1,6 @@
 import { SafeHtml } from "@angular/platform-browser";
 import { PORTAL_CANDIDATE_URL, SELFIE_EXAMPLE_URL } from "../data/app-links.data";
+import { getPortalInactiveNotice } from "../components/shared/email-blocks.helper";
 
   // --- Premier Contact Methods ---
 export function getPremierContactSelectedTasks(this: any):  {
@@ -158,8 +159,8 @@ Thank you for your cooperation.`;
 
 export function getPremierContactEmailPlain(this: any): string {
     const isEn = this.i18n?.isEn ? this.i18n.isEn() : (this.i18n?.lang?.() === 'en');
-    const fr = this.getPremierContactSectionPlainFr();
-    const en = this.getPremierContactSectionPlainEn();
+    const fr = getPortalInactiveNotice('fr', false, this.i18n) + this.getPremierContactSectionPlainFr();
+    const en = getPortalInactiveNotice('en', false, this.i18n) + this.getPremierContactSectionPlainEn();
     const sigFr = this.getSignatureFr();
     const sigEn = this.getSignatureEn();
     if (isEn) {
@@ -229,20 +230,22 @@ export function getPremierContactEmailHtml(this: any): string {
     const isEn = this.i18n?.isEn ? this.i18n.isEn() : (this.i18n?.lang?.() === 'en');
     const sigFr = this.getHtmlSignatureFr();
     const sigEn = this.getHtmlSignatureEn();
+    const noticeFr = getPortalInactiveNotice('fr', true, this.i18n);
+    const noticeEn = getPortalInactiveNotice('en', true, this.i18n);
     let html = `<div style="font-family: Calibri, sans-serif; font-size: 11.0pt; color: #000000; line-height: normal;">`;
     if (isEn) {
       html += `<p style="margin-top: 0cm; margin-bottom: 12.0pt; line-height: normal; font-family: Calibri, sans-serif; font-size: 11.0pt; color: #000000;"><strong>Un message en français suivra.</strong></p>`;
-      html += this.getPremierContactSectionHtmlEn();
+      html += noticeEn + this.getPremierContactSectionHtmlEn();
       html += `<p style="margin-top: 12.0pt;">` + sigEn + `</p>`;
       html += `<p style="margin-top: 12.0pt; margin-bottom: 12.0pt; line-height: normal; font-family: Calibri, sans-serif; font-size: 11.0pt; color: #000000;">______________________________________________________________________________</p>`;
-      html += this.getPremierContactSectionHtmlFr();
+      html += noticeFr + this.getPremierContactSectionHtmlFr();
       html += `<p style="margin-top: 12.0pt;">` + sigFr + `</p>`;
     } else {
       html += `<p style="margin-top: 0cm; margin-bottom: 12.0pt; line-height: normal; font-family: Calibri, sans-serif; font-size: 11.0pt; color: #000000;"><strong>English message will follow.</strong></p>`;
-      html += this.getPremierContactSectionHtmlFr();
+      html += noticeFr + this.getPremierContactSectionHtmlFr();
       html += `<p style="margin-top: 12.0pt;">` + sigFr + `</p>`;
       html += `<p style="margin-top: 12.0pt; margin-bottom: 12.0pt; line-height: normal; font-family: Calibri, sans-serif; font-size: 11.0pt; color: #000000;">______________________________________________________________________________</p>`;
-      html += this.getPremierContactSectionHtmlEn();
+      html += noticeEn + this.getPremierContactSectionHtmlEn();
       html += `<p style="margin-top: 12.0pt;">` + sigEn + `</p>`;
     }
     html += `</div>`;
@@ -300,8 +303,8 @@ export function getAnnexeQSectionPlainEn(this: any): string {
 
 export function getAnnexeQEmailPlain(this: any): string {
     const isEn = this.i18n?.isEn ? this.i18n.isEn() : (this.i18n?.lang?.() === 'en');
-    const fr = this.getAnnexeQSectionPlainFr();
-    const en = this.getAnnexeQSectionPlainEn();
+    const fr = getPortalInactiveNotice('fr', false, this.i18n) + this.getAnnexeQSectionPlainFr();
+    const en = getPortalInactiveNotice('en', false, this.i18n) + this.getAnnexeQSectionPlainEn();
     const sigFr = this.getSignatureFr();
     const sigEn = this.getSignatureEn();
     if (isEn) {
@@ -326,8 +329,8 @@ export function getAnnexeQSectionHtmlEn(this: any): string {
 
 export function getAnnexeQEmailHtml(this: any): string {
     const isEn = this.i18n?.isEn ? this.i18n.isEn() : (this.i18n?.lang?.() === 'en');
-    const fr = this.getAnnexeQSectionHtmlFr();
-    const en = this.getAnnexeQSectionHtmlEn();
+    const fr = getPortalInactiveNotice('fr', true, this.i18n) + this.getAnnexeQSectionHtmlFr();
+    const en = getPortalInactiveNotice('en', true, this.i18n) + this.getAnnexeQSectionHtmlEn();
     const sigFr = this.getHtmlSignatureFr();
     const sigEn = this.getHtmlSignatureEn();
     if (isEn) {
@@ -407,8 +410,8 @@ export function getAvisFermetureSectionPlainEn(this: any): string {
 
 export function getAvisFermetureEmailPlain(this: any): string {
     const isEn = this.i18n?.isEn ? this.i18n.isEn() : (this.i18n?.lang?.() === 'en');
-    const fr = this.getAvisFermetureSectionPlainFr();
-    const en = this.getAvisFermetureSectionPlainEn();
+    const fr = getPortalInactiveNotice('fr', false, this.i18n) + this.getAvisFermetureSectionPlainFr();
+    const en = getPortalInactiveNotice('en', false, this.i18n) + this.getAvisFermetureSectionPlainEn();
     const sigFr = this.getSignatureFr();
     const sigEn = this.getSignatureEn();
     if (isEn) {
@@ -468,8 +471,8 @@ export function getAvisFermetureSectionHtmlEn(this: any): string {
 
 export function getAvisFermetureEmailHtml(this: any): string {
     const isEn = this.i18n?.isEn ? this.i18n.isEn() : (this.i18n?.lang?.() === 'en');
-    const fr = this.getAvisFermetureSectionHtmlFr();
-    const en = this.getAvisFermetureSectionHtmlEn();
+    const fr = getPortalInactiveNotice('fr', true, this.i18n) + this.getAvisFermetureSectionHtmlFr();
+    const en = getPortalInactiveNotice('en', true, this.i18n) + this.getAvisFermetureSectionHtmlEn();
     const sigFr = this.getHtmlSignatureFr();
     const sigEn = this.getHtmlSignatureEn();
 
@@ -506,9 +509,11 @@ export function getMedicalEmailBody(this: any, part: string): string {
     const isOta = this.evaluationMedicaleType() === 'Dossier OTA';
     const otaCity = (typeof this.otaSubCity === 'function' ? this.otaSubCity() : this.otaSubCity) || 'Montréal';
     const otaCityEn = otaCity === 'Montréal' ? 'Montreal' : otaCity;
+    const noticeFr = getPortalInactiveNotice('fr', false, this.i18n);
+    const noticeEn = getPortalInactiveNotice('en', false, this.i18n);
 
     if (isOta) {
-      let fr = `Bonjour,
+      let fr = `${noticeFr}Bonjour,
 
 Votre rendez-vous pour votre évaluation médicale - ${part} a été fixé au centre de recrutement de ${otaCity}.
 
@@ -520,7 +525,7 @@ IMPORTANT : Veuillez nous avertir le plus rapidement possible si la date ne vous
 
 Merci de votre collaboration.`;
 
-      let en = `Hello,
+      let en = `${noticeEn}Hello,
 
 Your appointment for your Medical Evaluation - ${partEn} has been scheduled at the ${otaCityEn} recruitment centre.
 
@@ -535,7 +540,7 @@ Thank you for your cooperation.`;
       return `${fr}\n\n______________________________________________________________________________\n\n${en}`;
     }
 
-    let fr = `Bonjour,
+    let fr = `${noticeFr}Bonjour,
 
 Une nouvelle tâche intitulée « Évaluation médicale - ${part} » vous a été attribuée dans votre portail du postulant.
 
@@ -547,7 +552,7 @@ Lien de connexion à votre portail : ${PORTAL_CANDIDATE_URL}
 
 Merci de votre collaboration.`;
 
-    let en = `Hello,
+    let en = `${noticeEn}Hello,
 
 A new task titled "Medical Evaluation - ${partEn}" has been assigned to you in your applicant portal.
 
@@ -681,10 +686,12 @@ export function getMedicalEmailPlain(this: any, part: string): string {
     const en = this.getMedicalSectionPlainEn(partEn);
     const sigFr = this.getSignatureFr();
     const sigEn = this.getSignatureEn();
+    const noticeFr = getPortalInactiveNotice('fr', false, this.i18n);
+    const noticeEn = getPortalInactiveNotice('en', false, this.i18n);
     if (isEn) {
-      return `Un message en français suivra.\n\nHello,\n\n${en}\n\n${sigEn}\n\n______________________________________________________________________________\n\nBonjour,\n\n${fr}\n\n${sigFr}`;
+      return `Un message en français suivra.\n\n${noticeEn}Hello,\n\n${en}\n\n${sigEn}\n\n______________________________________________________________________________\n\n${noticeFr}Bonjour,\n\n${fr}\n\n${sigFr}`;
     }
-    return `English message will follow.\n\nBonjour,\n\n${fr}\n\n${sigFr}\n\n______________________________________________________________________________\n\n${en}\n\n${sigEn}`;
+    return `English message will follow.\n\n${noticeFr}Bonjour,\n\n${fr}\n\n${sigFr}\n\n______________________________________________________________________________\n\n${noticeEn}Hello,\n\n${en}\n\n${sigEn}`;
   }
 
 export function getMedicalEmailHtml(this: any, part: string): string {
@@ -692,22 +699,28 @@ export function getMedicalEmailHtml(this: any, part: string): string {
     const partEn = this.getMedicalPartEn(part);
     const sigFr = this.getHtmlSignatureFr();
     const sigEn = this.getHtmlSignatureEn();
+    const noticeFr = getPortalInactiveNotice('fr', true, this.i18n);
+    const noticeEn = getPortalInactiveNotice('en', true, this.i18n);
     let html = `<div style="font-family: Calibri, sans-serif; font-size: 11pt; color: #000;">`;
     if (isEn) {
       html += `<p><strong>Un message en français suivra.</strong></p>`;
+      html += noticeEn;
       html += `<p>Hello,</p>`;
       html += this.getMedicalSectionHtmlEn(partEn);
       html += `<p>` + sigEn + `</p>`;
       html += `<br><hr style="border: 0; border-top: 1px solid #cbd5e1; margin: 20px 0;"><br>`;
+      html += noticeFr;
       html += `<p>Bonjour,</p>`;
       html += this.getMedicalSectionHtmlFr(part);
       html += `<p>` + sigFr + `</p>`;
     } else {
       html += `<p><strong>English message will follow.</strong></p>`;
+      html += noticeFr;
       html += `<p>Bonjour,</p>`;
       html += this.getMedicalSectionHtmlFr(part);
       html += `<p>` + sigFr + `</p>`;
       html += `<br><hr style="border: 0; border-top: 1px solid #cbd5e1; margin: 20px 0;"><br>`;
+      html += noticeEn;
       html += `<p>Hello,</p>`;
       html += this.getMedicalSectionHtmlEn(partEn);
       html += `<p>` + sigEn + `</p>`;

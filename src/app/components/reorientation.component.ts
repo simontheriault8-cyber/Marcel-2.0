@@ -418,16 +418,18 @@ export class ReorientationComponent {
       return false;
     }
 
-    if (this.isCandidateTooOld()) {
+    const hasFailedCe =
+      this.sharedState.dossierJobFailedCe1() ||
+      this.sharedState.dossierJobFailedCe2() ||
+      this.sharedState.dossierJobFailedCe3();
+
+    if (hasFailedCe) {
       return true;
     }
 
-    const hasFailedCe = this.sharedState.dossierJobFailedCe1() ||
-                        this.sharedState.dossierJobFailedCe2() ||
-                        this.sharedState.dossierJobFailedCe3();
-    const isTabOpened = this.sharedState.hasOpenedReoTab();
-
-    if (!isTabOpened && !hasFailedCe) {
+    const hasAge = this.age() !== null && this.age()! > 0;
+    const hasCitizenship = !!this.citizenship();
+    if (!hasAge || !hasCitizenship || !this.hasEducationFilled()) {
       return false;
     }
 

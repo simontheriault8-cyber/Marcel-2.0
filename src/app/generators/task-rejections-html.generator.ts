@@ -9,6 +9,7 @@ import {
   resolveStandaloneCombinedEmail,
   buildCombinedSections
 } from "./task-rejections-shared.helper";
+import { getPortalInactiveNotice, hasPortalInactiveNotice } from "../components/shared/email-blocks.helper";
 
 export function getCombinedRawHtmlString(this: any, ignoreMerge: boolean = false): string {
   const standalone = resolveStandaloneCombinedEmail(this, 'html', ignoreMerge);
@@ -18,21 +19,23 @@ export function getCombinedRawHtmlString(this: any, ignoreMerge: boolean = false
   if (frSections.length === 0) return "";
 
   const isEn = this.i18n?.isEn ? this.i18n.isEn() : (this.i18n?.lang?.() === 'en');
+  const noticeFr = !hasPortalInactiveNotice(frSections[0]) ? getPortalInactiveNotice('fr', true, this.i18n) : '';
+  const noticeEn = (enSections.length > 0 && !hasPortalInactiveNotice(enSections[0])) ? getPortalInactiveNotice('en', true, this.i18n) : '';
   let html = `<div style="font-family: Calibri, sans-serif; font-size: 11pt; color: #000;">`;
   if (isEn) {
-    html += `<p><span style="background-color: yellow;">Un message en français suivra.</span></p><p>Hello,</p>`;
+    html += `<p><span style="background-color: yellow;">Un message en français suivra.</span></p>${noticeEn}<p>Hello,</p>`;
     html += enSections.join('<hr style="border: 0; border-top: 1px dashed #cbd5e1; margin: 20px 0;">');
     html += `<p>` + this.getHtmlSignatureEn() + `</p>`;
 
-    html += `<hr style="border: 0; border-top: 1px solid #cbd5e1; margin: 20px 0;"><p>Bonjour,</p>`;
+    html += `<hr style="border: 0; border-top: 1px solid #cbd5e1; margin: 20px 0;">${noticeFr}<p>Bonjour,</p>`;
     html += frSections.join('<hr style="border: 0; border-top: 1px dashed #cbd5e1; margin: 20px 0;">');
     html += `<p>` + this.getHtmlSignatureFr() + `</p>`;
   } else {
-    html += `<p><span style="background-color: yellow;">English message will follow.</span></p><p>Bonjour,</p>`;
+    html += `<p><span style="background-color: yellow;">English message will follow.</span></p>${noticeFr}<p>Bonjour,</p>`;
     html += frSections.join('<hr style="border: 0; border-top: 1px dashed #cbd5e1; margin: 20px 0;">');
     html += `<p>` + this.getHtmlSignatureFr() + `</p>`;
 
-    html += `<hr style="border: 0; border-top: 1px solid #cbd5e1; margin: 20px 0;"><p>Hello,</p>`;
+    html += `<hr style="border: 0; border-top: 1px solid #cbd5e1; margin: 20px 0;">${noticeEn}<p>Hello,</p>`;
     html += enSections.join('<hr style="border: 0; border-top: 1px dashed #cbd5e1; margin: 20px 0;">');
     html += `<p>` + this.getHtmlSignatureEn() + `</p>`;
   }

@@ -497,12 +497,16 @@ export class PforComponent {
       return true;
     }
 
-    const hasFailedCe = this.sharedState.dossierJobFailedCe1() ||
-                        this.sharedState.dossierJobFailedCe2() ||
-                        this.sharedState.dossierJobFailedCe3();
-    const isTabOpened = this.sharedState.hasOpenedReoTab();
+    const hasFailedCe =
+      this.sharedState.dossierJobFailedCe1() ||
+      this.sharedState.dossierJobFailedCe2() ||
+      this.sharedState.dossierJobFailedCe3();
+    if (hasFailedCe) {
+      return true;
+    }
 
-    if (!isTabOpened && !hasFailedCe) {
+    const isTabOpened = this.sharedState.hasOpenedReoTab();
+    if (!isTabOpened) {
       return false;
     }
 

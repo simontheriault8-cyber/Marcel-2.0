@@ -6,6 +6,7 @@ import {
   getForcesHelpCentreUrl,
 } from "../../data/app-links.data";
 import {
+  getPortalInactiveNotice,
   renderHighlyCompetitiveBadge,
   renderHighlyCompetitiveNote,
   renderMergedTasksBoxFromState,
@@ -171,7 +172,7 @@ export function buildPforCmrRefusalEmail(this: any, isHtml: boolean): string {
     };
 
     if (isHtml) {
-      let h = "";
+      let h = getPortalInactiveNotice("fr", true, this.i18n);
 
       // Optional Linked Tasks if active
       if (mergeTasks) {
@@ -255,7 +256,7 @@ export function buildPforCmrRefusalEmail(this: any, isHtml: boolean): string {
       const frHtml = h;
 
       // Optional Linked Tasks (English) if active
-      let hEn = "";
+      let hEn = getPortalInactiveNotice("en", true, this.i18n);
       if (mergeTasks) {
         hEn += renderMergedTasksBoxFromState(this, "en", true, {
           htmlSpacingClass: "mb-6",
@@ -351,7 +352,7 @@ export function buildPforCmrRefusalEmail(this: any, isHtml: boolean): string {
       // ======================================
       // PLAIN TEXT VERSION (FROM PDF)
       // ======================================
-      let t = "";
+      let t = getPortalInactiveNotice("fr", false, this.i18n);
 
       if (mergeTasks) {
         t += renderMergedTasksBoxFromState(this, "fr", false);
@@ -420,7 +421,7 @@ export function buildPforCmrRefusalEmail(this: any, isHtml: boolean): string {
         `Centre d’assistance | Forces armées canadiennes (${getForcesHelpCentreUrl(false)})\n\n`;
       const frPlain = t.trim();
 
-      let tEn = "";
+      let tEn = getPortalInactiveNotice("en", false, this.i18n);
       if (mergeTasks) {
         tEn += renderMergedTasksBoxFromState(this, "en", false);
       }

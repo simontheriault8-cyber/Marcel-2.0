@@ -1,6 +1,7 @@
 /**
  * Générateur pour le courriel et la note de dossier d'inaptitude médicale OMR (Volet GD)
  */
+import { getPortalInactiveNotice } from "../components/shared/email-blocks.helper";
 
 export function getCandidateLastName(fullName: string): string {
   const trimmed = (fullName || '').trim();
@@ -78,8 +79,8 @@ export function getInapteMedicalEmailSectionHtmlEn(this: any): string {
 
 export function getInapteMedicalEmailPlain(this: any): string {
   const isEn = this.i18n?.isEn ? this.i18n.isEn() : (this.i18n?.lang?.() === 'en');
-  const fr = getInapteMedicalEmailPlainFr.call(this);
-  const en = getInapteMedicalEmailPlainEn.call(this);
+  const fr = getPortalInactiveNotice('fr', false, this.i18n) + getInapteMedicalEmailPlainFr.call(this);
+  const en = getPortalInactiveNotice('en', false, this.i18n) + getInapteMedicalEmailPlainEn.call(this);
   const sigFr = this.getSignatureFr();
   const sigEn = this.getSignatureEn();
 
@@ -91,8 +92,8 @@ export function getInapteMedicalEmailPlain(this: any): string {
 
 export function getInapteMedicalEmailHtml(this: any): string {
   const isEn = this.i18n?.isEn ? this.i18n.isEn() : (this.i18n?.lang?.() === 'en');
-  const fr = getInapteMedicalEmailSectionHtmlFr.call(this);
-  const en = getInapteMedicalEmailSectionHtmlEn.call(this);
+  const fr = getPortalInactiveNotice('fr', true, this.i18n) + getInapteMedicalEmailSectionHtmlFr.call(this);
+  const en = getPortalInactiveNotice('en', true, this.i18n) + getInapteMedicalEmailSectionHtmlEn.call(this);
   const sigFr = this.getHtmlSignatureFr();
   const sigEn = this.getHtmlSignatureEn();
 

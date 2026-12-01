@@ -39,7 +39,7 @@ export function buildPforBilingualEmail(this: any, isHtml: boolean): string {
   }
 
   const jobIds: string[] = this.eligiblePforJobs().map((j: any) => j.id);
-  if (!this.showResultsPanel() && jobIds.length === 0) {
+  if (!this.showResultsPanel()) {
     return isHtml
       ? '<p class="text-slate-500 italic">Veuillez renseigner les critères d\'admission du postulant PFOR pour générer le courriel de réorientation.</p>'
       : "Veuillez renseigner les critères d'admission du postulant PFOR pour générer le courriel de réorientation.";

@@ -4,7 +4,6 @@ import {
   getInapteMedicalEmailPlain,
   getInapteMedicalEmailHtml
 } from "./gd-inapte-medical-email.generator";
-import { getPortalInactiveNotice } from "../components/shared/email-blocks.helper";
 
 export interface RejectionTaskItem {
   doc: DocumentItem;
@@ -273,13 +272,6 @@ export function buildCombinedSections(
     const rejEn = isPlain ? context.getRejectionPlainBodyEn() : context.getRejectionHtmlEn();
     if (rejFr) frSections.push(rejFr);
     if (rejEn) enSections.push(rejEn);
-  }
-
-  if (frSections.length > 0) {
-    frSections[0] = getPortalInactiveNotice('fr', !isPlain) + frSections[0];
-  }
-  if (enSections.length > 0) {
-    enSections[0] = getPortalInactiveNotice('en', !isPlain) + enSections[0];
   }
 
   return { frSections, enSections };

@@ -10,6 +10,7 @@ import {
   getSecurityScreeningFormUrl,
   getBeneficiaryDesignationUrl,
 } from "../data/app-links.data";
+import { getPortalInactiveNotice } from "../components/shared/email-blocks.helper";
 
 export function getOffreFormulairesSupplementairesPlain(this: any, lang: 'fr' | 'en'): string {
     if (!this.hasAnyOffreFormulairesSupplementaires()) {
@@ -608,13 +609,15 @@ export function getOffreOtaSectionPlainEn(this: any): string {
 
 export function getOffreOtaEmailPlain(this: any): string {
     const isEn = this.i18n?.isEn ? this.i18n.isEn() : (this.i18n?.lang?.() === 'en');
+    const noticeFr = getPortalInactiveNotice('fr', false, this.i18n);
+    const noticeEn = getPortalInactiveNotice('en', false, this.i18n);
     if (isEn) {
-      const en = "Un message en français suivra.\n\n" + this.getOffreOtaSectionPlainEn();
-      const fr = this.getOffreOtaSectionPlainFr();
+      const en = "Un message en français suivra.\n\n" + noticeEn + this.getOffreOtaSectionPlainEn();
+      const fr = noticeFr + this.getOffreOtaSectionPlainFr();
       return `${en}\n\n______________________________________________________________________________\n\n${fr}`;
     }
-    const fr = "English message will follow.\n\n" + this.getOffreOtaSectionPlainFr();
-    const en = this.getOffreOtaSectionPlainEn();
+    const fr = "English message will follow.\n\n" + noticeFr + this.getOffreOtaSectionPlainFr();
+    const en = noticeEn + this.getOffreOtaSectionPlainEn();
     return `${fr}\n\n______________________________________________________________________________\n\n${en}`;
   }
 
@@ -866,17 +869,19 @@ export function getOffreOtaSectionHtmlEn(this: any): string {
 
 export function getOffreOtaEmailHtml(this: any): string {
     const isEn = this.i18n?.isEn ? this.i18n.isEn() : (this.i18n?.lang?.() === 'en');
+    const noticeFr = getPortalInactiveNotice('fr', true, this.i18n);
+    const noticeEn = getPortalInactiveNotice('en', true, this.i18n);
     let html = `<div style="font-family: Calibri, sans-serif; font-size: 11pt; color: #000; line-height: 1.4;">`;
     if (isEn) {
       html += `<p><strong>Un message en français suivra.</strong></p>`;
-      html += this.getOffreOtaSectionHtmlEn();
+      html += noticeEn + this.getOffreOtaSectionHtmlEn();
       html += `<br><hr style="border: 0; border-top: 1px solid #ccc; margin: 20px 0;"><br>`;
-      html += this.getOffreOtaSectionHtmlFr();
+      html += noticeFr + this.getOffreOtaSectionHtmlFr();
     } else {
       html += `<p><strong>English message will follow.</strong></p>`;
-      html += this.getOffreOtaSectionHtmlFr();
+      html += noticeFr + this.getOffreOtaSectionHtmlFr();
       html += `<br><hr style="border: 0; border-top: 1px solid #ccc; margin: 20px 0;"><br>`;
-      html += this.getOffreOtaSectionHtmlEn();
+      html += noticeEn + this.getOffreOtaSectionHtmlEn();
     }
     html += `</div>`;
     return html;
@@ -902,6 +907,7 @@ export function getOffreNormaleEmailPlain(this: any): string {
     const hasCourseDates = !!this.offreSerieCours().trim() && !!datesCours;
 
     let fr = "English message will follow.\n\n";
+    fr += getPortalInactiveNotice('fr', false, this.i18n);
     fr += "Bonjour,\n\n";
     fr += "Tout d’abord, je tiens à vous féliciter d’avoir complété le processus de sélection des Forces armées Canadiennes.\n\n";
     fr += "Vous trouverez, plus bas, les détails de l’offre d’emploi discutée aujourd’hui :\n\n";
@@ -928,7 +934,7 @@ export function getOffreNormaleEmailPlain(this: any): string {
     fr += "Merci, bonne journée\n\n";
     fr += this.getSignatureFr();
 
-    let en = "Hello,\n\n";
+    let en = getPortalInactiveNotice('en', false, this.i18n) + "Hello,\n\n";
     en += "First of all, I would like to congratulate you on completing the selection process for the Canadian Armed Forces.\n\n";
     en += "Below you will find the details of the job offer discussed today:\n\n";
     en += `Occupation:    ${metier}\n`;
@@ -1200,7 +1206,7 @@ export function getOffreNormaleEmailHtml(this: any): string {
     const hasCourseDates = !!this.offreSerieCours().trim() && !!datesCours;
 
 
-    let frHtml = `<p>Bonjour,</p>`;
+    let frHtml = getPortalInactiveNotice('fr', true, this.i18n) + `<p>Bonjour,</p>`;
     frHtml += `<p>Tout d’abord, je tiens à vous féliciter d’avoir complété le processus de sélection des Forces armées Canadiennes.</p>`;
     frHtml += `<p>Vous trouverez, plus bas, les détails de l’offre d’emploi discutée aujourd’hui :</p>`;
     frHtml += `<p><strong>Métier :</strong> ${metier}<br><strong>Programme d’enrôlement :</strong> ${progFr}<br><strong>Élément :</strong> ${elem}</p>`;
@@ -1224,7 +1230,7 @@ export function getOffreNormaleEmailHtml(this: any): string {
     frHtml += `<p>Merci, bonne journée</p>`;
     frHtml += `<p>` + this.getHtmlSignatureFr() + `</p>`;
 
-    let enHtml = `<p>Hello,</p>`;
+    let enHtml = getPortalInactiveNotice('en', true, this.i18n) + `<p>Hello,</p>`;
     enHtml += `<p>First of all, I would like to congratulate you on completing the selection process for the Canadian Armed Forces.</p>`;
     enHtml += `<p>Below you will find the details of the job offer discussed today:</p>`;
     enHtml += `<p><strong>Occupation:</strong> ${metier}<br><strong>Enrolment program:</strong> ${progEn}<br><strong>Element:</strong> ${elem}</p>`;
@@ -1288,6 +1294,7 @@ export function getOffreEtudesSubventionneesEmailPlain(this: any): string {
     const hasCourseDates = !!this.offreSerieCours().trim() && !!datesCours;
 
     let fr = "English message will follow.\n\n";
+    fr += getPortalInactiveNotice('fr', false, this.i18n);
     fr += "Bonjour,\n\n";
     fr += "Tout d’abord, je tiens à vous féliciter d’avoir complété le processus de sélection des Forces armées Canadiennes.\n\n";
     fr += "Vous trouverez, plus bas, les détails de l’offre d’emploi discutée aujourd’hui :\n\n";
@@ -1316,7 +1323,7 @@ export function getOffreEtudesSubventionneesEmailPlain(this: any): string {
     fr += "Pour toute autre question, n’hésitez pas à communiquer avec moi. \n\n\n";
     fr += this.getSignatureFr();
 
-    let en = "Hello,\n\n";
+    let en = getPortalInactiveNotice('en', false, this.i18n) + "Hello,\n\n";
     en += "First of all, I would like to congratulate you on completing the selection process for the Canadian Armed Forces.\n\n";
     en += "Below you will find the details of the job offer discussed today:\n\n";
     en += `Occupation: ${metier}\n`;
@@ -1373,7 +1380,7 @@ export function getOffreEtudesSubventionneesEmailHtml(this: any): string {
     const datesCours = this.getOffreDatesCoursFull();
     const hasCourseDates = !!this.offreSerieCours().trim() && !!datesCours;
 
-    let frHtml = `<p>Bonjour,</p>`;
+    let frHtml = getPortalInactiveNotice('fr', true, this.i18n) + `<p>Bonjour,</p>`;
     frHtml += `<p>Tout d’abord, je tiens à vous féliciter d’avoir complété le processus de sélection des Forces armées Canadiennes.</p>`;
     frHtml += `<p>Vous trouverez, plus bas, les détails de l’offre d’emploi discutée aujourd’hui :</p>`;
     frHtml += `<p><strong>Métier :</strong> ${metier}<br><strong>Programme d’enrôlement :</strong> ${progFr}<br><strong>Élément :</strong> ${elem}<br><strong>Durée du contrat :</strong> ${dureeContrat}<br><strong>Études subventionnées :</strong> ${etudesSub}<br><strong>Durée des études subventionnées :</strong> ${dureeEtudesSub}</p>`;
@@ -1396,7 +1403,7 @@ export function getOffreEtudesSubventionneesEmailHtml(this: any): string {
     frHtml += `<p>Pour toute autre question, n’hésitez pas à communiquer avec moi.</p>`;
     frHtml += `<p>` + this.getHtmlSignatureFr() + `</p>`;
 
-    let enHtml = `<p>Hello,</p>`;
+    let enHtml = getPortalInactiveNotice('en', true, this.i18n) + `<p>Hello,</p>`;
     enHtml += `<p>First of all, I would like to congratulate you on completing the selection process for the Canadian Armed Forces.</p>`;
     enHtml += `<p>Below you will find the details of the job offer discussed today:</p>`;
     enHtml += `<p><strong>Occupation:</strong> ${metier}<br><strong>Enrolment program:</strong> ${progEn}<br><strong>Element:</strong> ${elem}<br><strong>Contract duration:</strong> ${dureeContrat}<br><strong>Subsidized education:</strong> ${etudesSub}<br><strong>Subsidized education duration:</strong> ${dureeEtudesSub}</p>`;

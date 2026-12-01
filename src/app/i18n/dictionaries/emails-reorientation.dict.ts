@@ -5,6 +5,10 @@ export const EMAILS_REORIENTATION_FR: TranslationDictionary = {
   'reoEmail.bannerFollowHtml':
     '<p><span style="background-color: yellow; font-weight: bold; padding: 2px 4px; border-radius: 3px;">English message will follow.</span></p>\n',
   'reoEmail.bannerFollowPlain': 'English message will follow.\n\n',
+  'reoEmail.incompleteCriteriaHtml':
+    '<p class="text-slate-500 italic text-center mt-10">Veuillez remplir l’âge, le statut de citoyenneté, au moins un métier au dossier du postulant et au moins une case dans le panneau Scolarité pour générer le courriel de réorientation.</p>',
+  'reoEmail.incompleteCriteriaPlain':
+    'Veuillez remplir l’âge, le statut de citoyenneté, au moins un métier au dossier du postulant et au moins une case dans le panneau Scolarité pour générer le courriel de réorientation.',
 
   // Greetings & Closings
   'reoEmail.greeting': 'Bonjour,',
@@ -224,6 +228,10 @@ export const EMAILS_REORIENTATION_EN: TranslationDictionary = {
   'reoEmail.bannerFollowHtml':
     '<p><span style="background-color: yellow; font-weight: bold; padding: 2px 4px; border-radius: 3px;">Un message en français suivra.</span></p>\n',
   'reoEmail.bannerFollowPlain': 'Un message en français suivra.\n\n',
+  'reoEmail.incompleteCriteriaHtml':
+    '<p class="text-slate-500 italic text-center mt-10">Please enter the applicant’s age, citizenship status, at least one occupation on file, and at least one checkbox in the Education panel to generate the reorientation email.</p>',
+  'reoEmail.incompleteCriteriaPlain':
+    'Please enter the applicant’s age, citizenship status, at least one occupation on file, and at least one checkbox in the Education panel to generate the reorientation email.',
 
   // Greetings & Closings
   'reoEmail.greeting': 'Hello,',

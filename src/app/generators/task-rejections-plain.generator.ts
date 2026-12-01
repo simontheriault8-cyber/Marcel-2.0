@@ -9,6 +9,7 @@ import {
   resolveStandaloneCombinedEmail,
   buildCombinedSections
 } from "./task-rejections-shared.helper";
+import { getPortalInactiveNotice, hasPortalInactiveNotice } from "../components/shared/email-blocks.helper";
 
 export function getRejectionPlainBodyFr(this: any): string {
   const categorized = categorizeStructuredRejections(this);
@@ -204,21 +205,23 @@ export function getCombinedPlainString(this: any, ignoreMerge: boolean = false):
   if (frBlocks.length === 0) return "";
 
   const isEn = this.i18n?.isEn ? this.i18n.isEn() : (this.i18n?.lang?.() === 'en');
+  const noticeFr = !hasPortalInactiveNotice(frBlocks[0]) ? getPortalInactiveNotice('fr', false, this.i18n) : '';
+  const noticeEn = (enBlocks.length > 0 && !hasPortalInactiveNotice(enBlocks[0])) ? getPortalInactiveNotice('en', false, this.i18n) : '';
   let plain = '';
   if (isEn) {
-    plain = `Un message en français suivra.\n\nHello,\n\n`;
+    plain = `Un message en français suivra.\n\n${noticeEn}Hello,\n\n`;
     plain += enBlocks.join("\n\n--------------------------------------------------\n\n");
     plain += `\n\n` + this.getSignatureEn();
 
-    plain += `\n\n______________________________________________________________________________\n\nBonjour,\n\n`;
+    plain += `\n\n______________________________________________________________________________\n\n${noticeFr}Bonjour,\n\n`;
     plain += frBlocks.join("\n\n--------------------------------------------------\n\n");
     plain += `\n\n` + this.getSignatureFr();
   } else {
-    plain = `English message will follow.\n\nBonjour,\n\n`;
+    plain = `English message will follow.\n\n${noticeFr}Bonjour,\n\n`;
     plain += frBlocks.join("\n\n--------------------------------------------------\n\n");
     plain += `\n\n` + this.getSignatureFr();
 
-    plain += `\n\n______________________________________________________________________________\n\nHello,\n\n`;
+    plain += `\n\n______________________________________________________________________________\n\n${noticeEn}Hello,\n\n`;
     plain += enBlocks.join("\n\n--------------------------------------------------\n\n");
     plain += `\n\n` + this.getSignatureEn();
   }

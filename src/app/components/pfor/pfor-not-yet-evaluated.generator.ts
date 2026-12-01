@@ -1,6 +1,7 @@
 import { CMR_JOB_DOMAINS, PFOR_CIVIL_JOB_IDS } from "../../data/reorientation-criteria/criteria.models";
 import { JOB_URLS } from "../../data/job-urls.data";
 import {
+  getPortalInactiveNotice,
   renderHighlyCompetitiveBadge,
   renderHighlyCompetitiveNote,
   renderMergedTasksBoxFromState,
@@ -191,6 +192,7 @@ export function buildPforNotYetEvaluatedEmail(this: any, isHtml: boolean): strin
       : "";
 
     const frHtml =
+      getPortalInactiveNotice("fr", true, this.i18n) +
       '<p class="mt-4">Bonjour,</p>\n' +
       mergedBlockHtmlFr +
       '<p class="mt-4">Ceci est un courriel de suivi concernant les choix de métiers que vous avez sélectionnés. Votre dossier n’a toujours pas été évalué par les Collèges militaires canadiens (CMC). Toutefois, un ou plusieurs des métiers que vous avez choisis sont déjà considérés comme complets pour la présente année en raison du grand nombre de candidatures reçues jusqu’à maintenant.</p>\n' +
@@ -210,6 +212,7 @@ export function buildPforNotYetEvaluatedEmail(this: any, isHtml: boolean): strin
       '<p class="mt-4">' + this.sharedState.getHtmlSignatureFr() + '</p>\n';
 
     const enHtml =
+      getPortalInactiveNotice("en", true, this.i18n) +
       '<p class="mt-4">Hello,</p>\n' +
       mergedBlockHtmlEn +
       '<p class="mt-4">This is a follow-up email regarding the occupational choices you have selected. Your file has not yet been evaluated by the Canadian Military Colleges (CMC). However, one or more of the occupations you have chosen are already considered full for the current year due to the high volume of applications received so far.</p>\n' +
@@ -249,6 +252,7 @@ export function buildPforNotYetEvaluatedEmail(this: any, isHtml: boolean): strin
       : "";
 
     const frPlain =
+      getPortalInactiveNotice("fr", false, this.i18n) +
       "Bonjour,\n\n" +
       mergedBlockPlainFr +
       "Ceci est un courriel de suivi concernant les choix de métiers que vous avez sélectionnés. Votre dossier n’a toujours pas été évalué par les Collèges militaires canadiens (CMC). Toutefois, un ou plusieurs des métiers que vous avez choisis sont déjà considérés comme complets pour la présente année en raison du grand nombre de candidatures reçues jusqu’à maintenant.\n\n" +
@@ -269,6 +273,7 @@ export function buildPforNotYetEvaluatedEmail(this: any, isHtml: boolean): strin
       this.sharedState.getSignatureFr();
 
     const enPlain =
+      getPortalInactiveNotice("en", false, this.i18n) +
       "Hello,\n\n" +
       mergedBlockPlainEn +
       "This is a follow-up email regarding the occupational choices you have selected. Your file has not yet been evaluated by the Canadian Military Colleges (CMC). However, one or more of the occupations you have chosen are already considered full for the current year due to the high volume of applications received so far.\n\n" +
