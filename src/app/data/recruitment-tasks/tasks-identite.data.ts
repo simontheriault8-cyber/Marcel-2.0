@@ -51,16 +51,26 @@ export const TASKS_IDENTITE: Task[] = [
             },
             {
               id: "selfie_incomplet",
-              labelFr: "Document incomplet sur la photo",
-              labelEn: "Incomplete document in the photo",
-              instructionFr:
-                "La photo est incomplète, votre visage ou votre pièce d’identité n'est pas totalement visible sur la photo. Veuillez téléverser une nouvelle photo en vous assurant que votre visage et votre pièce d’identité sont clairement visibles.",
+              labelFr: EMAILS_REJECTIONS_FR["selfieIncomplet.label"],
+              labelEn: EMAILS_REJECTIONS_EN["selfieIncomplet.label"],
+              instructionFr: EMAILS_REJECTIONS_FR["selfieIncomplet.instruction"],
               linkFr: "Voici le lien vers un exemple d'<a href=\"https://simontheriault8-cyber.github.io/Documents/%C3%89goportrait.png\">égoportrait</a> acceptable.",
-              instructionEn:
-                "The photo is incomplete, your face or ID is not fully visible in the photo. Please upload a new photo ensuring both your face and ID are clearly visible.",
+              instructionEn: EMAILS_REJECTIONS_EN["selfieIncomplet.instruction"],
               linkEn: "Here is a link to an acceptable example of a <a href=\"https://simontheriault8-cyber.github.io/Documents/%C3%89goportrait.png\">selfie</a>.",
               logNoteFr:
                 "Égoportrait (Selfie) avec pièce d’identité incomplet",
+            },
+            {
+              id: "selfie_expire",
+              labelFr: EMAILS_REJECTIONS_FR["selfieExpire.label"],
+              labelEn: EMAILS_REJECTIONS_EN["selfieExpire.label"],
+              instructionFr: EMAILS_REJECTIONS_FR["selfieExpire.instruction"],
+              linkFr: "Voici le lien vers un exemple d'<a href=\"https://simontheriault8-cyber.github.io/Documents/%C3%89goportrait.png\">égoportrait</a> acceptable.",
+              instructionEn: EMAILS_REJECTIONS_EN["selfieExpire.instruction"],
+              linkEn: "Here is a link to an acceptable example of a <a href=\"https://simontheriault8-cyber.github.io/Documents/%C3%89goportrait.png\">selfie</a>.",
+              logNoteFr:
+                "Pièce d'identité utilisée dans l'égoportrait (selfie) expirée",
+              logNoteEn: "ID used in selfie expired",
             },
             {
               id: "selfie_maj",

@@ -25,14 +25,14 @@ export const EMAILS_REORIENTATION_FR: TranslationDictionary = {
   'reoEmail.prUnder3.intro1':
     'Suite à l’analyse de votre dossier de candidature, nous constatons que vous êtes présentement inadmissible à un enrôlement dans les Forces armées canadiennes (FAC) sous le statut de résident permanent.',
   'reoEmail.prUnder3.intro2':
-    'Pour être admissible à un enrôlement dans les FAC à titre de résident permanent, vous devez avoir accumulé au moins trois ans (1 095 jours) de présence physique au Canada.',
+    'Pour être admissible à un enrôlement dans les FAC à titre de résident permanent, vous devez avoir accumulé au moins trois ans (1 095 jours) de présence physique au Canada au cours des 5 dernières années.',
   'reoEmail.prUnder3.intro3':
     "Pour devenir admissible et pouvoir poser à nouveau votre candidature ou poursuivre votre processus à l'avenir, vous devez :",
   'reoEmail.prUnder3.opt1Bold': 'Soit obtenir la citoyenneté canadienne ;',
   'reoEmail.prUnder3.opt2Bold':
     "Soit fournir le résultat officiel du calculateur de présence physique d'Immigration, Réfugiés et Citoyenneté Canada (IRCC)",
   'reoEmail.prUnder3.opt2Rest':
-    'prouvant que vous avez accumulé plus de trois ans (1 095 jours) sur le territoire canadien.',
+    'prouvant que vous avez accumulé ces trois ans (1 095 jours) sur le territoire canadien.',
   'reoEmail.prUnder3.closing1':
     "Puisque vous ne remplissez pas cette condition pour le moment, votre dossier de candidature actuel sera fermé. Dès que vous respecterez l'une de ces conditions, nous vous invitons à déposer une nouvelle candidature.",
   'reoEmail.prUnder3.closing2':
@@ -248,14 +248,14 @@ export const EMAILS_REORIENTATION_EN: TranslationDictionary = {
   'reoEmail.prUnder3.intro1':
     'Following the analysis of your application file, we regret to inform you that you are currently ineligible for enrolment in the Canadian Armed Forces (CAF) under permanent resident status.',
   'reoEmail.prUnder3.intro2':
-    'To be eligible for enrolment in the CAF as a permanent resident, you must have accumulated at least three years (1,095 days) of physical presence in Canada.',
+    'To be eligible for enrolment in the CAF as a permanent resident, you must have accumulated at least three years (1,095 days) of physical presence in Canada in the last 5 years.',
   'reoEmail.prUnder3.intro3':
     'In order to become eligible and be able to reapply or proceed with an application in the future, you must:',
   'reoEmail.prUnder3.opt1Bold': 'Either obtain Canadian citizenship;',
   'reoEmail.prUnder3.opt2Bold':
     'Or provide the official result from the Immigration, Refugees and Citizenship Canada (IRCC) physical presence calculator',
   'reoEmail.prUnder3.opt2Rest':
-    'proving that you have accumulated more than three years (1,095 days) on Canadian territory.',
+    'proving that you have accumulated those three years (1,095 days) on Canadian soil.',
   'reoEmail.prUnder3.closing1':
     'Since you do not meet this condition at this time, your current application file will be closed. As soon as you satisfy one of these requirements, you are welcome to submit a new application.',
   'reoEmail.prUnder3.closing2': 'Thank you for your interest in the Canadian Armed Forces.',

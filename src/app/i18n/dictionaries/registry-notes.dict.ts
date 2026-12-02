@@ -867,6 +867,10 @@ export const REJECTION_REASONS_LOG_NOTES: Record<string, RejectionReasonLogNote>
     fr: 'Égoportrait (Selfie) avec pièce d’identité incomplet',
     en: 'Selfie with ID incomplete'
   },
+  'selfie_expire': {
+    fr: "Pièce d'identité utilisée dans l'égoportrait (selfie) expirée",
+    en: 'ID used in selfie expired'
+  },
 
   // Driver License
   'pc_floue': {
@@ -1219,15 +1223,15 @@ export const REJECTION_REASONS_LOG_NOTES: Record<string, RejectionReasonLogNote>
   },
   'pers_incomp': {
     fr: 'IP-TAD incomplet',
-    en: 'IP-TAD incomplete'
+    en: 'TSD-PI incomplete'
   },
   'pers_inexist': {
     fr: 'Aucun IP-TAD au dossier',
-    en: 'No IP-TAD on file'
+    en: 'No TSD-PI on file'
   },
   'pers_no_res': {
     fr: "L'IP-TAD a été complété mais il n'y a pas de résultat au dossier",
-    en: 'IP-TAD completed but no result recorded on file'
+    en: 'TSD-PI completed but no result recorded on file'
   },
   'pers_doc_invalide': {
     fr: "Mauvais document soumis pour l'évaluation",

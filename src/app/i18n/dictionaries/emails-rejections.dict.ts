@@ -39,6 +39,12 @@ export const EMAILS_REJECTIONS_FR: TranslationDictionary = {
   'passSigManq.label': 'Signature manquante',
   'passSigManq.instruction':
     "Votre passeport n'est pas signé et ne peut donc pas être accepté comme pièce d'identité valide. Veuillez le signer et téléverser une nouvelle photo dans votre portail ou téléverser une photo d'une autre pièce d'identité avec photo émise par le gouvernement canadien.",
+  'selfieIncomplet.label': 'Photo incomplète ou partiellement incomplète',
+  'selfieIncomplet.instruction':
+    "Votre égoportrait est incomplet ou obstrué. Nous ne pouvons pas voir soit votre visage, soit votre pièce d'identité. Veuillez reprendre une photo en vous assurant qu'elle soit claire, que nous puissions voir votre visage en entier, bien éclairé, et que votre pièce d'identité soit lisible. Téléversez cette nouvelle photo sur votre portail.",
+  'selfieExpire.label': "Pièce d'identité expirée",
+  'selfieExpire.instruction':
+    "La pièce d'identité utilisée pour votre égoportrait est expirée. Veuillez prendre une nouvelle photo de vous tenant une pièce d'identité valide et assurez-vous que ce soit la même pièce d'identité fournie.",
 };
 
 export const EMAILS_REJECTIONS_EN: TranslationDictionary = {
@@ -80,4 +86,10 @@ export const EMAILS_REJECTIONS_EN: TranslationDictionary = {
   'passSigManq.label': 'Missing signature',
   'passSigManq.instruction':
     'Your passport is not signed and therefore cannot be accepted as valid identification. Please sign it and upload a new photo to your portal, or upload a photo of another Canadian government-issued photo ID.',
+  'selfieIncomplet.label': 'Incomplete or partially incomplete photo',
+  'selfieIncomplet.instruction':
+    'Your selfie is incomplete or obstructed. We cannot see either your face or your ID. Please retake a photo, making sure it is clear, that we can see your entire face well lit, and that your ID is legible. Upload this new photo to your portal.',
+  'selfieExpire.label': 'Expired ID',
+  'selfieExpire.instruction':
+    'The ID used for your selfie is expired. Please take a new photo of yourself holding a valid ID and make sure it is the same ID provided.',
 };

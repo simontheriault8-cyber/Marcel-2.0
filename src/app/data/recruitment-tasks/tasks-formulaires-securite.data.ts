@@ -416,6 +416,7 @@ export const TASKS_FORMULAIRES_SECURITE: Task[] = [
               instructionEn:
                 "The form is incomplete. Please complete it again in your portal.",
               logNoteFr: "IP-TAD incomplet",
+              logNoteEn: "TSD-PI incomplete",
             },
             {
               id: "pers_inexist",
@@ -426,6 +427,7 @@ export const TASKS_FORMULAIRES_SECURITE: Task[] = [
               instructionEn:
                 "The document is not in your file. Please return to your portal and complete it.",
               logNoteFr: "Aucun IP-TAD au dossier",
+              logNoteEn: "No TSD-PI on file",
             },
             {
               id: "pers_no_res",
@@ -437,6 +439,7 @@ export const TASKS_FORMULAIRES_SECURITE: Task[] = [
                 "The task appears as completed, but no result is recorded. Please complete the task again in your portal.",
               logNoteFr:
                 "L'IP-TAD a été complété mais il n'y a pas de résultat au dossier",
+              logNoteEn: "TSD-PI completed but no result recorded on file",
             },
           ],
         },
