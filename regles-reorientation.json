@@ -3304,8 +3304,8 @@
       },
       "exigencesScolarite": {
         "typeLogique": "ETUDES_UNIVERSITAIRES_SPECIFIQUES",
-        "descriptionFr": "Baccalauréat en sciences infirmières OU en sciences des soins infirmiers (B.Sc.Inf.).",
-        "descriptionEn": "Bachelor of Science in Nursing (B.Sc.N.).",
+        "descriptionFr": "Baccalauréat en sciences infirmières OU en sciences des soins infirmiers.",
+        "descriptionEn": "Bachelor's degree in Nursing OR Nursing Science.",
         "criteresCochesRequis": [],
         "optionsAlternatives": [
           {
@@ -3332,13 +3332,13 @@
       "preuvesDocumentsRequisDansCourriel": [
         {
           "critereId": "exp_permis_soins_infirmiers",
-          "texteFr": "Permis d’exercice en règle (état actif) en tant qu’infirmier autorisé ou infirmier en pratique octroyé par un organisme provincial ou territorial.",
-          "texteEn": "Active, unrestricted license to practice as a registered nurse."
+          "texteFr": "Permis d’exercice en règle (état actif) en soins infirmiers en tant qu’infirmier autorisé ou infirmier en pratique octroyé par un organisme de réglementation provincial ou territorial du Canada.",
+          "texteEn": "Valid practice licence in good standing (active status) in nursing as a registered nurse or nurse practitioner granted by a Canadian provincial or territorial regulatory body."
         },
         {
           "critereId": "exp_cv_recent",
           "texteFr": "Curriculum vitae (CV) récent à jour.",
-          "texteEn": "Updated recent CV."
+          "texteEn": "Recent up-to-date Curriculum Vitae (CV)."
         }
       ],
       "urlOfficielleForces": {

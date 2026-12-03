@@ -196,7 +196,7 @@ export function getReoMissingProofs(this: any, jobId: string): { fr: string[]; e
           "Permis d’exercice en règle (état actif) en soins infirmiers en tant qu’infirmier autorisé ou infirmier en pratique octroyé par un organisme de réglementation provincial ou territorial du Canada.",
         );
         proofs.en.push(
-          "Valid (active state) nursing practice license as a registered nurse or practical nurse issued by a provincial or territorial regulatory body in Canada.",
+          "Valid practice licence in good standing (active status) in nursing as a registered nurse or nurse practitioner granted by a Canadian provincial or territorial regulatory body.",
         );
       }
     }

@@ -37,6 +37,9 @@ export const CHANGELOG_FR: TranslationDictionary = {
   'changelog.resetFilters': 'Réinitialiser les filtres',
 
   // Changelog Entries (newest first)
+  'changelog.entry.2026_12_03_00195_edo_standards.title': "Mise à jour des normes d'entrée EDO pour le métier 00195 (Soins infirmiers)",
+  'changelog.entry.2026_12_03_00195_edo_standards.summary': "Mise à jour des exigences de scolarité (Baccalauréat en sciences infirmières ou en sciences des soins infirmiers) et d'expérience (permis d'exercice en règle à l'état actif et curriculum vitae) pour le métier 00195 en EDO, avec alignement de la logique de réorientation et des documents supplémentaires en français et en anglais.",
+
   'changelog.entry.2026_12_03_auto_update_banner.title': "Notification automatique lors d'une nouvelle mise à jour en ligne",
   'changelog.entry.2026_12_03_auto_update_banner.summary': "Ajout d'une vérification automatique de version après chaque déploiement afin d'afficher un bandeau bilingue proposant d'actualiser la page lorsqu'une nouvelle version est disponible.",
 
@@ -102,6 +105,9 @@ export const CHANGELOG_EN: TranslationDictionary = {
   'changelog.resetFilters': 'Reset filters',
 
   // Changelog Entries (newest first)
+  'changelog.entry.2026_12_03_00195_edo_standards.title': 'Updated DEO entry standards for occupation 00195 (Nursing Officer)',
+  'changelog.entry.2026_12_03_00195_edo_standards.summary': "Updated the education (Bachelor's degree in Nursing or Nursing Science) and experience requirements (active practice licence in good standing and Curriculum Vitae) for occupation 00195 under DEO, with aligned bilingual reorientation logic and additional documents.",
+
   'changelog.entry.2026_12_03_auto_update_banner.title': 'Automatic notification when a new update is published',
   'changelog.entry.2026_12_03_auto_update_banner.summary': 'Added automatic version checking after each deployment to display a bilingual banner prompting users to refresh the page whenever a newer version is available.',
 

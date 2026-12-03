@@ -6,6 +6,14 @@ import { ChangelogEntry } from '../models/changelog.models';
  */
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: '2026_12_03_00195_edo_standards',
+    date: '2026-12-03',
+    category: 'changed',
+    scope: 'general',
+    titleKey: 'changelog.entry.2026_12_03_00195_edo_standards.title',
+    summaryKey: 'changelog.entry.2026_12_03_00195_edo_standards.summary',
+  },
+  {
     id: '2026_12_03_auto_update_banner',
     date: '2026-12-03',
     category: 'added',

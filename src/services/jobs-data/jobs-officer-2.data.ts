@@ -254,7 +254,7 @@ export const JOBS_OFFICER_2: JobEntry[] = [
     title: "SOINS INFIRMIERS",
     abbreviation: "S INFIRM",
     requirements:
-      "FORCE RÉGULIÈRE & RÉSERVE: Programme de baccalauréat en sciences infirmières et permis d'exercice en règle.",
+      "FORCE RÉGULIÈRE & RÉSERVE : Programme de baccalauréat en sciences infirmières (ou en sciences des soins infirmiers), permis d'exercice en règle et curriculum vitae.",
     details: [
       {
         force: "FORCE RÉGULIÈRE",
@@ -278,14 +278,12 @@ export const JOBS_OFFICER_2: JobEntry[] = [
               {
                 level: "Acceptable",
                 education: [
-                  "Programme de baccalauréat6,7: o Baccalauréat en sciences infirmières o Baccalauréat ès sciences infirmières o Baccalauréat en sciences des soins infirmiers",
-                  "ET",
-                  "Permis d’exercice en règle (état actif) en soins infirmiers en tant qu’infirmier autorisé ou infirmier en pratique3 octroyé par un organisme de réglementation provincial ou territorial du Canada5",
+                  "Programme de baccalauréat6,7: o Baccalauréat en sciences infirmières o Baccalauréat en sciences des soins infirmiers",
                 ],
                 experience: [
-                  "Diplômé au cours des 18 derniers mois, aucune expérience minimale requise (Candidats en soins infirmiers médico-chirurgicaux seulement)",
-                  "OU",
-                  "Diplômé depuis plus de 18 mois et ayant cumulé au moins 900 heures, au cours des 3 dernières années, d’expérience en tant qu’infirmier(ère) autorisé(e) au Canada dans n’importe quel domaine de pratique infirmière (voir la note 8)",
+                  "Permis d’exercice en règle (état actif) en soins infirmiers en tant qu’infirmier autorisé ou infirmier en pratique3 octroyé par un organisme de réglementation provincial ou territorial du Canada5",
+                  "ET",
+                  "Curriculum vitae",
                 ],
               },
             ],

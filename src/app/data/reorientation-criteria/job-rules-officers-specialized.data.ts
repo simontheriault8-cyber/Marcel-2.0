@@ -135,8 +135,8 @@ export const JOB_RULES_OFFICERS_SPECIALIZED: JobRule[] = [
       if (passed) return { passed: true };
       return {
         passed: false,
-        missingFr: "Baccalauréat en sciences infirmières (B.Sc.Inf. / B.Sc.N.)",
-        missingEn: "Bachelor of Science in Nursing (B.Sc.N. / B.N.)",
+        missingFr: "Baccalauréat en sciences infirmières ou en sciences des soins infirmiers",
+        missingEn: "Bachelor's degree in Nursing or Nursing Science",
       };
     },
   },

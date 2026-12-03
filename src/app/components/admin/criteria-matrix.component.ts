@@ -357,6 +357,7 @@ import { MANUAL_CRITERIA } from "../../data/reorientation-criteria.data";
               <optgroup label="Diplômes universitaires (1er cycle & supérieurs)">
                 <option value="univ_1er_cycle_global">Diplôme universitaire générique (1er cycle)</option>
                 <option value="bacc_sante_sciences_infirmieres">Bacc. en sciences infirmières</option>
+                <option value="bacc_sante_sciences_soins_infirmiers">Bacc. en sciences des soins infirmiers</option>
                 <option value="bacc_sante_physiotherapie">Bacc. en physiothérapie</option>
                 <option value="bacc_sante_medecine_dentaire">Doctorat en médecine dentaire (DMD)</option>
                 <option value="bacc_sante_pharmacie">Bacc./Pharm.D. en pharmacie</option>
