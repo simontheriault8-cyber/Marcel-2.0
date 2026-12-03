@@ -378,9 +378,9 @@ export const TASKS_IDENTITE: Task[] = [
               labelFr: "Autre document (non accepté)",
               labelEn: "Other document (not accepted)",
               instructionFr:
-                "Ce document n'est pas une pièce d'identité valide. Veuillez téléverser une pièce d’identité officielle d’un gouvernement canadien (permis de conduire, carte d'assurance maladie, passeport).",
+                EMAILS_REJECTIONS_FR["idInvalideAutre.instruction"],
               instructionEn:
-                "This document is not a valid ID. Please upload an official Canadian government ID (driver's license, health insurance card, passport).",
+                EMAILS_REJECTIONS_EN["idInvalideAutre.instruction"],
               logNoteFr:
                 "Document soumis n'est pas une pièce d'identité valide",
             },

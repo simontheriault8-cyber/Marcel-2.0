@@ -57,6 +57,8 @@ export const EMAILS_REJECTIONS_FR: TranslationDictionary = {
   'citInvalideAutres.label': 'Autres documents',
   'citInvalideAutres.instruction':
     "Le document fourni n'est pas une preuve du statut de citoyenneté. Vous devez fournir soit un certificat de naissance d'une province canadienne, soit un certificat de citoyenneté canadienne, soit une carte de citoyenneté canadienne ou une carte de résident permanent.",
+  'idInvalideAutre.instruction':
+    "Ce document n'est pas une pièce d'identité valide pour la demande d'emploi avec les Forces armées canadiennes. Veuillez téléverser une pièce d'identité avec photo émise par le gouvernement canadien (ex. : permis de conduire d'une province canadienne, carte d'assurance maladie sauf celle de l'Ontario, passeport canadien, etc.).",
 };
 
 export const EMAILS_REJECTIONS_EN: TranslationDictionary = {
@@ -116,4 +118,6 @@ export const EMAILS_REJECTIONS_EN: TranslationDictionary = {
   'citInvalideAutres.label': 'Other documents',
   'citInvalideAutres.instruction':
     'The document provided is not proof of citizenship status. You must provide either a birth certificate from a Canadian province, a Canadian citizenship certificate, a Canadian citizenship card, or a permanent resident card.',
+  'idInvalideAutre.instruction':
+    "This document is not a valid piece of identification for an employment application with the Canadian Armed Forces. Please upload a Canadian government-issued photo ID (e.g., driver's licence from a Canadian province, health insurance card except Ontario's, Canadian passport, etc.).",
 };

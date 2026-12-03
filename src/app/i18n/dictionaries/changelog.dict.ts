@@ -37,6 +37,9 @@ export const CHANGELOG_FR: TranslationDictionary = {
   'changelog.resetFilters': 'Réinitialiser les filtres',
 
   // Changelog Entries (newest first)
+  'changelog.entry.2026_12_03_id_invalide_autre_instr.title': "Mise à jour des instructions pour « Autre document (non accepté) » (Pièce d'identité)",
+  'changelog.entry.2026_12_03_id_invalide_autre_instr.summary': "Précision des instructions bilingues sous « Document n'est pas une pièce d'identité valide » afin de mentionner les pièces acceptées (permis de conduire provincial, carte d'assurance maladie hors Ontario, passeport canadien).",
+
   'changelog.entry.2026_12_03_calendar_date_translation.title': 'Traduction automatique des dates sélectionnées au calendrier dans les courriels',
   'changelog.entry.2026_12_03_calendar_date_translation.summary': "Correction de la traduction des mois pour que toute date choisie via un calendrier ou une série de cours s'affiche en français dans la section française et en anglais dans la section anglaise des courriels (offres d'enrôlement, avis de fermeture, rappel de cérémonie) ainsi que dans les aperçus et notes.",
 
@@ -96,6 +99,9 @@ export const CHANGELOG_EN: TranslationDictionary = {
   'changelog.resetFilters': 'Reset filters',
 
   // Changelog Entries (newest first)
+  'changelog.entry.2026_12_03_id_invalide_autre_instr.title': 'Updated instructions for “Other document (not accepted)” (Photo ID)',
+  'changelog.entry.2026_12_03_id_invalide_autre_instr.summary': 'Updated the bilingual instructions under “Document is not a valid ID” to specify accepted Canadian government-issued photo IDs (provincial driver’s licence, health insurance card excluding Ontario, Canadian passport).',
+
   'changelog.entry.2026_12_03_calendar_date_translation.title': 'Automatic translation of calendar dates inside bilingual emails',
   'changelog.entry.2026_12_03_calendar_date_translation.summary': 'Fixed month translation so that any date picked from a calendar or course series displays in French in the French section and in English in the English section across emails (enrolment offers, closing notices, ceremony reminders), as well as in previews and registry notes.',
 
