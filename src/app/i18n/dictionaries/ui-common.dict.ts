@@ -267,6 +267,12 @@ export const UI_COMMON_FR: TranslationDictionary = {
   'careerPortal.searchPlaceholder': 'Rechercher par titre, ID, abréviation...',
   'careerPortal.searchAria': 'Rechercher un métier',
   'careerPortal.noJobFound': 'Aucun métier trouvé.',
+
+  // Application Update Notification
+  'appUpdate.title': 'Nouvelle version disponible',
+  'appUpdate.message': "Une mise à jour de MARCEL a été publiée. Actualisez la page pour profiter des dernières modifications.",
+  'appUpdate.refreshBtn': 'Actualiser',
+  'appUpdate.dismissBtn': 'Plus tard',
 };
 
 export const UI_COMMON_EN: TranslationDictionary = {
@@ -537,4 +543,10 @@ export const UI_COMMON_EN: TranslationDictionary = {
   'careerPortal.searchPlaceholder': 'Search by title, ID, abbreviation...',
   'careerPortal.searchAria': 'Search a trade',
   'careerPortal.noJobFound': 'No jobs found.',
+
+  // Application Update Notification
+  'appUpdate.title': 'New version available',
+  'appUpdate.message': 'An update to MARCEL has been published. Refresh the page to load the latest changes.',
+  'appUpdate.refreshBtn': 'Refresh',
+  'appUpdate.dismissBtn': 'Later',
 };

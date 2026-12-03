@@ -31,6 +31,7 @@ import { AorSelectionComponent } from "./app/components/aor-selection.component"
 import { RoleSelectionComponent } from "./app/components/role-selection.component";
 import { GdDetachmentSelectionComponent } from "./app/components/gd-detachment-selection.component";
 import { FollowUpNoteBuilderComponent } from "./app/components/shared/follow-up-note-builder.component";
+import { UpdateBannerComponent } from "./app/components/shared/update-banner.component";
 import { FollowUpNoteValues } from "./app/models/follow-up-note.models";
 import { createDefaultFollowUpNoteValues } from "./app/data/follow-up-note.data";
 import { AdminAuthService } from "./services/admin-auth.service";
@@ -67,7 +68,7 @@ import { TranslationService } from "./app/i18n";
 @Component({
   selector: "app-root",
   standalone: true,
-  imports: [CommonModule, JobSearchModalComponent, CalendarPickerComponent, CourseSeriesPickerComponent, UnitPickerComponent, TutoMarcelComponent, AdminPortalComponent, ChangelogComponent, AorSelectionComponent, RoleSelectionComponent, GdDetachmentSelectionComponent, FollowUpNoteBuilderComponent, FormsModule],
+  imports: [CommonModule, JobSearchModalComponent, CalendarPickerComponent, CourseSeriesPickerComponent, UnitPickerComponent, TutoMarcelComponent, AdminPortalComponent, ChangelogComponent, AorSelectionComponent, RoleSelectionComponent, GdDetachmentSelectionComponent, FollowUpNoteBuilderComponent, UpdateBannerComponent, FormsModule],
   template: APP_COMPONENT_TEMPLATE,
   host: { '(document:click)': 'onDocumentClick($event)' },
   styles: [],

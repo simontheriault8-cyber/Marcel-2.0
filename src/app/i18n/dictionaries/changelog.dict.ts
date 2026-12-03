@@ -37,6 +37,9 @@ export const CHANGELOG_FR: TranslationDictionary = {
   'changelog.resetFilters': 'Réinitialiser les filtres',
 
   // Changelog Entries (newest first)
+  'changelog.entry.2026_12_03_auto_update_banner.title': "Notification automatique lors d'une nouvelle mise à jour en ligne",
+  'changelog.entry.2026_12_03_auto_update_banner.summary': "Ajout d'une vérification automatique de version après chaque déploiement afin d'afficher un bandeau bilingue proposant d'actualiser la page lorsqu'une nouvelle version est disponible.",
+
   'changelog.entry.2026_12_03_id_invalide_autre_instr.title': "Mise à jour des instructions pour « Autre document (non accepté) » (Pièce d'identité)",
   'changelog.entry.2026_12_03_id_invalide_autre_instr.summary': "Précision des instructions bilingues sous « Document n'est pas une pièce d'identité valide » afin de mentionner les pièces acceptées (permis de conduire provincial, carte d'assurance maladie hors Ontario, passeport canadien).",
 
@@ -99,6 +102,9 @@ export const CHANGELOG_EN: TranslationDictionary = {
   'changelog.resetFilters': 'Reset filters',
 
   // Changelog Entries (newest first)
+  'changelog.entry.2026_12_03_auto_update_banner.title': 'Automatic notification when a new update is published',
+  'changelog.entry.2026_12_03_auto_update_banner.summary': 'Added automatic version checking after each deployment to display a bilingual banner prompting users to refresh the page whenever a newer version is available.',
+
   'changelog.entry.2026_12_03_id_invalide_autre_instr.title': 'Updated instructions for “Other document (not accepted)” (Photo ID)',
   'changelog.entry.2026_12_03_id_invalide_autre_instr.summary': 'Updated the bilingual instructions under “Document is not a valid ID” to specify accepted Canadian government-issued photo IDs (provincial driver’s licence, health insurance card excluding Ontario, Canadian passport).',
 
