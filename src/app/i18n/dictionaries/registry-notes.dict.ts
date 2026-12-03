@@ -754,8 +754,8 @@ export const REJECTION_REASONS_LOG_NOTES: Record<string, RejectionReasonLogNote>
     en: 'Diplomas and certificates blurred'
   },
   'dipl_photocopie': {
-    fr: 'Diplômes et certificats est une photocopie',
-    en: 'Diplomas and certificates is a photocopy'
+    fr: 'Diplômes et certificats est une photocopie en noir et blanc',
+    en: 'Diplomas and certificates is a black and white photocopy'
   },
   'dipl_inexist': {
     fr: 'Aucun diplômes ou certificats au dossier',
@@ -1002,8 +1002,8 @@ export const REJECTION_REASONS_LOG_NOTES: Record<string, RejectionReasonLogNote>
     en: 'Missing back side of the birth certificate'
   },
   'naiss_photocopie': {
-    fr: 'Certificat de naissance est une photocopie',
-    en: 'Birth certificate is a photocopy'
+    fr: 'Certificat de naissance est une photocopie en noir et blanc',
+    en: 'Birth certificate is a black and white photocopy'
   },
   'naiss_nom_mismatch': {
     fr: 'Le nom sur le certificat de naissance ne correspond pas au nom au dossier',
@@ -1022,6 +1022,10 @@ export const REJECTION_REASONS_LOG_NOTES: Record<string, RejectionReasonLogNote>
   'cit_incomplet': {
     fr: 'Certificat de citoyenneté incomplet',
     en: 'Citizenship certificate incomplete'
+  },
+  'cit_photocopie': {
+    fr: 'Certificat de citoyenneté est une photocopie en noir et blanc',
+    en: 'Citizenship certificate is a black and white photocopy'
   },
   'cc_floue': {
     fr: 'Carte de citoyenneté floue',
@@ -1114,6 +1118,10 @@ export const REJECTION_REASONS_LOG_NOTES: Record<string, RejectionReasonLogNote>
   'cit_invalide_asile': {
     fr: "L'avis de décision d'une demande d'asile ne prouve pas la citoyenneté. Doit fournir un certificat de naissance, certificat/carte de citoyenneté ou carte RP",
     en: 'Refugee protection decision notice does not prove citizenship. Must provide birth certificate, citizenship certificate/card or PR card'
+  },
+  'cit_invalide_autres': {
+    fr: 'Le document fourni ne prouve pas la citoyenneté. Doit fournir un certificat de naissance, certificat/carte de citoyenneté ou carte RP',
+    en: 'Provided document does not prove citizenship. Must provide birth certificate, citizenship certificate/card or PR card'
   },
 
   // Minor / Parent ID

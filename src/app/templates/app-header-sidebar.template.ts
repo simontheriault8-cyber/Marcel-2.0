@@ -510,11 +510,17 @@ export const APP_HEADER_SIDEBAR_TEMPLATE = `
           </div>
         </div>
       </div>
+    } @else if (stage() === "gd-detachment" && selectedRole() === "gestionnaire") {
+      <app-gd-detachment-selection
+        (detachmentSelected)="selectGdDetachment($event)"
+        (switchAor)="switchAor()"
+        (switchRole)="switchRole()"
+      />
     } @else if (stage() === "intro" && selectedRole() === "gestionnaire") {
       <div
         class="h-screen w-full bg-slate-200 flex flex-col items-center justify-center p-4 relative"
       >
-        <!-- Switch AOR & Switch Role Buttons (Intro GD) -->
+        <!-- Switch Detachment, Switch AOR & Switch Role Buttons (Intro GD) -->
         <div class="absolute top-4 right-4 flex flex-wrap items-center justify-end gap-3 z-50">
           <!-- Language Switcher (Intro GD) -->
           <div class="flex items-center bg-white border border-slate-300 rounded-xl p-1 shadow-sm">
@@ -541,6 +547,19 @@ export const APP_HEADER_SIDEBAR_TEMPLATE = `
               EN
             </button>
           </div>
+
+          @if (aorService.selectedAor() === 'quebec') {
+            <button
+              type="button"
+              (click)="switchDetachment()"
+              class="bg-white border border-slate-300 text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 hover:border-indigo-200 h-10 px-4 rounded-xl shadow-sm transition-all font-sans flex items-center justify-center text-xs font-bold gap-2 cursor-pointer active:scale-95"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+              </svg>
+              <span>{{ i18n.t('header.switchDetachment') }}@if (currentDetachmentLabel()) { ({{ currentDetachmentLabel() }})}</span>
+            </button>
+          }
 
           <button
             type="button"
@@ -666,6 +685,20 @@ export const APP_HEADER_SIDEBAR_TEMPLATE = `
             <span>{{ i18n.t('header.back') }}</span>
           </button>
 
+          @if (aorService.selectedAor() === 'quebec') {
+            <!-- Switch Detachment Button -->
+            <button
+              type="button"
+              (click)="switchDetachment()"
+              class="bg-white border border-slate-300 text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 hover:border-indigo-200 h-10 px-4 rounded-xl shadow-sm transition-all font-sans flex items-center justify-center text-xs font-bold gap-2 cursor-pointer active:scale-95"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+              </svg>
+              <span>{{ i18n.t('header.switchDetachment') }}@if (currentDetachmentLabel()) { ({{ currentDetachmentLabel() }})}</span>
+            </button>
+          }
+
           <!-- Switch AOR Button -->
           <button
             type="button"
@@ -736,17 +769,28 @@ export const APP_HEADER_SIDEBAR_TEMPLATE = `
             <p class="text-lg text-slate-600">{{ i18n.t('intro.gdOtaCityQuestion') }}</p>
           </div>
 
-          <div class="grid grid-cols-2 gap-4">
-            <button
-              type="button"
-              (click)="selectGdOtaCity('Montréal')"
-              class="py-4 px-6 bg-slate-800 text-white rounded-xl font-bold text-lg hover:bg-slate-700 transition-colors shadow-lg active:scale-95 cursor-pointer flex flex-col items-center justify-center gap-1"
-            >
-              <span>{{ i18n.t('intro.montreal') }}</span>
-            </button>
+          @let isMtlDet = aorService.selectedAor() === 'quebec' && quebecDetachmentService.selectedDetachment() === 'montreal';
+          <div
+            class="gap-4"
+            [class.grid]="!isMtlDet"
+            [class.grid-cols-2]="!isMtlDet"
+            [class.flex]="isMtlDet"
+            [class.justify-center]="isMtlDet"
+          >
+            @if (!isMtlDet) {
+              <button
+                type="button"
+                (click)="selectGdOtaCity('Montréal')"
+                class="py-4 px-6 bg-slate-800 text-white rounded-xl font-bold text-lg hover:bg-slate-700 transition-colors shadow-lg active:scale-95 cursor-pointer flex flex-col items-center justify-center gap-1"
+              >
+                <span>{{ i18n.t('intro.montreal') }}</span>
+              </button>
+            }
             <button
               type="button"
               (click)="selectGdOtaCity('Toronto')"
+              [class.w-full]="isMtlDet"
+              [class.max-w-xs]="isMtlDet"
               class="py-4 px-6 bg-amber-600 text-white rounded-xl font-bold text-lg hover:bg-amber-700 transition-colors shadow-lg active:scale-95 cursor-pointer flex flex-col items-center justify-center gap-1"
             >
               <span>{{ i18n.t('intro.toronto') }}</span>
@@ -1298,7 +1342,7 @@ export const APP_HEADER_SIDEBAR_TEMPLATE = `
                 {{ i18n.t('dossierJobs.panelTitle') }}
               </h2>
 
-              <div class="flex items-center gap-3">
+              <div class="flex flex-wrap items-center justify-end gap-2">
                 @if (selectedRole() === 'recruiter') {
                   @if (recruiterDossierType() === 'pfor') {
                     <span
@@ -1328,6 +1372,19 @@ export const APP_HEADER_SIDEBAR_TEMPLATE = `
                     />
                     <span>{{ i18n.t('dossierJobs.pforCandidateBadge') }}</span>
                   </label>
+                }
+
+                @if (selectedRole() === 'gestionnaire' && aorService.selectedAor() === 'quebec') {
+                  <button
+                    type="button"
+                    (click)="switchDetachment()"
+                    class="px-2.5 py-1 bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-slate-600 border border-slate-200 rounded-lg text-[11px] font-bold transition flex items-center gap-1.5 shadow-xs cursor-pointer"
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                    </svg>
+                    <span>{{ i18n.t('header.switchDetachment') }}@if (currentDetachmentLabel()) { ({{ currentDetachmentLabel() }})}</span>
+                  </button>
                 }
 
                 <button

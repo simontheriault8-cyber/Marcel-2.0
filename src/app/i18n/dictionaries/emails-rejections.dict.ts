@@ -45,6 +45,18 @@ export const EMAILS_REJECTIONS_FR: TranslationDictionary = {
   'selfieExpire.label': "Pièce d'identité expirée",
   'selfieExpire.instruction':
     "La pièce d'identité utilisée pour votre égoportrait est expirée. Veuillez prendre une nouvelle photo de vous tenant une pièce d'identité valide et assurez-vous que ce soit la même pièce d'identité fournie.",
+  'citPhotocopie.label': 'Photocopie en noir et blanc',
+  'citPhotocopie.instruction':
+    "La photocopie en noir et blanc de votre certificat de citoyenneté n'est pas acceptée (un document original est exigé). Vous devez prendre une photo de votre document original et téléverser cette photo sur votre portail en ligne. Assurez-vous que l'image est nette et sans reflet.",
+  'diplPhotocopie.label': 'Photocopie en noir et blanc',
+  'diplPhotocopie.instruction':
+    "La photocopie en noir et blanc de vos diplômes ou certificats n'est pas acceptée (un document original est exigé). Vous devez prendre une photo de votre document original et téléverser cette photo sur votre portail en ligne. Assurez-vous que l'image est nette et sans reflet.",
+  'naissPhotocopie.label': 'Photocopie en noir et blanc',
+  'naissPhotocopie.instruction':
+    "La photocopie en noir et blanc de votre certificat de naissance n'est pas acceptée (un document original est exigé). Vous devez prendre une photo de votre document original et téléverser cette photo sur votre portail en ligne. Assurez-vous que l'image est nette et sans reflet.",
+  'citInvalideAutres.label': 'Autres documents',
+  'citInvalideAutres.instruction':
+    "Le document fourni n'est pas une preuve du statut de citoyenneté. Vous devez fournir soit un certificat de naissance d'une province canadienne, soit un certificat de citoyenneté canadienne, soit une carte de citoyenneté canadienne ou une carte de résident permanent.",
 };
 
 export const EMAILS_REJECTIONS_EN: TranslationDictionary = {
@@ -92,4 +104,16 @@ export const EMAILS_REJECTIONS_EN: TranslationDictionary = {
   'selfieExpire.label': 'Expired ID',
   'selfieExpire.instruction':
     'The ID used for your selfie is expired. Please take a new photo of yourself holding a valid ID and make sure it is the same ID provided.',
+  'citPhotocopie.label': 'Black and white photocopy',
+  'citPhotocopie.instruction':
+    'The black and white photocopy of your citizenship certificate is not accepted (an original document is required). You must take a photo of your original document and upload this photo to your online portal. Ensure the image is sharp, without glare, and all information is clearly visible.',
+  'diplPhotocopie.label': 'Black and white photocopy',
+  'diplPhotocopie.instruction':
+    'The black and white photocopy of your diplomas or certificates is not accepted (an original document is required). You must take a photo of your original document and upload this photo to your online portal. Ensure the image is sharp, without glare, and all information is clearly visible.',
+  'naissPhotocopie.label': 'Black and white photocopy',
+  'naissPhotocopie.instruction':
+    'The black and white photocopy of the birth certificate makes it invalid. You must take a photo of your document and upload this photo to your online portal. Ensure the image is sharp, without glare, and all information is clearly visible.',
+  'citInvalideAutres.label': 'Other documents',
+  'citInvalideAutres.instruction':
+    'The document provided is not proof of citizenship status. You must provide either a birth certificate from a Canadian province, a Canadian citizenship certificate, a Canadian citizenship card, or a permanent resident card.',
 };

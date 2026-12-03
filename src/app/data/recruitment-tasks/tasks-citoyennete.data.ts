@@ -72,13 +72,12 @@ export const TASKS_CITOYENNETE: Task[] = [
             },
             {
               id: "naiss_photocopie",
-              labelFr: "Photocopie",
-              labelEn: "Photocopy",
-              instructionFr:
-                "La photocopie de votre certificat de naissance n'est pas acceptée (un document original est exigé). Vous devez prendre une photo de votre document original et téléverser cette photo sur votre portail en ligne. Assurez-vous que l'image est nette et sans reflet.",
-              instructionEn:
-                "The photocopy of the birth certificate makes it invalid. You must take a photo of your document and upload this photo to your online portal. Ensure the image is sharp, without glare, and all information is clearly visible.",
-              logNoteFr: "Certificat de naissance est une photocopie",
+              labelFr: EMAILS_REJECTIONS_FR["naissPhotocopie.label"],
+              labelEn: EMAILS_REJECTIONS_EN["naissPhotocopie.label"],
+              instructionFr: EMAILS_REJECTIONS_FR["naissPhotocopie.instruction"],
+              instructionEn: EMAILS_REJECTIONS_EN["naissPhotocopie.instruction"],
+              logNoteFr: "Certificat de naissance est une photocopie en noir et blanc",
+              logNoteEn: "Birth certificate is a black and white photocopy",
             },
             {
               id: "naiss_maj",
@@ -148,6 +147,15 @@ export const TASKS_CITOYENNETE: Task[] = [
               instructionEn:
                 "The document is incomplete in the photo, pages are missing, or it is not fully visible. Please upload a full photo of the document, ensuring the image is sharp, without glare, and all information is clearly visible.",
               logNoteFr: "Certificat de citoyenneté incomplet",
+            },
+            {
+              id: "cit_photocopie",
+              labelFr: EMAILS_REJECTIONS_FR["citPhotocopie.label"],
+              labelEn: EMAILS_REJECTIONS_EN["citPhotocopie.label"],
+              instructionFr: EMAILS_REJECTIONS_FR["citPhotocopie.instruction"],
+              instructionEn: EMAILS_REJECTIONS_EN["citPhotocopie.instruction"],
+              logNoteFr: "Certificat de citoyenneté est une photocopie en noir et blanc",
+              logNoteEn: "Citizenship certificate is a black and white photocopy",
             },
             {
               id: "cit_maj",
@@ -397,6 +405,17 @@ export const TASKS_CITOYENNETE: Task[] = [
                 "The Notice of Decision on a refugee claim does not prove Canadian citizenship or permanent resident status. You must provide either a birth certificate from a Canadian province, a citizenship certificate, a citizenship card, or a permanent resident card.",
               logNoteFr:
                 "L'avis de décision d'une demande d'asile ne prouve pas la citoyenneté. Doit fournir un certificat de naissance, certificat/carte de citoyenneté ou carte RP",
+            },
+            {
+              id: "cit_invalide_autres",
+              labelFr: EMAILS_REJECTIONS_FR["citInvalideAutres.label"],
+              labelEn: EMAILS_REJECTIONS_EN["citInvalideAutres.label"],
+              instructionFr: EMAILS_REJECTIONS_FR["citInvalideAutres.instruction"],
+              instructionEn: EMAILS_REJECTIONS_EN["citInvalideAutres.instruction"],
+              logNoteFr:
+                "Le document fourni ne prouve pas la citoyenneté. Doit fournir un certificat de naissance, certificat/carte de citoyenneté ou carte RP",
+              logNoteEn:
+                "Provided document does not prove citizenship. Must provide birth certificate, citizenship certificate/card or PR card",
             },
           ],
         },

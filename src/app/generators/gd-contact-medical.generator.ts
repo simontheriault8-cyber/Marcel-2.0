@@ -2,6 +2,13 @@ import { SafeHtml } from "@angular/platform-browser";
 import { PORTAL_CANDIDATE_URL, SELFIE_EXAMPLE_URL } from "../data/app-links.data";
 import { getPortalInactiveNotice } from "../components/shared/email-blocks.helper";
 
+function isOtaMedical(ctx: any): boolean {
+  if (typeof ctx?.isMedicalOta === 'function') {
+    return ctx.isMedicalOta();
+  }
+  return ctx?.evaluationMedicaleType?.() === 'Dossier OTA';
+}
+
   // --- Premier Contact Methods ---
 export function getPremierContactSelectedTasks(this: any):  {
     id: string;
@@ -17,7 +24,7 @@ export function getPremierContactSelectedTasks(this: any):  {
       labelHtmlFr: string;
       labelHtmlEn: string;
     }[] = [];
-    const isOta = this.evaluationMedicaleType() === 'Dossier OTA';
+    const isOta = isOtaMedical(this);
 
     // In local dossiers, medical is a numbered list item. In OTA dossiers, medical appointment text replaces or follows the list.
     if (this.premierContactMedical() && !isOta) {
@@ -87,7 +94,7 @@ export function getPremierContactSelectedTasks(this: any):  {
   }
 
 export function getPremierContactSectionPlainFr(this: any): string {
-    const isOta = this.evaluationMedicaleType() === 'Dossier OTA';
+    const isOta = isOtaMedical(this);
     const otaCity = (typeof this.otaSubCity === 'function' ? this.otaSubCity() : this.otaSubCity) || 'Montréal';
     const selected = this.getPremierContactSelectedTasks();
 
@@ -122,7 +129,7 @@ Merci de votre collaboration.`;
   }
 
 export function getPremierContactSectionPlainEn(this: any): string {
-    const isOta = this.evaluationMedicaleType() === 'Dossier OTA';
+    const isOta = isOtaMedical(this);
     const otaCity = (typeof this.otaSubCity === 'function' ? this.otaSubCity() : this.otaSubCity) || 'Montréal';
     const otaCityEn = otaCity === 'Montréal' ? 'Montreal' : otaCity;
     const selected = this.getPremierContactSelectedTasks();
@@ -170,7 +177,7 @@ export function getPremierContactEmailPlain(this: any): string {
   }
 
 export function getPremierContactSectionHtmlFr(this: any): string {
-    const isOta = this.evaluationMedicaleType() === 'Dossier OTA';
+    const isOta = isOtaMedical(this);
     const otaCity = (typeof this.otaSubCity === 'function' ? this.otaSubCity() : this.otaSubCity) || 'Montréal';
     const selected = this.getPremierContactSelectedTasks();
 
@@ -198,7 +205,7 @@ export function getPremierContactSectionHtmlFr(this: any): string {
   }
 
 export function getPremierContactSectionHtmlEn(this: any): string {
-    const isOta = this.evaluationMedicaleType() === 'Dossier OTA';
+    const isOta = isOtaMedical(this);
     const otaCity = (typeof this.otaSubCity === 'function' ? this.otaSubCity() : this.otaSubCity) || 'Montréal';
     const otaCityEn = otaCity === 'Montréal' ? 'Montreal' : otaCity;
     const selected = this.getPremierContactSelectedTasks();
@@ -506,7 +513,7 @@ export function getMedicalPartEn(this: any, part: string): string {
 
 export function getMedicalEmailBody(this: any, part: string): string {
     const partEn = this.getMedicalPartEn(part);
-    const isOta = this.evaluationMedicaleType() === 'Dossier OTA';
+    const isOta = isOtaMedical(this);
     const otaCity = (typeof this.otaSubCity === 'function' ? this.otaSubCity() : this.otaSubCity) || 'Montréal';
     const otaCityEn = otaCity === 'Montréal' ? 'Montreal' : otaCity;
     const noticeFr = getPortalInactiveNotice('fr', false, this.i18n);
@@ -584,7 +591,7 @@ export function getMedicalPartsInfo(this: any): { labelFr: string; labelEn: stri
   }
 
 export function getMedicalSectionHtmlFr(this: any, part: string): string {
-    const isOta = this.evaluationMedicaleType() === 'Dossier OTA';
+    const isOta = isOtaMedical(this);
     const otaCity = (typeof this.otaSubCity === 'function' ? this.otaSubCity() : this.otaSubCity) || 'Montréal';
     let html = '';
     if (isOta) {
@@ -603,7 +610,7 @@ export function getMedicalSectionHtmlFr(this: any, part: string): string {
   }
 
 export function getMedicalSectionHtmlEn(this: any, partEn: string): string {
-    const isOta = this.evaluationMedicaleType() === 'Dossier OTA';
+    const isOta = isOtaMedical(this);
     const otaCity = (typeof this.otaSubCity === 'function' ? this.otaSubCity() : this.otaSubCity) || 'Montréal';
     const otaCityEn = otaCity === 'Montréal' ? 'Montreal' : otaCity;
     let html = '';
@@ -623,7 +630,7 @@ export function getMedicalSectionHtmlEn(this: any, partEn: string): string {
   }
 
 export function getMedicalSectionPlainFr(this: any, part: string): string {
-    const isOta = this.evaluationMedicaleType() === 'Dossier OTA';
+    const isOta = isOtaMedical(this);
     const otaCity = (typeof this.otaSubCity === 'function' ? this.otaSubCity() : this.otaSubCity) || 'Montréal';
     let fr = '';
     if (isOta) {
@@ -642,7 +649,7 @@ export function getMedicalSectionPlainFr(this: any, part: string): string {
   }
 
 export function getMedicalSectionPlainEn(this: any, partEn: string): string {
-    const isOta = this.evaluationMedicaleType() === 'Dossier OTA';
+    const isOta = isOtaMedical(this);
     const otaCity = (typeof this.otaSubCity === 'function' ? this.otaSubCity() : this.otaSubCity) || 'Montréal';
     const otaCityEn = otaCity === 'Montréal' ? 'Montreal' : otaCity;
     let en = '';
@@ -665,7 +672,7 @@ export function getMedicalRegisterNoteCombined(this: any): string {
     const isEn = this.i18n?.isEn ? this.i18n.isEn() : (this.i18n?.lang?.() === 'en');
     const medInfo = this.getMedicalPartsInfo();
     if (!medInfo) return '';
-    if (this.evaluationMedicaleType() === 'Dossier OTA') {
+    if (isOtaMedical(this)) {
       const otaCity = (typeof this.otaSubCity === 'function' ? this.otaSubCity() : this.otaSubCity) || 'Montréal';
       const otaCityEn = otaCity === 'Montréal' ? 'Montreal' : otaCity;
       if (isEn) {
@@ -736,7 +743,7 @@ export function getSafeMedicalEmailHtml(this: any, part: string): SafeHtml {
 export function getMedicalRegisterNote(this: any, part: string): string {
     const isEn = this.i18n?.isEn ? this.i18n.isEn() : (this.i18n?.lang?.() === 'en');
     const partEn = this.getMedicalPartEn(part);
-    if (this.evaluationMedicaleType() === 'Dossier OTA') {
+    if (isOtaMedical(this)) {
       const otaCity = (typeof this.otaSubCity === 'function' ? this.otaSubCity() : this.otaSubCity) || 'Montréal';
       const otaCityEn = otaCity === 'Montréal' ? 'Montreal' : otaCity;
       if (isEn) {

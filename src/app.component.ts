@@ -28,11 +28,14 @@ import { TutoMarcelComponent } from "./app/components/tuto-marcel.component";
 import { AdminPortalComponent } from "./app/components/admin/admin-portal.component";
 import { AorSelectionComponent } from "./app/components/aor-selection.component";
 import { RoleSelectionComponent } from "./app/components/role-selection.component";
+import { GdDetachmentSelectionComponent } from "./app/components/gd-detachment-selection.component";
 import { FollowUpNoteBuilderComponent } from "./app/components/shared/follow-up-note-builder.component";
 import { FollowUpNoteValues } from "./app/models/follow-up-note.models";
 import { createDefaultFollowUpNoteValues } from "./app/data/follow-up-note.data";
 import { AdminAuthService } from "./services/admin-auth.service";
 import { AorService } from "./services/aor.service";
+import { QuebecDetachmentService } from "./services/quebec-detachment.service";
+import { QuebecDetachmentId } from "./app/models/quebec-detachment.models";
 import { UnitSession, UNITS_LIST } from "./app/data/units.data";
 import { CourseSession } from "./app/data/course-sessions.data";
 import { JOB_URLS } from "./app/data/job-urls.data";
@@ -62,7 +65,7 @@ import { TranslationService } from "./app/i18n";
 @Component({
   selector: "app-root",
   standalone: true,
-  imports: [CommonModule, JobSearchModalComponent, CalendarPickerComponent, CourseSeriesPickerComponent, UnitPickerComponent, TutoMarcelComponent, AdminPortalComponent, AorSelectionComponent, RoleSelectionComponent, FollowUpNoteBuilderComponent, FormsModule],
+  imports: [CommonModule, JobSearchModalComponent, CalendarPickerComponent, CourseSeriesPickerComponent, UnitPickerComponent, TutoMarcelComponent, AdminPortalComponent, AorSelectionComponent, RoleSelectionComponent, GdDetachmentSelectionComponent, FollowUpNoteBuilderComponent, FormsModule],
   template: APP_COMPONENT_TEMPLATE,
   host: { '(document:click)': 'onDocumentClick($event)' },
   styles: [],
@@ -78,6 +81,7 @@ export class AppComponent implements OnInit {
   public i18n = inject(TranslationService);
   public adminAuth = inject(AdminAuthService);
   public aorService = inject(AorService);
+  public quebecDetachmentService = inject(QuebecDetachmentService);
 
   // Dossier Jobs Panel Dropdown States
   dossierDropdownOpen1 = signal<boolean>(false);
@@ -233,6 +237,16 @@ export class AppComponent implements OnInit {
   // Évaluation Médicale State
   evaluationMedicaleType = signal<'Dossier régulier' | 'Dossier OTA'>('Dossier régulier');
   otaSubCity = signal<'Montréal' | 'Toronto'>('Montréal');
+  isMedicalOta(): boolean {
+    if (this.evaluationMedicaleType() !== 'Dossier OTA') {
+      return false;
+    }
+    const isMontrealLocal =
+      this.aorService.selectedAor() === 'quebec' &&
+      this.quebecDetachmentService.selectedDetachment() === 'montreal' &&
+      this.otaSubCity() === 'Montréal';
+    return !isMontrealLocal;
+  }
   evaluationMedicalePartie1 = signal<boolean>(false);
   evaluationMedicalePartie2 = signal<boolean>(false);
   evaluationMedicalePartie1Et2 = signal<boolean>(false);
@@ -351,7 +365,17 @@ export class AppComponent implements OnInit {
     }
 
     if (role === 'gestionnaire') {
-      this.stage.set('intro');
+      if (this.aorService.selectedAor() === 'quebec') {
+        const detachment = this.quebecDetachmentService.selectedDetachment();
+        if (!detachment) {
+          this.stage.set('gd-detachment');
+        } else {
+          this.evaluationMedicaleType.set('Dossier régulier');
+          this.stage.set('intro');
+        }
+      } else {
+        this.stage.set('intro');
+      }
     }
   }
 
@@ -370,6 +394,23 @@ export class AppComponent implements OnInit {
     const aor = this.aorService.currentAor();
     return aor ? this.i18n.t(aor.labelKey) : '';
   });
+
+  currentDetachmentLabel = computed(() => {
+    const det = this.quebecDetachmentService.currentDetachment();
+    return det ? this.i18n.t(det.labelKey) : '';
+  });
+
+  selectGdDetachment(detachmentId: QuebecDetachmentId) {
+    this.quebecDetachmentService.selectDetachment(detachmentId);
+    this.evaluationMedicaleType.set('Dossier régulier');
+    this.stage.set('intro');
+  }
+
+  switchDetachment() {
+    this.showSignaturePage.set(false);
+    this.showJobSearch.set(false);
+    this.stage.set('gd-detachment');
+  }
 
   switchRole() {
     const currentKey = this.getCurrentSnapshotKey();
@@ -776,6 +817,15 @@ export class AppComponent implements OnInit {
 
   // Action: GD user chooses dossier type (Local or OTA)
   selectGdDossierType(type: 'Local' | 'OTA') {
+    if (
+      type === 'Local' &&
+      this.aorService.selectedAor() === 'quebec' &&
+      this.quebecDetachmentService.selectedDetachment() === 'montreal'
+    ) {
+      this.evaluationMedicaleType.set('Dossier OTA');
+      this.selectGdOtaCity('Montréal');
+      return;
+    }
     this.evaluationMedicaleType.set(type === 'OTA' ? 'Dossier OTA' : 'Dossier régulier');
     if (type === 'OTA') {
       this.stage.set("gd-ota-city");

@@ -523,8 +523,9 @@ export function computeGeneratedNote(this: any): string {
   if (this.isMedicalEvaluationActive()) {
     const medInfo = this.getMedicalPartsInfo();
     if (medInfo) {
+      const isOtaMed = typeof this.isMedicalOta === 'function' ? this.isMedicalOta() : this.evaluationMedicaleType() === 'Dossier OTA';
       if (isEn) {
-        if (this.evaluationMedicaleType() === 'Dossier OTA') {
+        if (isOtaMed) {
           const otaCity = (typeof this.otaSubCity === 'function' ? this.otaSubCity() : this.otaSubCity) || 'Montréal';
           const otaCityEn = otaCity === 'Montréal' ? 'Montreal' : otaCity;
           notes.push(`Appointment for medical evaluation - ${medInfo.labelEn} directly booked at ${otaCityEn} Recruiting Centre (OTA Dossier). Informational email sent to applicant to view details in their portal.`);
@@ -532,7 +533,7 @@ export function computeGeneratedNote(this: any): string {
           notes.push(`Task "Medical evaluation - ${medInfo.labelEn}" assigned to applicant in their portal. Explanatory email sent to select a time slot at assigned recruiting centre.`);
         }
       } else {
-        if (this.evaluationMedicaleType() === 'Dossier OTA') {
+        if (isOtaMed) {
           const otaCity = (typeof this.otaSubCity === 'function' ? this.otaSubCity() : this.otaSubCity) || 'Montréal';
           notes.push(`Rendez-vous pour l'évaluation médicale - ${medInfo.labelFr} directement fixé au centre de recrutement de ${otaCity} (Dossier OTA). Courriel d'information envoyé au postulant pour consultation des détails dans son portail.`);
         } else {

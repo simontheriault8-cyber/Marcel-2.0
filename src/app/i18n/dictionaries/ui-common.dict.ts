@@ -102,6 +102,8 @@ export const UI_COMMON_FR: TranslationDictionary = {
   'header.switchRoleTitle': 'Revenir à la page de sélection de rôle',
   'header.switchAor': "Changer d'AOR",
   'header.switchAorTitle': "Revenir à la page de sélection de l'AOR",
+  'header.switchDetachment': 'Changer de détachement',
+  'header.switchDetachmentTitle': 'Revenir à la page de sélection du détachement',
   'header.back': 'Retour',
   'header.backTitle': "Revenir à l'étape précédente",
 
@@ -138,6 +140,14 @@ export const UI_COMMON_FR: TranslationDictionary = {
   'intro.gdOtaCityQuestion': 'Quel est le bureau OTA pour ce dossier ?',
   'intro.montreal': 'Montréal',
   'intro.toronto': 'Toronto',
+  'intro.detachmentTitle': 'Sélection du détachement',
+  'intro.detachmentQuestion': 'Veuillez choisir votre détachement (AOR Québec) pour continuer.',
+  'intro.detachmentCurrentBadge': 'Actuel',
+  'detachment.quebec': 'Québec',
+  'detachment.montreal': 'Montréal',
+  'detachment.sherbrooke': 'Sherbrooke',
+  'detachment.chicoutimi': 'Chicoutimi',
+  'detachment.rimouski': 'Rimouski',
 
   // Minor Banner in Recruiter Mode
   'minorBanner.badge': 'Mode Mineur',
@@ -361,6 +371,8 @@ export const UI_COMMON_EN: TranslationDictionary = {
   'header.switchRoleTitle': 'Return to role selection page',
   'header.switchAor': 'Change AOR',
   'header.switchAorTitle': 'Return to AOR selection page',
+  'header.switchDetachment': 'Change Detachment',
+  'header.switchDetachmentTitle': 'Return to detachment selection page',
   'header.back': 'Back',
   'header.backTitle': 'Return to previous step',
 
@@ -397,6 +409,14 @@ export const UI_COMMON_EN: TranslationDictionary = {
   'intro.gdOtaCityQuestion': 'Which is the OTA office for this file?',
   'intro.montreal': 'Montreal',
   'intro.toronto': 'Toronto',
+  'intro.detachmentTitle': 'Detachment Selection',
+  'intro.detachmentQuestion': 'Please choose your detachment (Quebec AOR) to continue.',
+  'intro.detachmentCurrentBadge': 'Current',
+  'detachment.quebec': 'Quebec',
+  'detachment.montreal': 'Montreal',
+  'detachment.sherbrooke': 'Sherbrooke',
+  'detachment.chicoutimi': 'Chicoutimi',
+  'detachment.rimouski': 'Rimouski',
 
   // Minor Banner in Recruiter Mode
   'minorBanner.badge': 'Minor Mode',

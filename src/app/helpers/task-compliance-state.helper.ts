@@ -436,7 +436,6 @@ export function restartApp(this: any, triggerShared: boolean = true) {
     this.reorientationCriteria.resetAll();
     this.sharedState.resetSharedRecruiterState();
 
-    this.stage.set("intro");
     this.isUnderAge.set(false);
     this.recruiterDossierType.set("normal");
     this.sharedState.isPostulantPfor.set(false);
@@ -460,6 +459,11 @@ export function restartApp(this: any, triggerShared: boolean = true) {
 
     // Reset GD specific panels & selections
     this.evaluationMedicaleType.set("Dossier régulier");
+    if (this.selectedRole() === 'gestionnaire' && this.aorService?.selectedAor() === 'quebec' && !this.quebecDetachmentService?.selectedDetachment()) {
+      this.stage.set("gd-detachment");
+    } else {
+      this.stage.set("intro");
+    }
     this.premierContactCourriel.set(false);
     this.premierContactMedical.set(false);
     this.premierContactEntrevue.set(false);

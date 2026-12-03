@@ -42,7 +42,7 @@ export const UNITES_AFFECTATION: UniteAffectation[] = [
 ];
 
 
-export type AppStage = "intro" | "minor-check" | "recruiter-dossier-type" | "gd-ota-city" | "main";
+export type AppStage = "intro" | "minor-check" | "recruiter-dossier-type" | "gd-detachment" | "gd-ota-city" | "main";
 
 export interface RoleSnapshot {
   stage: AppStage;
