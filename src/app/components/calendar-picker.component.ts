@@ -11,6 +11,7 @@ import {
 } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { TranslationService } from "../i18n/translation.service";
+import { formatDateForLang } from "../helpers/date-translation.helper";
 
 @Component({
   selector: "app-calendar-picker",
@@ -34,7 +35,7 @@ import { TranslationService } from "../i18n/translation.service";
               <svg class="w-3.5 h-3.5 text-indigo-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 002-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
               </svg>
-              <span class="truncate">{{ value }}</span>
+              <span class="truncate">{{ getDisplayValue() }}</span>
             </div>
             <button
               type="button"
@@ -184,6 +185,10 @@ export class CalendarPickerComponent {
 
   @Output() dateSelected = new EventEmitter<string>();
   @Output() cleared = new EventEmitter<void>();
+
+  getDisplayValue(): string {
+    return this.value ? formatDateForLang(this.value, this.i18n.currentLang()) : "";
+  }
 
   isOpen = signal<boolean>(false);
   isOpenUpward = signal<boolean>(false);

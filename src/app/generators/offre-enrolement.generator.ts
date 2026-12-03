@@ -11,6 +11,7 @@ import {
   getBeneficiaryDesignationUrl,
 } from "../data/app-links.data";
 import { getPortalInactiveNotice } from "../components/shared/email-blocks.helper";
+import { formatDateForLang } from "../helpers/date-translation.helper";
 
 export function getOffreFormulairesSupplementairesPlain(this: any, lang: 'fr' | 'en'): string {
     if (!this.hasAnyOffreFormulairesSupplementaires()) {
@@ -157,7 +158,8 @@ export function getOfferFormattedNote(this: any): string {
     const svcMilAnt = isEn ? (svcMilAntMapEn[rawSvcMilAnt] || rawSvcMilAnt) : rawSvcMilAnt;
 
     const beneficiaire = this.noteBeneficiaire();
-    const dateCourriel = this.getEffectiveNoteDateCourrielConfirmation();
+    const rawDateCourriel = this.getEffectiveNoteDateCourrielConfirmation();
+    const dateCourriel = rawDateCourriel ? formatDateForLang(rawDateCourriel, isEn ? 'en' : 'fr') : '';
 
     if (this.i18n) {
       let note = `${this.i18n.t('regNotes.offerAcceptedPrefix', { trade: metier })}\n`;
@@ -214,7 +216,7 @@ export function getOfferFormattedNote(this: any): string {
   }
 
 export function getOffreDateEnrolementFull(this: any, lang: 'fr' | 'en' = 'fr'): string {
-    const raw = this.offreDateEnrolement().trim();
+    const raw = formatDateForLang(this.offreDateEnrolement().trim(), lang);
     const postulantTime = this.offreHeureArriveePostulant() || '8h00';
     const guestTime = this.offreHeureArriveeInvites() || (this.offreEtudesSubventionneesChecked() ? '9h45' : '10h00');
     
@@ -232,7 +234,7 @@ export function getOffreDateEnrolementFull(this: any, lang: 'fr' | 'en' = 'fr'):
   }
 
 export function getOffreDateArriveeUniteFull(this: any, lang: 'fr' | 'en' = 'fr'): string {
-    const raw = this.offreDateArriveeUnite().trim();
+    const raw = formatDateForLang(this.offreDateArriveeUnite().trim(), lang);
     if (lang === 'en') {
       if (!raw) {
         return 'no later than 16:00';
@@ -254,17 +256,17 @@ export function getOffreDateArriveeUniteFull(this: any, lang: 'fr' | 'en' = 'fr'
     return `${raw} au plus tard 16h00`;
   }
 
-export function getOffreDatesCoursFull(this: any): string {
-    const debut = this.offreDateCoursDebut().trim();
-    const fin = this.offreDateCoursFin().trim();
+export function getOffreDatesCoursFull(this: any, lang: 'fr' | 'en' = 'fr'): string {
+    const debut = formatDateForLang(this.offreDateCoursDebut().trim(), lang);
+    const fin = formatDateForLang(this.offreDateCoursFin().trim(), lang);
     if (debut && fin) {
-      return `Du ${debut} au ${fin}`;
+      return lang === 'en' ? `From ${debut} to ${fin}` : `Du ${debut} au ${fin}`;
     }
     if (debut) {
-      return `À partir du ${debut}`;
+      return lang === 'en' ? `From ${debut}` : `À partir du ${debut}`;
     }
     if (fin) {
-      return `Jusqu'au ${fin}`;
+      return lang === 'en' ? `Until ${fin}` : `Jusqu'au ${fin}`;
     }
     return '';
   }
@@ -391,7 +393,8 @@ export function getElementsManquantsBlocks(this: any, lang: 'fr' | 'en' = 'fr'):
     elementsPlain: string;
     elementsHtmlList: string;
   } {
-    const dateLimite = this.offreDateElementsManquants()?.trim();
+    const rawDateLimite = this.offreDateElementsManquants()?.trim();
+    const dateLimite = rawDateLimite ? formatDateForLang(rawDateLimite, lang) : '';
     const dateLimiteStr = dateLimite ? ` ${dateLimite}` : '';
     const elementsText = this.offreElementsManquants() || '';
     const elementsList = elementsText.split('\n').map(e => e.trim()).filter(e => e.length > 0);
@@ -426,18 +429,19 @@ export function getElementsManquantsBlocks(this: any, lang: 'fr' | 'en' = 'fr'):
   }
 
 export function getOffreOtaSectionPlainFr(this: any): string {
-    const dateEnrol = this.offreDateEnrolement().trim() || 'jour / mois / année';
+    const rawDateEnrol = this.offreDateEnrolement().trim();
+    const dateEnrol = rawDateEnrol ? formatDateForLang(rawDateEnrol, 'fr') : 'jour / mois / année';
     const heurePostulant = this.offreHeureArriveePostulant() || '07h30';
     const heureInvites = this.offreHeureArriveeInvites() || '09h40';
     const lieuEnrol = 'Centre de recrutement des Forces Canadiennes, 1600 boulevard René-Lévesque Ouest, bureau 140, Montréal, QC, H3H 1P9';
     const rawDateArrivee = this.offreDateArriveeUnite().trim();
     const jourSemaine = this.getJourSemaineFr(rawDateArrivee) || 'jour de la semaine';
-    const dateArriveeFormatted = rawDateArrivee || 'jour / mois / année';
+    const dateArriveeFormatted = rawDateArrivee ? formatDateForLang(rawDateArrivee, 'fr') : 'jour / mois / année';
     const unitObj = this.getUniteAffectationObj();
     const nomUnite = unitObj.nom || 'N/A';
     const serie = this.offreSerieCours().trim();
-    const debut = this.offreDateCoursDebut().trim();
-    const fin = this.offreDateCoursFin().trim();
+    const debut = formatDateForLang(this.offreDateCoursDebut().trim(), 'fr');
+    const fin = formatDateForLang(this.offreDateCoursFin().trim(), 'fr');
     let datesCours = 'jour / mois / année au jour / mois / année';
     if (debut && fin) {
       datesCours = debut + ' au ' + fin;
@@ -517,18 +521,19 @@ export function getOffreOtaSectionPlainFr(this: any): string {
   }
 
 export function getOffreOtaSectionPlainEn(this: any): string {
-    const dateEnrol = this.offreDateEnrolement().trim() || 'day / month / year';
+    const rawDateEnrol = this.offreDateEnrolement().trim();
+    const dateEnrol = rawDateEnrol ? formatDateForLang(rawDateEnrol, 'en') : 'day / month / year';
     const heurePostulant = this.offreHeureArriveePostulant() || '07h30';
     const heureInvites = this.offreHeureArriveeInvites() || '09h40';
     const lieuEnrol = 'Canadian Forces Recruiting Centre, 1600 René-Lévesque Boulevard West, Suite 140, Montreal, QC, H3H 1P9';
     const rawDateArrivee = this.offreDateArriveeUnite().trim();
     const jourSemaine = this.getJourSemaineEn(rawDateArrivee) || 'day of the week';
-    const dateArriveeFormatted = rawDateArrivee || 'day / month / year';
+    const dateArriveeFormatted = rawDateArrivee ? formatDateForLang(rawDateArrivee, 'en') : 'day / month / year';
     const unitObj = this.getUniteAffectationObj();
     const nomUnite = unitObj.nom || 'N/A';
     const serie = this.offreSerieCours().trim();
-    const debut = this.offreDateCoursDebut().trim();
-    const fin = this.offreDateCoursFin().trim();
+    const debut = formatDateForLang(this.offreDateCoursDebut().trim(), 'en');
+    const fin = formatDateForLang(this.offreDateCoursFin().trim(), 'en');
     let datesCours = 'day / month / year to day / month / year';
     if (debut && fin) {
       datesCours = debut + ' to ' + fin;
@@ -622,18 +627,19 @@ export function getOffreOtaEmailPlain(this: any): string {
   }
 
 export function getOffreOtaSectionHtmlFr(this: any): string {
-    const dateEnrol = this.offreDateEnrolement().trim() || 'jour / mois / année';
+    const rawDateEnrol = this.offreDateEnrolement().trim();
+    const dateEnrol = rawDateEnrol ? formatDateForLang(rawDateEnrol, 'fr') : 'jour / mois / année';
     const heurePostulant = this.offreHeureArriveePostulant() || '07h30';
     const heureInvites = this.offreHeureArriveeInvites() || '09h40';
     const lieuEnrolHtml = 'Centre de recrutement des Forces Canadiennes, 1600 boulevard René-Lévesque Ouest, bureau 140, Montréal, QC, H3H 1P9';
     const rawDateArrivee = this.offreDateArriveeUnite().trim();
     const jourSemaine = this.getJourSemaineFr(rawDateArrivee) || 'jour de la semaine';
-    const dateArriveeFormatted = rawDateArrivee || 'jour / mois / année';
+    const dateArriveeFormatted = rawDateArrivee ? formatDateForLang(rawDateArrivee, 'fr') : 'jour / mois / année';
     const unitObj = this.getUniteAffectationObj();
     const nomUnite = unitObj.nom || 'N/A';
     const serie = this.offreSerieCours().trim();
-    const debut = this.offreDateCoursDebut().trim();
-    const fin = this.offreDateCoursFin().trim();
+    const debut = formatDateForLang(this.offreDateCoursDebut().trim(), 'fr');
+    const fin = formatDateForLang(this.offreDateCoursFin().trim(), 'fr');
     let datesCours = 'jour / mois / année au jour / mois / année';
     if (debut && fin) {
       datesCours = debut + ' au ' + fin;
@@ -745,18 +751,19 @@ export function getOffreOtaSectionHtmlFr(this: any): string {
   }
 
 export function getOffreOtaSectionHtmlEn(this: any): string {
-    const dateEnrol = this.offreDateEnrolement().trim() || 'day / month / year';
+    const rawDateEnrol = this.offreDateEnrolement().trim();
+    const dateEnrol = rawDateEnrol ? formatDateForLang(rawDateEnrol, 'en') : 'day / month / year';
     const heurePostulant = this.offreHeureArriveePostulant() || '07h30';
     const heureInvites = this.offreHeureArriveeInvites() || '09h40';
     const lieuEnrolHtml = 'Canadian Forces Recruiting Centre, 1600 René-Lévesque Boulevard West, Suite 140, Montreal, QC, H3H 1P9';
     const rawDateArrivee = this.offreDateArriveeUnite().trim();
     const jourSemaine = this.getJourSemaineEn(rawDateArrivee) || 'day of the week';
-    const dateArriveeFormatted = rawDateArrivee || 'day / month / year';
+    const dateArriveeFormatted = rawDateArrivee ? formatDateForLang(rawDateArrivee, 'en') : 'day / month / year';
     const unitObj = this.getUniteAffectationObj();
     const nomUnite = unitObj.nom || 'N/A';
     const serie = this.offreSerieCours().trim();
-    const debut = this.offreDateCoursDebut().trim();
-    const fin = this.offreDateCoursFin().trim();
+    const debut = formatDateForLang(this.offreDateCoursDebut().trim(), 'en');
+    const fin = formatDateForLang(this.offreDateCoursFin().trim(), 'en');
     let datesCours = 'day / month / year to day / month / year';
     if (debut && fin) {
       datesCours = debut + ' to ' + fin;
@@ -903,8 +910,9 @@ export function getOffreNormaleEmailPlain(this: any): string {
     const lieuEnrolEn = selectedCenter ? selectedCenter.fullEn : this.offreLieuEnrolement();
     const dateArriveeFr = this.getOffreDateArriveeUniteFull('fr');
     const dateArriveeEn = this.getOffreDateArriveeUniteFull('en');
-    const datesCours = this.getOffreDatesCoursFull();
-    const hasCourseDates = !!this.offreSerieCours().trim() && !!datesCours;
+    const datesCoursFr = this.getOffreDatesCoursFull('fr');
+    const datesCoursEn = this.getOffreDatesCoursFull('en');
+    const hasCourseDates = !!this.offreSerieCours().trim() && !!datesCoursFr;
 
     let fr = "English message will follow.\n\n";
     fr += getPortalInactiveNotice('fr', false, this.i18n);
@@ -921,7 +929,7 @@ export function getOffreNormaleEmailPlain(this: any): string {
     fr += `Unité d’affectation : ${this.getUniteAffectationObj().nom}\n${this.getUniteAffectationObj().adressePlain}\n\n`;
     fr += `Date d’arrivée à votre unité:  ${dateArriveeFr}\n`;
     if (hasCourseDates) {
-      fr += `Vos dates de cours :      ${datesCours}\n`;
+      fr += `Vos dates de cours :      ${datesCoursFr}\n`;
     }
     fr += `\n\n`;
     const { dateLimiteStr, elementsPlain } = this.getElementsManquantsBlocks('fr');
@@ -947,7 +955,7 @@ export function getOffreNormaleEmailPlain(this: any): string {
     en += `Posting unit: ${this.getUniteAffectationObj().nom}\n${this.getUniteAffectationObj().adressePlain}\n\n`;
     en += `Arrival date at your unit:  ${dateArriveeEn}\n`;
     if (hasCourseDates) {
-      en += `Your course dates:      ${datesCours}\n`;
+      en += `Your course dates:      ${datesCoursEn}\n`;
     }
     en += `\n\n`;
     const blocksEn = this.getElementsManquantsBlocks('en');
@@ -1202,8 +1210,9 @@ export function getOffreNormaleEmailHtml(this: any): string {
     const lieuEnrolEn = (selectedCenter ? selectedCenter.fullEn : this.offreLieuEnrolement()).replace(/\n/g, '<br>');
     const dateArriveeFr = this.getOffreDateArriveeUniteFull('fr');
     const dateArriveeEn = this.getOffreDateArriveeUniteFull('en');
-    const datesCours = this.getOffreDatesCoursFull();
-    const hasCourseDates = !!this.offreSerieCours().trim() && !!datesCours;
+    const datesCoursFr = this.getOffreDatesCoursFull('fr');
+    const datesCoursEn = this.getOffreDatesCoursFull('en');
+    const hasCourseDates = !!this.offreSerieCours().trim() && !!datesCoursFr;
 
 
     let frHtml = getPortalInactiveNotice('fr', true, this.i18n) + `<p>Bonjour,</p>`;
@@ -1217,7 +1226,7 @@ export function getOffreNormaleEmailHtml(this: any): string {
     frHtml += `<p><strong>Unité d’affectation :</strong> ${this.getUniteAffectationObj().nom}<br>${this.getUniteAffectationObj().adresseHtml}<br>`;
     frHtml += `<strong>Date d’arrivée à votre unité :</strong> ${dateArriveeFr}`;
     if (hasCourseDates) {
-      frHtml += `<br><strong>Vos dates de cours :</strong> ${datesCours}`;
+      frHtml += `<br><strong>Vos dates de cours :</strong> ${datesCoursFr}`;
     }
     frHtml += `</p>`;
     const { dateLimiteStr, elementsHtmlList } = this.getElementsManquantsBlocks('fr');
@@ -1241,7 +1250,7 @@ export function getOffreNormaleEmailHtml(this: any): string {
     enHtml += `<p><strong>Posting unit:</strong> ${this.getUniteAffectationObj().nom}<br>${this.getUniteAffectationObj().adresseHtml}<br>`;
     enHtml += `<strong>Arrival date at your unit:</strong> ${dateArriveeEn}`;
     if (hasCourseDates) {
-      enHtml += `<br><strong>Your course dates:</strong> ${datesCours}`;
+      enHtml += `<br><strong>Your course dates:</strong> ${datesCoursEn}`;
     }
     enHtml += `</p>`;
     const blocksHtmlEn = this.getElementsManquantsBlocks('en');
@@ -1290,8 +1299,9 @@ export function getOffreEtudesSubventionneesEmailPlain(this: any): string {
     const lieuEnrolEn = selectedCenter ? selectedCenter.fullEn : this.offreLieuEnrolement();
     const dateArriveeFr = this.getOffreDateArriveeUniteFull('fr');
     const dateArriveeEn = this.getOffreDateArriveeUniteFull('en');
-    const datesCours = this.getOffreDatesCoursFull();
-    const hasCourseDates = !!this.offreSerieCours().trim() && !!datesCours;
+    const datesCoursFr = this.getOffreDatesCoursFull('fr');
+    const datesCoursEn = this.getOffreDatesCoursFull('en');
+    const hasCourseDates = !!this.offreSerieCours().trim() && !!datesCoursFr;
 
     let fr = "English message will follow.\n\n";
     fr += getPortalInactiveNotice('fr', false, this.i18n);
@@ -1311,7 +1321,7 @@ export function getOffreEtudesSubventionneesEmailPlain(this: any): string {
     fr += `Unité d’affectation : ${this.getUniteAffectationObj().nom}\n${this.getUniteAffectationObj().adressePlain}\n\n`;
     fr += `Date d’arrivée à votre unité:  ${dateArriveeFr}\n`;
     if (hasCourseDates) {
-      fr += `Vos dates de cours :    ${datesCours}\n`;
+      fr += `Vos dates de cours :    ${datesCoursFr}\n`;
     }
     fr += `\n\n`;
     const { dateLimiteStr, elementsPlain } = this.getElementsManquantsBlocks('fr');
@@ -1339,7 +1349,7 @@ export function getOffreEtudesSubventionneesEmailPlain(this: any): string {
     en += `Posting unit: ${this.getUniteAffectationObj().nom}\n${this.getUniteAffectationObj().adressePlain}\n\n`;
     en += `Arrival date at your unit:  ${dateArriveeEn}\n`;
     if (hasCourseDates) {
-      en += `Your course dates:    ${datesCours}\n`;
+      en += `Your course dates:    ${datesCoursEn}\n`;
     }
     en += `\n\n`;
     const blocksSubEn = this.getElementsManquantsBlocks('en');
@@ -1377,8 +1387,9 @@ export function getOffreEtudesSubventionneesEmailHtml(this: any): string {
     const lieuEnrolEn = (selectedCenter ? selectedCenter.fullEn : this.offreLieuEnrolement()).replace(/\n/g, '<br>');
     const dateArriveeFr = this.getOffreDateArriveeUniteFull('fr');
     const dateArriveeEn = this.getOffreDateArriveeUniteFull('en');
-    const datesCours = this.getOffreDatesCoursFull();
-    const hasCourseDates = !!this.offreSerieCours().trim() && !!datesCours;
+    const datesCoursFr = this.getOffreDatesCoursFull('fr');
+    const datesCoursEn = this.getOffreDatesCoursFull('en');
+    const hasCourseDates = !!this.offreSerieCours().trim() && !!datesCoursFr;
 
     let frHtml = getPortalInactiveNotice('fr', true, this.i18n) + `<p>Bonjour,</p>`;
     frHtml += `<p>Tout d’abord, je tiens à vous féliciter d’avoir complété le processus de sélection des Forces armées Canadiennes.</p>`;
@@ -1391,7 +1402,7 @@ export function getOffreEtudesSubventionneesEmailHtml(this: any): string {
     frHtml += `<p><strong>Unité d’affectation :</strong> ${this.getUniteAffectationObj().nom}<br>${this.getUniteAffectationObj().adresseHtml}<br>`;
     frHtml += `<strong>Date d’arrivée à votre unité :</strong> ${dateArriveeFr}`;
     if (hasCourseDates) {
-      frHtml += `<br><strong>Vos dates de cours :</strong> ${datesCours}`;
+      frHtml += `<br><strong>Vos dates de cours :</strong> ${datesCoursFr}`;
     }
     frHtml += `</p>`;
     const { dateLimiteStr, elementsHtmlList } = this.getElementsManquantsBlocks('fr');
@@ -1414,7 +1425,7 @@ export function getOffreEtudesSubventionneesEmailHtml(this: any): string {
     enHtml += `<p><strong>Posting unit:</strong> ${this.getUniteAffectationObj().nom}<br>${this.getUniteAffectationObj().adresseHtml}<br>`;
     enHtml += `<strong>Arrival date at your unit:</strong> ${dateArriveeEn}`;
     if (hasCourseDates) {
-      enHtml += `<br><strong>Your course dates:</strong> ${datesCours}`;
+      enHtml += `<br><strong>Your course dates:</strong> ${datesCoursEn}`;
     }
     enHtml += `</p>`;
     const blocksHtmlSubEn = this.getElementsManquantsBlocks('en');

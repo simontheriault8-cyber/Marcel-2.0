@@ -13,6 +13,7 @@ import {
 import { CommonModule } from '@angular/common';
 import { CourseSession, COURSE_SESSIONS_LIST } from '../data/course-sessions.data';
 import { TranslationService } from '../i18n/translation.service';
+import { formatDateForLang } from '../helpers/date-translation.helper';
 
 @Component({
   selector: 'app-course-series-picker',
@@ -160,20 +161,7 @@ export class CourseSeriesPickerComponent {
 
   formatDateLang(dateStr: string): string {
     if (!dateStr) return '';
-    if (this.i18n.currentLang() !== 'en') return dateStr;
-    return dateStr
-      .replace(/janv\.?/gi, 'Jan')
-      .replace(/févr\.?/gi, 'Feb')
-      .replace(/mars/gi, 'Mar')
-      .replace(/avr\.?/gi, 'Apr')
-      .replace(/mai/gi, 'May')
-      .replace(/juin/gi, 'Jun')
-      .replace(/juil\.?/gi, 'Jul')
-      .replace(/août/gi, 'Aug')
-      .replace(/sept\.?/gi, 'Sept')
-      .replace(/oct\.?/gi, 'Oct')
-      .replace(/nov\.?/gi, 'Nov')
-      .replace(/déc\.?/gi, 'Dec');
+    return formatDateForLang(dateStr, this.i18n.currentLang());
   }
 
   getFormattedCourse(session: CourseSession): string {

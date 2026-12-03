@@ -13,6 +13,7 @@ import { EMAILS_PFOR_FR, EMAILS_PFOR_EN } from './dictionaries/emails-pfor.dict'
 import { EMAILS_REORIENTATION_FR, EMAILS_REORIENTATION_EN } from './dictionaries/emails-reorientation.dict';
 import { EMAILS_REJECTIONS_FR, EMAILS_REJECTIONS_EN } from './dictionaries/emails-rejections.dict';
 import { FOLLOW_UP_NOTE_FR, FOLLOW_UP_NOTE_EN } from './dictionaries/follow-up-note.dict';
+import { CHANGELOG_FR, CHANGELOG_EN } from './dictionaries/changelog.dict';
 
 const STORAGE_KEY = 'marcel_app_lang';
 
@@ -53,6 +54,7 @@ export class TranslationService {
       ...EMAILS_REORIENTATION_FR,
       ...EMAILS_REJECTIONS_FR,
       ...FOLLOW_UP_NOTE_FR,
+      ...CHANGELOG_FR,
     },
     en: {
       ...UI_COMMON_EN,
@@ -68,6 +70,7 @@ export class TranslationService {
       ...EMAILS_REORIENTATION_EN,
       ...EMAILS_REJECTIONS_EN,
       ...FOLLOW_UP_NOTE_EN,
+      ...CHANGELOG_EN,
     },
   };
 

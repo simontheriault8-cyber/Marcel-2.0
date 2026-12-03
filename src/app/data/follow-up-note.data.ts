@@ -1,4 +1,5 @@
 import { FollowUpNoteFieldDef, FollowUpNoteValues } from '../models/follow-up-note.models';
+import { formatDateForLang } from '../helpers/date-translation.helper';
 
 export const FOLLOW_UP_NOTE_FIELDS: FollowUpNoteFieldDef[] = [
   {
@@ -241,7 +242,8 @@ export function createDefaultFollowUpNoteValues(): FollowUpNoteValues {
 export function formatFollowUpNote(
   values: FollowUpNoteValues,
   otherText: string,
-  translate: (key: string) => string
+  translate: (key: string) => string,
+  lang: 'fr' | 'en' = 'fr'
 ): string {
   const lines: string[] = [];
 
@@ -255,7 +257,8 @@ export function formatFollowUpNote(
 
     const fieldLabel = translate(field.labelKey);
     const optionLabel = translate(option.labelKey);
-    const dateVal = sel?.date?.trim();
+    const rawDateVal = sel?.date?.trim();
+    const dateVal = rawDateVal ? formatDateForLang(rawDateVal, lang) : '';
 
     if (option.requiresDate && dateVal) {
       lines.push(`${fieldLabel} : ${optionLabel} ${dateVal}`);

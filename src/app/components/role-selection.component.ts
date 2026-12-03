@@ -178,12 +178,12 @@ export interface RoleSelectionEvent {
         </div>
       </div>
 
-      <!-- Bottom Bar: Admin Portal Button -->
-      <div class="w-full flex items-center justify-start z-10">
+      <!-- Bottom Bar: Admin Portal Button (Left) & Update Log Button (Right) -->
+      <div class="w-full flex flex-wrap items-center justify-between gap-3 z-10">
         <button
           type="button"
           (click)="openAdminPortal.emit()"
-          class="flex items-center gap-2.5 px-4 py-2.5 bg-white hover:bg-slate-50 border-2 border-slate-200 hover:border-slate-400 text-slate-700 rounded-2xl shadow-sm hover:shadow-md transition-all font-bold text-sm cursor-pointer active:scale-95 group"
+          class="flex items-center gap-2.5 px-4 py-2.5 bg-white hover:bg-slate-50 border-2 border-slate-200 hover:border-slate-400 text-slate-700 rounded-2xl shadow-sm hover:shadow-md transition-all font-bold text-sm cursor-pointer active:scale-95 group whitespace-nowrap shrink-0"
         >
           <div class="w-7 h-7 rounded-xl bg-slate-100 group-hover:bg-slate-800 group-hover:text-white text-slate-700 flex items-center justify-center transition-colors shadow-xs">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -202,6 +202,20 @@ export interface RoleSelectionEvent {
             </svg>
           }
         </button>
+
+        <button
+          type="button"
+          (click)="openChangelog.emit()"
+          [title]="i18n.t('changelog.buttonTitle')"
+          class="flex items-center gap-2.5 px-4 py-2.5 bg-white hover:bg-indigo-50 border-2 border-slate-200 hover:border-indigo-300 text-slate-700 hover:text-indigo-700 rounded-2xl shadow-sm hover:shadow-md transition-all font-bold text-sm cursor-pointer active:scale-95 group whitespace-nowrap shrink-0"
+        >
+          <div class="w-7 h-7 rounded-xl bg-slate-100 group-hover:bg-indigo-600 group-hover:text-white text-indigo-700 flex items-center justify-center transition-colors shadow-xs">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <span>{{ i18n.t('changelog.buttonLabel') }}</span>
+        </button>
       </div>
     </div>
   `,
@@ -215,6 +229,7 @@ export class RoleSelectionComponent {
   @Output() switchAor = new EventEmitter<void>();
   @Output() openTutoMarcel = new EventEmitter<void>();
   @Output() openAdminPortal = new EventEmitter<void>();
+  @Output() openChangelog = new EventEmitter<void>();
 
   currentAorLabel = computed(() => {
     const aor = this.aorService.currentAor();

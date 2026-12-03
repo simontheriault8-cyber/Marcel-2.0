@@ -74,12 +74,15 @@ export const APP_HEADER_SIDEBAR_TEMPLATE = `
         <app-tuto-marcel (close)="closeTutoMarcel()" />
       } @else if (showAdminPortal()) {
         <app-admin-portal (closePortal)="closeAdminPortal()" />
+      } @else if (showChangelog()) {
+        <app-changelog (close)="closeChangelog()" />
       } @else {
         <app-role-selection
           (roleSelected)="selectRole($event.role, $event.hqBordenRole)"
           (switchAor)="switchAor()"
           (openTutoMarcel)="openTutoMarcel()"
           (openAdminPortal)="openAdminPortal()"
+          (openChangelog)="openChangelog()"
         />
       }
     } @else {

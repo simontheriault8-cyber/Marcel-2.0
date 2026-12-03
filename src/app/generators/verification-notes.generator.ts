@@ -3,6 +3,7 @@ import { Task, DocumentItem, RejectionReason } from "../../services/recruitment-
 import { getInapteMedicalNote } from "./gd-inapte-medical-email.generator";
 import { formatFollowUpNote } from "../data/follow-up-note.data";
 import { FOLLOW_UP_NOTE_FR, FOLLOW_UP_NOTE_EN } from "../i18n/dictionaries/follow-up-note.dict";
+import { formatDateForLang } from "../helpers/date-translation.helper";
 
 export function getStructuredRejections(this: any) {
   const selectedKeys = this.selectedRejectionKeys();
@@ -471,7 +472,8 @@ export function computeGeneratedNote(this: any): string {
     const formattedFollowUp = formatFollowUpNote(
       this.followUpNoteValues(),
       this.followUpNoteOther(),
-      translate
+      translate,
+      isEn ? 'en' : 'fr'
     );
     if (formattedFollowUp) {
       notes.push(formattedFollowUp);
@@ -555,11 +557,15 @@ export function computeGeneratedNote(this: any): string {
 
   // 3.5 Rappel cérémonie d'assermentation Note
   if (this.rappelCeremonieChecked()) {
+    const rawCeremonieDate = this.rappelCeremonieDate().trim();
+    const formattedCeremonieDate = rawCeremonieDate
+      ? formatDateForLang(rawCeremonieDate, isEn ? 'en' : 'fr')
+      : '____';
     notes.push(this.i18n
-      ? this.i18n.t('regNotes.rappelCeremonie', { date: this.rappelCeremonieDate() || '____' })
+      ? this.i18n.t('regNotes.rappelCeremonie', { date: formattedCeremonieDate })
       : (isEn
-        ? `Reminder email sent for swearing-in ceremony on ${this.rappelCeremonieDate() || '____'}.`
-        : `Transmission d'un courriel de rappel pour la cérémonie d'assermentation du ${this.rappelCeremonieDate() || '____'}.`
+        ? `Reminder email sent for swearing-in ceremony on ${formattedCeremonieDate}.`
+        : `Transmission d'un courriel de rappel pour la cérémonie d'assermentation du ${formattedCeremonieDate}.`
       )
     );
   }

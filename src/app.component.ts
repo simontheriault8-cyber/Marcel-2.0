@@ -26,6 +26,7 @@ import { CourseSeriesPickerComponent } from "./app/components/course-series-pick
 import { UnitPickerComponent } from "./app/components/unit-picker.component";
 import { TutoMarcelComponent } from "./app/components/tuto-marcel.component";
 import { AdminPortalComponent } from "./app/components/admin/admin-portal.component";
+import { ChangelogComponent } from "./app/components/changelog.component";
 import { AorSelectionComponent } from "./app/components/aor-selection.component";
 import { RoleSelectionComponent } from "./app/components/role-selection.component";
 import { GdDetachmentSelectionComponent } from "./app/components/gd-detachment-selection.component";
@@ -47,6 +48,7 @@ import { JobEntry, JobCategory, MilitaryElement, RecruitmentCenter, RECRUITMENT_
 import { FormsModule } from "@angular/forms";
 
 import { UniteAffectation, UNITES_AFFECTATION, AppStage, RoleSnapshot, getTodayDateString } from "./app/models/app-role-snapshot.models";
+import { formatDateForLang } from "./app/helpers/date-translation.helper";
 export type { UniteAffectation };
 export { UNITES_AFFECTATION };
 import * as GdContactMedicalGen from "./app/generators/gd-contact-medical.generator";
@@ -65,7 +67,7 @@ import { TranslationService } from "./app/i18n";
 @Component({
   selector: "app-root",
   standalone: true,
-  imports: [CommonModule, JobSearchModalComponent, CalendarPickerComponent, CourseSeriesPickerComponent, UnitPickerComponent, TutoMarcelComponent, AdminPortalComponent, AorSelectionComponent, RoleSelectionComponent, GdDetachmentSelectionComponent, FollowUpNoteBuilderComponent, FormsModule],
+  imports: [CommonModule, JobSearchModalComponent, CalendarPickerComponent, CourseSeriesPickerComponent, UnitPickerComponent, TutoMarcelComponent, AdminPortalComponent, ChangelogComponent, AorSelectionComponent, RoleSelectionComponent, GdDetachmentSelectionComponent, FollowUpNoteBuilderComponent, FormsModule],
   template: APP_COMPONENT_TEMPLATE,
   host: { '(document:click)': 'onDocumentClick($event)' },
   styles: [],
@@ -354,6 +356,7 @@ export class AppComponent implements OnInit {
     this.selectedRole.set(role);
     this.showTutoMarcel.set(false);
     this.showAdminPortal.set(false);
+    this.showChangelog.set(false);
     localStorage.setItem('marcel_role', role);
 
     const nextKey = this.getSnapshotKey(role, nextHqBordenRole);
@@ -421,6 +424,7 @@ export class AppComponent implements OnInit {
     this.showJobSearch.set(false);
     this.showTutoMarcel.set(false);
     this.showAdminPortal.set(false);
+    this.showChangelog.set(false);
     this.selectedHqBordenRole.set(null);
     this.selectedRole.set('none');
     localStorage.removeItem('marcel_role');
@@ -435,6 +439,7 @@ export class AppComponent implements OnInit {
     this.showJobSearch.set(false);
     this.showTutoMarcel.set(false);
     this.showAdminPortal.set(false);
+    this.showChangelog.set(false);
     this.selectedHqBordenRole.set(null);
     this.selectedRole.set('none');
     localStorage.removeItem('marcel_role');
@@ -447,6 +452,7 @@ export class AppComponent implements OnInit {
     this.showJobSearch.set(false);
     this.showTutoMarcel.set(false);
     this.showAdminPortal.set(false);
+    this.showChangelog.set(false);
     this.selectedHqBordenRole.set(null);
     this.selectedRole.set('none');
     localStorage.removeItem('marcel_auth');
@@ -481,6 +487,7 @@ export class AppComponent implements OnInit {
 
   openTutoMarcel() {
     this.showAdminPortal.set(false);
+    this.showChangelog.set(false);
     this.showTutoMarcel.set(true);
   }
 
@@ -494,11 +501,25 @@ export class AppComponent implements OnInit {
 
   openAdminPortal() {
     this.showTutoMarcel.set(false);
+    this.showChangelog.set(false);
     this.showAdminPortal.set(true);
   }
 
   closeAdminPortal() {
     this.showAdminPortal.set(false);
+  }
+
+  // Changelog State
+  showChangelog = signal<boolean>(false);
+
+  openChangelog() {
+    this.showTutoMarcel.set(false);
+    this.showAdminPortal.set(false);
+    this.showChangelog.set(true);
+  }
+
+  closeChangelog() {
+    this.showChangelog.set(false);
   }
 
   // Signature Settings State
@@ -1357,7 +1378,8 @@ export class AppComponent implements OnInit {
 
   getOffreDateEnrolementFull(lang: 'fr' | 'en' = 'fr') { return OffreEnrolementGen.getOffreDateEnrolementFull.call(this, lang); }
   getOffreDateArriveeUniteFull(lang: 'fr' | 'en' = 'fr') { return OffreEnrolementGen.getOffreDateArriveeUniteFull.call(this, lang); }
-  getOffreDatesCoursFull() { return OffreEnrolementGen.getOffreDatesCoursFull.call(this); }
+  getOffreDatesCoursFull(lang: 'fr' | 'en' = 'fr') { return OffreEnrolementGen.getOffreDatesCoursFull.call(this, lang); }
+  formatDateForLang(dateStr: string, lang: 'fr' | 'en') { return formatDateForLang(dateStr, lang); }
   getJourSemaineFr(dateStr: string) { return OffreEnrolementGen.getJourSemaineFr.call(this, dateStr); }
   getJourSemaineEn(dateStr: string) { return OffreEnrolementGen.getJourSemaineEn.call(this, dateStr); }
 

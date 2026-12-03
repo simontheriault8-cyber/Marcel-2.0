@@ -804,9 +804,9 @@ export const APP_TASKS_FORMS_TEMPLATE = `
                               ></app-calendar-picker>
                               <p class="mt-1 text-[11px] text-slate-500">
                                 @if (i18n.currentLang() === 'en') {
-                                  In email: Arrival Date: You must report to {{ getUniteAffectationObj().nom }} on {{ getJourSemaineEn(offreDateArriveeUnite()) || i18n.t('offre.dayOfWeek') }} : {{ offreDateArriveeUnite() || i18n.t('offre.dayMonthYear') }} no later than 16:00.
+                                  In email: Arrival Date: You must report to {{ getUniteAffectationObj().nom }} on {{ getJourSemaineEn(offreDateArriveeUnite()) || i18n.t('offre.dayOfWeek') }} : {{ formatDateForLang(offreDateArriveeUnite(), 'en') || i18n.t('offre.dayMonthYear') }} no later than 16:00.
                                 } @else {
-                                  Dans le courriel : Date d'arrivée : Vous devez vous présenter à {{ getUniteAffectationObj().nom }} le {{ getJourSemaineFr(offreDateArriveeUnite()) || i18n.t('offre.dayOfWeek') }} : {{ offreDateArriveeUnite() || i18n.t('offre.dayMonthYear') }} au plus tard à 16h00.
+                                  Dans le courriel : Date d'arrivée : Vous devez vous présenter à {{ getUniteAffectationObj().nom }} le {{ getJourSemaineFr(offreDateArriveeUnite()) || i18n.t('offre.dayOfWeek') }} : {{ formatDateForLang(offreDateArriveeUnite(), 'fr') || i18n.t('offre.dayMonthYear') }} au plus tard à 16h00.
                                 }
                               </p>
                             </div>
@@ -1095,7 +1095,7 @@ export const APP_TASKS_FORMS_TEMPLATE = `
                                 (cleared)="setOffreDateElementsManquants('')"
                               ></app-calendar-picker>
                               <p class="mt-1 text-[11px] text-slate-500">
-                                {{ i18n.t('offre.dansLeCourriel') }}<span class="font-semibold text-slate-700">{{ i18n.t('offre.auPlusTardLe') }}{{ offreDateElementsManquants() ? ' ' + offreDateElementsManquants() : '' }}</span>
+                                {{ i18n.t('offre.dansLeCourriel') }}<span class="font-semibold text-slate-700">{{ i18n.t('offre.auPlusTardLe') }}{{ offreDateElementsManquants() ? ' ' + formatDateForLang(offreDateElementsManquants(), i18n.currentLang()) : '' }}</span>
                               </p>
                             </div>
 

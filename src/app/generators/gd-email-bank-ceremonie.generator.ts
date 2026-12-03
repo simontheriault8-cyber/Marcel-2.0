@@ -5,6 +5,7 @@ import {
   TEAMS_CEREMONY_URL_LIVE,
   getJoiningInstructionsQmbUrl,
 } from "../data/app-links.data";
+import { formatDateForLang } from "../helpers/date-translation.helper";
 
 export function getRappelCeremonieTeamsPlainFr(this: any): string {
     const city = this.rappelCeremonieLieu();
@@ -54,7 +55,8 @@ export function getRappelCeremonieAddress(this: any): string {
 
 export function getRappelCeremonieSectionPlainFr(this: any): string {
     const address = this.getRappelCeremonieAddress();
-    const date = this.rappelCeremonieDate() || '___________________';
+    const rawDate = this.rappelCeremonieDate().trim();
+    const date = rawDate ? formatDateForLang(rawDate, 'fr') : '___________________';
     const city = this.rappelCeremonieLieu();
     const isMontreal = city === 'Montréal';
 
@@ -91,7 +93,8 @@ export function getRappelCeremonieSectionPlainFr(this: any): string {
 
 export function getRappelCeremonieSectionPlainEn(this: any): string {
     const address = this.getRappelCeremonieAddress();
-    const date = this.rappelCeremonieDate() || '___________________';
+    const rawDate = this.rappelCeremonieDate().trim();
+    const date = rawDate ? formatDateForLang(rawDate, 'en') : '___________________';
     const city = this.rappelCeremonieLieu();
     const isMontreal = city === 'Montréal';
 
@@ -128,7 +131,8 @@ export function getRappelCeremonieSectionPlainEn(this: any): string {
 
 export function getRappelCeremonieSectionHtmlFr(this: any): string {
     const address = this.getRappelCeremonieAddress();
-    const date = this.rappelCeremonieDate() || '___________________';
+    const rawDate = this.rappelCeremonieDate().trim();
+    const date = rawDate ? formatDateForLang(rawDate, 'fr') : '___________________';
     const city = this.rappelCeremonieLieu();
     const isMontreal = city === 'Montréal';
 
@@ -165,7 +169,8 @@ export function getRappelCeremonieSectionHtmlFr(this: any): string {
 
 export function getRappelCeremonieSectionHtmlEn(this: any): string {
     const address = this.getRappelCeremonieAddress();
-    const date = this.rappelCeremonieDate() || '___________________';
+    const rawDate = this.rappelCeremonieDate().trim();
+    const date = rawDate ? formatDateForLang(rawDate, 'en') : '___________________';
     const city = this.rappelCeremonieLieu();
     const isMontreal = city === 'Montréal';
 

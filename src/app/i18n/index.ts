@@ -12,4 +12,5 @@ export * from './dictionaries/emails-pfor.dict';
 export * from './dictionaries/emails-reorientation.dict';
 export * from './dictionaries/emails-rejections.dict';
 export * from './dictionaries/follow-up-note.dict';
+export * from './dictionaries/changelog.dict';
 

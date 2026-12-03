@@ -1,0 +1,119 @@
+import { TranslationDictionary } from '../i18n.models';
+
+export const CHANGELOG_FR: TranslationDictionary = {
+  // Navigation & Page Chrome
+  'changelog.buttonLabel': 'Mises à jour',
+  'changelog.buttonTitle': "Consulter le journal des mises à jour de l'application",
+  'changelog.title': 'Journal des mises à jour',
+  'changelog.subtitle': "Historique des ajouts, modifications, corrections et retraits apportés à MARCEL.",
+  'changelog.backBtn': 'Retour au choix de rôle',
+  'changelog.footer': "MARCEL 2.0 — Historique des mises à jour",
+
+  // Filters & Search
+  'changelog.searchPlaceholder': 'Rechercher une mise à jour (mot-clé, volet, date)...',
+  'changelog.clearSearch': 'Effacer la recherche',
+  'changelog.filterAll': 'Tout',
+  'changelog.filterAdded': 'Ajouts',
+  'changelog.filterChanged': 'Modifications',
+  'changelog.filterFixed': 'Corrections',
+  'changelog.filterRemoved': 'Retraits',
+
+  // Categories
+  'changelog.category.added': 'Ajout',
+  'changelog.category.changed': 'Modification',
+  'changelog.category.fixed': 'Correction',
+  'changelog.category.removed': 'Retrait',
+
+  // Scopes
+  'changelog.scope.general': 'Général',
+  'changelog.scope.recruiter': 'Volet Recruteur',
+  'changelog.scope.gd': 'Volet Gestionnaire de dossier',
+
+  // Counters & Empty State
+  'changelog.countSingle': '{count} entrée',
+  'changelog.countPlural': '{count} entrées',
+  'changelog.emptyTitle': 'Aucune mise à jour trouvée',
+  'changelog.emptyDesc': "Aucune entrée ne correspond aux critères sélectionnés. Modifiez votre recherche ou réinitialisez les filtres.",
+  'changelog.resetFilters': 'Réinitialiser les filtres',
+
+  // Changelog Entries (newest first)
+  'changelog.entry.2026_12_03_calendar_date_translation.title': 'Traduction automatique des dates sélectionnées au calendrier dans les courriels',
+  'changelog.entry.2026_12_03_calendar_date_translation.summary': "Correction de la traduction des mois pour que toute date choisie via un calendrier ou une série de cours s'affiche en français dans la section française et en anglais dans la section anglaise des courriels (offres d'enrôlement, avis de fermeture, rappel de cérémonie) ainsi que dans les aperçus et notes.",
+
+  'changelog.entry.2026_12_03_changelog_ui.title': 'Ajout du journal des mises à jour visible aux utilisateurs',
+  'changelog.entry.2026_12_03_changelog_ui.summary': "Création d'une page dédiée permettant de consulter, filtrer et rechercher l'historique des ajouts, modifications, corrections et retraits de l'application en français et en anglais.",
+
+  'changelog.entry.2026_12_03_cit_autres.title': 'Motif de rejet « Autres documents » pour la preuve de citoyenneté',
+  'changelog.entry.2026_12_03_cit_autres.summary': 'Ajout du motif de rejet « Autres documents » sous « Document ne prouvant pas le statut de citoyenneté » dans la tâche de certificat de naissance / preuve de citoyenneté, avec instructions et notes de registre bilingues.',
+
+  'changelog.entry.2026_12_03_photocopie_nb.title': 'Uniformisation des motifs « Photocopie en noir et blanc » et ajout au certificat de citoyenneté',
+  'changelog.entry.2026_12_03_photocopie_nb.summary': 'Ajout du motif de rejet au certificat de citoyenneté et renommage de tous les motifs « Photocopie » en « Photocopie en noir et blanc » avec mise à jour des instructions en français et en anglais.',
+
+  'changelog.entry.2026_12_03_montreal_gd.title': 'Parcours Local et OTA adapté pour le détachement de Montréal (AOR Québec)',
+  'changelog.entry.2026_12_03_montreal_gd.summary': 'Pour le détachement de Montréal, le choix Local dirige vers la configuration locale de Montréal avec les cases et courriels médicaux locaux dans Premier contact et Évaluation médicale, tandis que le choix OTA cible uniquement Toronto.',
+
+  'changelog.entry.2026_12_03_qc_detachments.title': "Sélection du détachement dans l'AOR Québec",
+  'changelog.entry.2026_12_03_qc_detachments.summary': "Ajout d'une page de sélection de détachement (Québec, Montréal, Sherbrooke, Chicoutimi et Rimouski) dans le volet Gestionnaire de dossier de l'AOR Québec, avec sauvegarde locale et bouton pour changer de détachement.",
+
+  'changelog.entry.2026_12_03_tsd_pi_selfie.title': "Correction de la note de registre TSD-PI et ajout d'un motif pour l'égoportrait",
+  'changelog.entry.2026_12_03_tsd_pi_selfie.summary': "Mise à jour de la note de registre anglaise pour afficher « TSD-PI » au lieu de « IP-TAD » et ajout du motif de rejet « Pièce d'identité expirée » dans la tâche Égoportrait.",
+};
+
+export const CHANGELOG_EN: TranslationDictionary = {
+  // Navigation & Page Chrome
+  'changelog.buttonLabel': 'Update Log',
+  'changelog.buttonTitle': 'View the application update log',
+  'changelog.title': 'Update Log',
+  'changelog.subtitle': 'History of additions, changes, fixes, and removals made to MARCEL.',
+  'changelog.backBtn': 'Return to role selection',
+  'changelog.footer': 'MARCEL 2.0 — Application Update History',
+
+  // Filters & Search
+  'changelog.searchPlaceholder': 'Search updates (keyword, section, date)...',
+  'changelog.clearSearch': 'Clear search',
+  'changelog.filterAll': 'All',
+  'changelog.filterAdded': 'Added',
+  'changelog.filterChanged': 'Changed',
+  'changelog.filterFixed': 'Fixed',
+  'changelog.filterRemoved': 'Removed',
+
+  // Categories
+  'changelog.category.added': 'Added',
+  'changelog.category.changed': 'Changed',
+  'changelog.category.fixed': 'Fixed',
+  'changelog.category.removed': 'Removed',
+
+  // Scopes
+  'changelog.scope.general': 'General',
+  'changelog.scope.recruiter': 'Recruiter',
+  'changelog.scope.gd': 'File Manager',
+
+  // Counters & Empty State
+  'changelog.countSingle': '{count} entry',
+  'changelog.countPlural': '{count} entries',
+  'changelog.emptyTitle': 'No updates found',
+  'changelog.emptyDesc': 'No entries match your selected filters. Try a different search term or reset the filters.',
+  'changelog.resetFilters': 'Reset filters',
+
+  // Changelog Entries (newest first)
+  'changelog.entry.2026_12_03_calendar_date_translation.title': 'Automatic translation of calendar dates inside bilingual emails',
+  'changelog.entry.2026_12_03_calendar_date_translation.summary': 'Fixed month translation so that any date picked from a calendar or course series displays in French in the French section and in English in the English section across emails (enrolment offers, closing notices, ceremony reminders), as well as in previews and registry notes.',
+
+  'changelog.entry.2026_12_03_changelog_ui.title': 'Added user-visible Update Log',
+  'changelog.entry.2026_12_03_changelog_ui.summary': 'Created a dedicated page allowing users to view, filter, and search the history of additions, changes, fixes, and removals in both French and English.',
+
+  'changelog.entry.2026_12_03_cit_autres.title': '“Other documents” rejection reason for proof of citizenship',
+  'changelog.entry.2026_12_03_cit_autres.summary': 'Added the “Other documents” rejection reason under “Document not proving citizenship status” in the birth certificate / citizenship proof task, with bilingual applicant instructions and registry notes.',
+
+  'changelog.entry.2026_12_03_photocopie_nb.title': 'Standardized “Black and white photocopy” reasons and added to citizenship certificate',
+  'changelog.entry.2026_12_03_photocopie_nb.summary': 'Added the photocopy rejection reason for the citizenship certificate and renamed all “Photocopy” reasons to “Black and white photocopy” with updated French and English instructions.',
+
+  'changelog.entry.2026_12_03_montreal_gd.title': 'Adapted Local and OTA workflow for Montreal detachment (Quebec AOR)',
+  'changelog.entry.2026_12_03_montreal_gd.summary': 'For the Montreal detachment, Local routes directly to Montreal local options with matching local medical checkboxes and emails in First Contact and Medical Evaluation, while OTA targets Toronto only.',
+
+  'changelog.entry.2026_12_03_qc_detachments.title': 'Detachment selection in Quebec AOR',
+  'changelog.entry.2026_12_03_qc_detachments.summary': 'Added a detachment selection page (Quebec, Montreal, Sherbrooke, Chicoutimi, and Rimouski) in the Quebec AOR File Manager workflow, with automatic local storage persistence and a button to switch detachments.',
+
+  'changelog.entry.2026_12_03_tsd_pi_selfie.title': 'Updated TSD-PI registry note and added expired ID reason for Selfie',
+  'changelog.entry.2026_12_03_tsd_pi_selfie.summary': 'Updated the English registry note to display “TSD-PI” instead of “IP-TAD” and added the “Expired ID” rejection reason under the Selfie task.',
+};

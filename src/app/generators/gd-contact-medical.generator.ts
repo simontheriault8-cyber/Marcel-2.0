@@ -1,6 +1,7 @@
 import { SafeHtml } from "@angular/platform-browser";
 import { PORTAL_CANDIDATE_URL, SELFIE_EXAMPLE_URL } from "../data/app-links.data";
 import { getPortalInactiveNotice } from "../components/shared/email-blocks.helper";
+import { formatDateForLang, translateDateToEn as translateDateStrToEn } from "../helpers/date-translation.helper";
 
 function isOtaMedical(ctx: any): boolean {
   if (typeof ctx?.isMedicalOta === 'function') {
@@ -361,23 +362,14 @@ export function getAnnexeQEmailHtml(this: any): string {
   }
 
 export function translateDateToEn(this: any, dateStr: string): string {
-    if (!dateStr) return '';
-    const map: Record<string, string> = {
-      'janvier': 'January', 'février': 'February', 'mars': 'March', 'avril': 'April',
-      'mai': 'May', 'juin': 'June', 'juillet': 'July', 'août': 'August',
-      'septembre': 'September', 'octobre': 'October', 'novembre': 'November', 'décembre': 'December'
-    };
-    let result = dateStr;
-    for (const [fr, en] of Object.entries(map)) {
-      result = result.replace(new RegExp(`\\b${fr}\\b`, 'gi'), en);
-    }
-    return result;
+    return translateDateStrToEn(dateStr);
   }
 
 export function getAvisFermetureSectionPlainFr(this: any): string {
     let delaiLineFr = '';
     if (this.avisFermetureDelaiJours() === 'autre') {
-      const dateStr = this.avisFermetureDate().trim() || 'xx';
+      const rawDate = this.avisFermetureDate().trim();
+      const dateStr = rawDate ? formatDateForLang(rawDate, 'fr') : 'xx';
       delaiLineFr = `À cet effet, nous vous accordons jusqu'au ${dateStr} pour effectuer les actions nécessaires.`;
     } else {
       const delai = this.avisFermetureDelaiJours() || '14';
@@ -397,8 +389,8 @@ export function getAvisFermetureSectionPlainFr(this: any): string {
 export function getAvisFermetureSectionPlainEn(this: any): string {
     let delaiLineEn = '';
     if (this.avisFermetureDelaiJours() === 'autre') {
-      const rawDate = this.avisFermetureDate().trim() || 'xx';
-      const dateStr = rawDate !== 'xx' ? this.translateDateToEn(rawDate) : 'xx';
+      const rawDate = this.avisFermetureDate().trim();
+      const dateStr = rawDate ? formatDateForLang(rawDate, 'en') : 'xx';
       delaiLineEn = `To this end, we grant you until ${dateStr} to take the necessary actions.`;
     } else {
       const delai = this.avisFermetureDelaiJours() || '14';
@@ -430,7 +422,8 @@ export function getAvisFermetureEmailPlain(this: any): string {
 export function getAvisFermetureSectionHtmlFr(this: any): string {
     let delaiHtmlFr = '';
     if (this.avisFermetureDelaiJours() === 'autre') {
-      const dateStr = this.avisFermetureDate().trim() || 'xx';
+      const rawDate = this.avisFermetureDate().trim();
+      const dateStr = rawDate ? formatDateForLang(rawDate, 'fr') : 'xx';
       delaiHtmlFr = `À cet effet, nous vous accordons jusqu'au <span style="background-color: red; mso-highlight: red; color: #ffffff; padding: 1px 4px;">${dateStr}</span> pour effectuer les actions nécessaires.`;
     } else {
       const delai = this.avisFermetureDelaiJours() || '14';
@@ -454,8 +447,8 @@ export function getAvisFermetureSectionHtmlFr(this: any): string {
 export function getAvisFermetureSectionHtmlEn(this: any): string {
     let delaiHtmlEn = '';
     if (this.avisFermetureDelaiJours() === 'autre') {
-      const rawDate = this.avisFermetureDate().trim() || 'xx';
-      const dateStr = rawDate !== 'xx' ? this.translateDateToEn(rawDate) : 'xx';
+      const rawDate = this.avisFermetureDate().trim();
+      const dateStr = rawDate ? formatDateForLang(rawDate, 'en') : 'xx';
       delaiHtmlEn = `To this end, we grant you until <span style="background-color: red; mso-highlight: red; color: #ffffff; padding: 1px 4px;">${dateStr}</span> to take the necessary actions.`;
     } else {
       const delai = this.avisFermetureDelaiJours() || '14';
