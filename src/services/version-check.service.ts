@@ -1,4 +1,5 @@
-import { Injectable, OnDestroy, computed, signal } from '@angular/core';
+import { Injectable, OnDestroy, computed, effect, inject, signal, untracked } from '@angular/core';
+import { AdminAuthService } from './admin-auth.service';
 
 declare const __APP_BUILD_ID__: string;
 
@@ -10,20 +11,28 @@ const FOCUS_THROTTLE_MS = 30 * 1000; // Avoid spamming checks on rapid tab switc
   providedIn: 'root',
 })
 export class VersionCheckService implements OnDestroy {
+  private readonly adminAuth = inject(AdminAuthService);
+
   readonly currentVersion: string =
     typeof __APP_BUILD_ID__ !== 'undefined' ? __APP_BUILD_ID__ : 'dev-local';
 
   readonly updateAvailable = signal<boolean>(false);
   readonly latestRemoteVersion = signal<string | null>(null);
   readonly dismissedForVersion = signal<string | null>(null);
+  readonly adminPreviewDismissed = signal<boolean>(false);
   readonly isReloading = signal<boolean>(false);
 
-  readonly showBanner = computed(
-    () =>
+  readonly showBanner = computed(() => {
+    const hasPendingUpdate =
       this.updateAvailable() &&
       this.latestRemoteVersion() !== null &&
-      this.dismissedForVersion() !== this.latestRemoteVersion()
-  );
+      this.dismissedForVersion() !== this.latestRemoteVersion();
+
+    const isAdminVisible =
+      this.adminAuth.isAdminUnlocked() && !this.adminPreviewDismissed();
+
+    return hasPendingUpdate || isAdminVisible;
+  });
 
   private intervalId: ReturnType<typeof setInterval> | null = null;
   private initialTimeoutId: ReturnType<typeof setTimeout> | null = null;
@@ -40,6 +49,12 @@ export class VersionCheckService implements OnDestroy {
   };
 
   constructor() {
+    effect(() => {
+      if (this.adminAuth.isAdminUnlocked()) {
+        untracked(() => this.adminPreviewDismissed.set(false));
+      }
+    });
+
     if (typeof window === 'undefined' || this.currentVersion === 'dev-local') {
       return;
     }
@@ -119,6 +134,13 @@ export class VersionCheckService implements OnDestroy {
     if (remote) {
       this.dismissedForVersion.set(remote);
     }
+    if (this.adminAuth.isAdminUnlocked()) {
+      this.adminPreviewDismissed.set(true);
+    }
+  }
+
+  resetAdminPreviewDismissed(): void {
+    this.adminPreviewDismissed.set(false);
   }
 
   async reloadApp(): Promise<void> {

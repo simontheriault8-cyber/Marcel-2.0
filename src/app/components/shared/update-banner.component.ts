@@ -13,30 +13,34 @@ import { TranslationService } from '../../i18n';
       <div
         role="status"
         aria-live="polite"
-        class="fixed bottom-4 left-1/2 -translate-x-1/2 z-[10000] w-[calc(100%-2rem)] max-w-lg animate-in fade-in slide-in-from-bottom-4 duration-200"
+        class="fixed top-16 sm:top-20 left-1/2 -translate-x-1/2 z-[10000] w-[calc(100%-2rem)] max-w-xl"
       >
-        <div class="flex items-start sm:items-center gap-3 p-3.5 sm:px-4 bg-slate-900 text-white rounded-2xl shadow-2xl border border-indigo-400/40 ring-1 ring-white/10">
-          <div class="w-9 h-9 rounded-xl bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center shrink-0 text-indigo-300 mt-0.5 sm:mt-0">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <div class="flex items-start sm:items-center gap-3.5 p-4 sm:px-5 bg-gradient-to-r from-indigo-700 via-blue-700 to-indigo-800 text-white rounded-2xl shadow-[0_14px_38px_-6px_rgba(30,64,175,0.6)] border-2 border-amber-300 ring-4 ring-indigo-500/25">
+          <div class="relative w-10 h-10 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center shrink-0 shadow-md mt-0.5 sm:mt-0">
+            <span class="absolute -top-1 -right-1 flex h-3 w-3">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-200 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-3 w-3 bg-white"></span>
+            </span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.25">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
             </svg>
           </div>
 
           <div class="flex-1 min-w-0">
-            <p class="text-xs sm:text-sm font-bold text-white leading-tight">
+            <p class="text-sm sm:text-base font-extrabold text-white leading-tight tracking-tight">
               {{ i18n.t('appUpdate.title') }}
             </p>
-            <p class="text-[11px] sm:text-xs text-slate-300 mt-0.5 leading-snug">
+            <p class="text-xs sm:text-sm text-indigo-100 mt-0.5 leading-snug">
               {{ i18n.t('appUpdate.message') }}
             </p>
           </div>
 
-          <div class="flex items-center gap-1.5 shrink-0 self-center">
+          <div class="flex items-center gap-2 shrink-0 self-center">
             <button
               type="button"
               (click)="versionCheck.reloadApp()"
               [disabled]="versionCheck.isReloading()"
-              class="px-3 py-1.5 bg-indigo-500 hover:bg-indigo-400 disabled:opacity-60 text-white rounded-xl text-xs font-bold shadow-sm transition-all cursor-pointer active:scale-95 whitespace-nowrap"
+              class="px-4 py-2 bg-amber-400 hover:bg-amber-300 disabled:opacity-60 text-slate-950 rounded-xl text-xs sm:text-sm font-extrabold shadow-md transition-all cursor-pointer active:scale-95 whitespace-nowrap"
             >
               {{ i18n.t('appUpdate.refreshBtn') }}
             </button>
@@ -45,9 +49,9 @@ import { TranslationService } from '../../i18n';
               (click)="versionCheck.dismiss()"
               [title]="i18n.t('appUpdate.dismissBtn')"
               [attr.aria-label]="i18n.t('appUpdate.dismissBtn')"
-              class="p-1.5 text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
+              class="p-1.5 text-indigo-100 hover:text-white hover:bg-white/15 rounded-lg transition-colors cursor-pointer"
             >
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.25">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
               </svg>
             </button>

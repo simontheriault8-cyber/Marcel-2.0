@@ -35,6 +35,7 @@ import { UpdateBannerComponent } from "./app/components/shared/update-banner.com
 import { FollowUpNoteValues } from "./app/models/follow-up-note.models";
 import { createDefaultFollowUpNoteValues } from "./app/data/follow-up-note.data";
 import { AdminAuthService } from "./services/admin-auth.service";
+import { VersionCheckService } from "./services/version-check.service";
 import { AorService } from "./services/aor.service";
 import { QuebecDetachmentService } from "./services/quebec-detachment.service";
 import { QuebecDetachmentId } from "./app/models/quebec-detachment.models";
@@ -83,6 +84,7 @@ export class AppComponent implements OnInit {
   public reorientationCriteria = inject(ReorientationCriteriaService);
   public i18n = inject(TranslationService);
   public adminAuth = inject(AdminAuthService);
+  public versionCheck = inject(VersionCheckService);
   public aorService = inject(AorService);
   public quebecDetachmentService = inject(QuebecDetachmentService);
 
@@ -503,6 +505,7 @@ export class AppComponent implements OnInit {
   openAdminPortal() {
     this.showTutoMarcel.set(false);
     this.showChangelog.set(false);
+    this.versionCheck.resetAdminPreviewDismissed();
     this.showAdminPortal.set(true);
   }
 

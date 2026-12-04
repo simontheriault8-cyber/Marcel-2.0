@@ -37,6 +37,12 @@ export const CHANGELOG_FR: TranslationDictionary = {
   'changelog.resetFilters': 'Réinitialiser les filtres',
 
   // Changelog Entries (newest first)
+  'changelog.entry.2026_12_04_update_banner_visibility_position.title': 'Bannière de mise à jour plus visible et replacée vers le haut',
+  'changelog.entry.2026_12_04_update_banner_visibility_position.summary': "Amélioration de l'apparence de la bannière de nouvelle version disponible (couleurs contrastées et bouton d'actualisation mis en évidence) et déplacement de son affichage vers le haut de l'écran, sous la barre supérieure.",
+
+  'changelog.entry.2026_12_04_admin_update_banner_always_visible.title': 'Affichage permanent du bandeau de mise à jour en mode administrateur',
+  'changelog.entry.2026_12_04_admin_update_banner_always_visible.summary': "Le bandeau de notification de mise à jour s'affiche désormais systématiquement dès que la version administrateur est ouverte ou déverrouillée.",
+
   'changelog.entry.2026_12_03_00195_edo_standards.title': "Mise à jour des normes d'entrée EDO pour le métier 00195 (Soins infirmiers)",
   'changelog.entry.2026_12_03_00195_edo_standards.summary': "Mise à jour des exigences de scolarité (Baccalauréat en sciences infirmières ou en sciences des soins infirmiers) et d'expérience (permis d'exercice en règle à l'état actif et curriculum vitae) pour le métier 00195 en EDO, avec alignement de la logique de réorientation et des documents supplémentaires en français et en anglais.",
 
@@ -105,6 +111,12 @@ export const CHANGELOG_EN: TranslationDictionary = {
   'changelog.resetFilters': 'Reset filters',
 
   // Changelog Entries (newest first)
+  'changelog.entry.2026_12_04_update_banner_visibility_position.title': 'More visible update banner repositioned toward the top',
+  'changelog.entry.2026_12_04_update_banner_visibility_position.summary': 'Enhanced the visual prominence of the new version banner with higher-contrast colors and a highlighted refresh button, and moved its position closer to the top of the screen below the header bar.',
+
+  'changelog.entry.2026_12_04_admin_update_banner_always_visible.title': 'Update banner always visible in administrator mode',
+  'changelog.entry.2026_12_04_admin_update_banner_always_visible.summary': 'The update notification banner now displays automatically whenever the administrator mode is opened or unlocked.',
+
   'changelog.entry.2026_12_03_00195_edo_standards.title': 'Updated DEO entry standards for occupation 00195 (Nursing Officer)',
   'changelog.entry.2026_12_03_00195_edo_standards.summary': "Updated the education (Bachelor's degree in Nursing or Nursing Science) and experience requirements (active practice licence in good standing and Curriculum Vitae) for occupation 00195 under DEO, with aligned bilingual reorientation logic and additional documents.",
 

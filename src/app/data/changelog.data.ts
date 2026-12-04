@@ -6,6 +6,22 @@ import { ChangelogEntry } from '../models/changelog.models';
  */
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: '2026_12_04_update_banner_visibility_position',
+    date: '2026-12-04',
+    category: 'changed',
+    scope: 'general',
+    titleKey: 'changelog.entry.2026_12_04_update_banner_visibility_position.title',
+    summaryKey: 'changelog.entry.2026_12_04_update_banner_visibility_position.summary',
+  },
+  {
+    id: '2026_12_04_admin_update_banner_always_visible',
+    date: '2026-12-04',
+    category: 'changed',
+    scope: 'general',
+    titleKey: 'changelog.entry.2026_12_04_admin_update_banner_always_visible.title',
+    summaryKey: 'changelog.entry.2026_12_04_admin_update_banner_always_visible.summary',
+  },
+  {
     id: '2026_12_03_00195_edo_standards',
     date: '2026-12-03',
     category: 'changed',
