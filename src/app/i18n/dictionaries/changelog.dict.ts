@@ -37,6 +37,9 @@ export const CHANGELOG_FR: TranslationDictionary = {
   'changelog.resetFilters': 'Réinitialiser les filtres',
 
   // Changelog Entries (newest first)
+  'changelog.entry.2026_12_07_sip_update.title': 'Mise à jour du SIP du 7 décembre 2026',
+  'changelog.entry.2026_12_07_sip_update.summary': "Actualisation des données du SIP en date du 7 décembre 2026 (sans modification des programmes PFOR), incluant l'ouverture du métier 00197 en EDO à l'admission, la fermeture à l'admission du métier 00299 (Non qualifié) et l'ajout du programme PFS-MR pour le métier 00409.",
+
   'changelog.entry.2026_12_04_update_banner_visibility_position.title': 'Bannière de mise à jour plus visible et replacée vers le haut',
   'changelog.entry.2026_12_04_update_banner_visibility_position.summary': "Amélioration de l'apparence de la bannière de nouvelle version disponible (couleurs contrastées et bouton d'actualisation mis en évidence) et déplacement de son affichage vers le haut de l'écran, sous la barre supérieure.",
 
@@ -111,6 +114,9 @@ export const CHANGELOG_EN: TranslationDictionary = {
   'changelog.resetFilters': 'Reset filters',
 
   // Changelog Entries (newest first)
+  'changelog.entry.2026_12_07_sip_update.title': 'SIP update for December 7, 2026',
+  'changelog.entry.2026_12_07_sip_update.summary': 'Updated SIP data as of December 7, 2026 (excluding PFOR programs), including opening admission for occupation 00197 (DEO), closing admission for occupation 00299 (Unskilled), and adding NCM-STEP (PFS-MR) status for occupation 00409.',
+
   'changelog.entry.2026_12_04_update_banner_visibility_position.title': 'More visible update banner repositioned toward the top',
   'changelog.entry.2026_12_04_update_banner_visibility_position.summary': 'Enhanced the visual prominence of the new version banner with higher-contrast colors and a highlighted refresh button, and moved its position closer to the top of the screen below the header bar.',
 

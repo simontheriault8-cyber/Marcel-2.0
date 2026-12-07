@@ -6,6 +6,14 @@ import { ChangelogEntry } from '../models/changelog.models';
  */
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: '2026_12_07_sip_update',
+    date: '2026-12-07',
+    category: 'changed',
+    scope: 'general',
+    titleKey: 'changelog.entry.2026_12_07_sip_update.title',
+    summaryKey: 'changelog.entry.2026_12_07_sip_update.summary',
+  },
+  {
     id: '2026_12_04_update_banner_visibility_position',
     date: '2026-12-04',
     category: 'changed',

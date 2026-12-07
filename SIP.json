@@ -1,5 +1,5 @@
 {
-  "date": "30/11/2026",
+  "date": "07/12/2026",
   "programs": {
     "00003": {
       "aucun": {
@@ -510,7 +510,7 @@
     "00197": {
       "EDO": {
         "admission": "f",
-        "traitement": "o"
+        "traitement": "f"
       }
     },
     "00198": {
@@ -645,7 +645,7 @@
         "traitement": "f"
       },
       "Non Qual": {
-        "admission": "o",
+        "admission": "f",
         "traitement": "o"
       }
     },
@@ -1187,6 +1187,10 @@
       "Semi-qual": {
         "admission": "o",
         "traitement": "o"
+      },
+      "PFS-MR": {
+        "admission": "o",
+        "traitement": "f"
       }
     },
     "00410": {
