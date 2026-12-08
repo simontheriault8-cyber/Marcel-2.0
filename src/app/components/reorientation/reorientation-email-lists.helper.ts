@@ -10,6 +10,7 @@ export function hasDisplayedReoHighlyCompetitiveJobs(
   offJobs: string[],
 ): boolean {
   const isPfor = ctx.isPforApplicant();
+  if (isPfor) return false;
   const ignoreSip = ctx.ignoreSip();
   const isJobClosed = (j: string) =>
     isPfor
@@ -71,9 +72,10 @@ export function renderReoEligibleJobsList(
       for (const jId of jobList) {
         const itemStyle = isClosed ? ' style="color: #b91c1c;"' : "";
         const itemClass = isClosed ? ' class="mt-0.5 text-red-700"' : ' class="mt-0.5"';
-        const hcBadge = ctx.jobService.isJobHighlyCompetitive(jId)
-          ? renderHighlyCompetitiveBadge(lang, true, i18n)
-          : "";
+        const hcBadge =
+          !isPfor && ctx.jobService.isJobHighlyCompetitive(jId)
+            ? renderHighlyCompetitiveBadge(lang, true, i18n)
+            : "";
         sec += `  <li${itemClass}${itemStyle}><strong>${jId} - ${ctx.getJobLinkMarkup(jId, isFr, true)}</strong>${hcBadge}</li>\n`;
       }
       sec += "</ul>\n";
@@ -120,9 +122,10 @@ export function renderReoEligibleJobsList(
     if (jobList.length === 0) return "";
     let sec = `\n${title} :\n`;
     for (const jId of jobList) {
-      const hcBadge = ctx.jobService.isJobHighlyCompetitive(jId)
-        ? renderHighlyCompetitiveBadge(lang, false, i18n)
-        : "";
+      const hcBadge =
+        !isPfor && ctx.jobService.isJobHighlyCompetitive(jId)
+          ? renderHighlyCompetitiveBadge(lang, false, i18n)
+          : "";
       sec += `  - ${jId} - ${ctx.getJobLinkMarkup(jId, isFr, false)}${hcBadge}\n`;
     }
     if (!isPfor) {

@@ -4,7 +4,7 @@ import { FormsModule } from "@angular/forms";
 import { DomSanitizer, SafeHtml } from "@angular/platform-browser";
 import { JobDatabaseService } from "../../services/job-database.service";
 import { SharedStateService } from "../../services/shared-state.service";
-import { MelService } from "../../services/mel.service";
+import { MelService, MEL_LIMITATIONS } from "../../services/mel.service";
 import { ReorientationCriteriaService } from "../../services/reorientation-criteria.service";
 import { ScolariteExperienceComponent } from "./scolarite-experience.component";
 import { JobEntry } from "../../services/jobs-data";
@@ -15,6 +15,7 @@ export { CMR_JOB_DOMAINS };
 import { generatePforNoteRegistry, buildPforGestionDesAttentesEmail } from "./pfor/pfor-note-attentes.generator";
 import { getPforCmrMinMissingCriteriaFr, formatPforCmrMinCriteriaParagraphFr, getPforCmrMinMissingCriteriaEn, formatPforCmrMinCriteriaParagraphEn, buildPforCmrRefusalEmail } from "./pfor/pfor-refusal-email.generator";
 import { buildPforBilingualEmail } from "./pfor/pfor-reo-email.generator";
+import { checkReoJobMedicalEligibility } from "./reorientation/reorientation-admissibility.helper";
 import { TranslationService } from "../i18n";
 import { PFOR_TEMPLATE } from "./pfor/pfor.template";
 
@@ -258,6 +259,9 @@ export class PforComponent {
       if (s && !s.isEducationAdmissible && s.educationReason) {
         reasons.push(s.educationReason);
       }
+      if (s && !s.isMedicalAdmissible && s.medicalReason) {
+        reasons.push(s.medicalReason);
+      }
     } else {
       const s = this.evaluateJobAdmissibility(id);
       if (s) {
@@ -304,6 +308,9 @@ export class PforComponent {
       }
       if (s && !s.isEducationAdmissible && s.educationReasonEn) {
         reasons.push(s.educationReasonEn);
+      }
+      if (s && !s.isMedicalAdmissible && s.medicalReasonEn) {
+        reasons.push(s.medicalReasonEn);
       }
     } else {
       const s = this.evaluateJobAdmissibility(id);
@@ -364,6 +371,24 @@ export class PforComponent {
   medicalV = signal<string>("2");
   medicalCV = signal<string>("2");
   medicalH = signal<string>("2");
+  geographicLimitations = MEL_LIMITATIONS.filter((l) => l.category === "Geographic");
+  occupationalLimitations = MEL_LIMITATIONS.filter((l) => l.category === "Occupational");
+
+  hasMel(melId: string): boolean {
+    return this.melService.applicantLimitations()[melId] || false;
+  }
+
+  toggleMel(melId: string): void {
+    this.melService.toggleApplicantLimitation(melId);
+  }
+
+  checkJobMedicalEligibility(jobId: string) {
+    return checkReoJobMedicalEligibility.call(this, jobId);
+  }
+
+  isJobMedicalAdmissible(jobId: string): boolean {
+    return this.checkJobMedicalEligibility(jobId).eligible;
+  }
 
   // Status feedback
   copied = signal<boolean>(false);
@@ -454,6 +479,17 @@ export class PforComponent {
     return false;
   });
 
+  hasMedicalInadmissibilityInDossier = computed(() => {
+    if (!this.hasMedicalLimitation()) return false;
+    const dossierIds = [
+      this.selectedDossierJobId1(),
+      this.selectedDossierJobId2(),
+      this.selectedDossierJobId3(),
+    ].filter(Boolean).filter((id) => id !== "00003");
+
+    return dossierIds.some((id) => !this.isJobMedicalAdmissible(id));
+  });
+
   showScolariteExperiencePanel = computed(() => {
     if (this.pforType() === "cmr" && (this.cmrRefused() || this.cmrMinCriteriaNotMet())) {
       return true;
@@ -462,6 +498,22 @@ export class PforComponent {
     const ageVal = this.age();
     if (ageVal !== null && ageVal > 0 && ageVal < 57) {
       if (this.isCandidateTooOld() || this.hasAgeInadmissibilityInDossier()) {
+        return true;
+      }
+    }
+
+    if (this.hasMedicalLimitation()) {
+      if (this.hasMedicalInadmissibilityInDossier()) {
+        return true;
+      }
+      if (this.pforType() === "civil" && this.eligiblePforJobs().length === 0) {
+        return true;
+      }
+      if (
+        this.pforType() === "cmr" &&
+        (this.cmrArts() || this.cmrScience() || this.cmrGenie()) &&
+        this.eligiblePforJobs().length === 0
+      ) {
         return true;
       }
     }
@@ -513,7 +565,11 @@ export class PforComponent {
     if (this.pforType() === "cmr") {
       const hasCmrDomain =
         this.cmrArts() || this.cmrScience() || this.cmrGenie();
-      return hasCmrDomain || this.eligiblePforJobs().length > 0;
+      return (
+        hasCmrDomain ||
+        this.eligiblePforJobs().length > 0 ||
+        this.hasMedicalInadmissibilityInDossier()
+      );
     } else {
       return true;
     }
@@ -565,6 +621,7 @@ export class PforComponent {
 
     const result: JobEntry[] = [];
     for (const jId of candidateJobIds) {
+      if (!this.isJobMedicalAdmissible(jId)) continue;
       if (this.citizenship() === "PR > 3 years" && !this.jobService.isJobRp(jId)) continue;
       if (!this.cmrNotYetEvaluated()) {
         if (!this.jobService.hasPforProgram(jId, this.currentSipPhase())) continue;
@@ -614,79 +671,85 @@ export class PforComponent {
         };
       }
 
-      const s = this.evaluateJobAdmissibility(id);
-
       if (this.citizenship() === "PR < 3 years") {
-        isEligible = false;
-        reasonFr = "Résident permanent de moins de 3 ans";
-        reasonEn = "Permanent resident under 3 years";
-      } else if (this.citizenship() === "PR > 3 years" && !this.jobService.isJobRp(id)) {
-        isEligible = false;
-        reasonFr = "Pour diverses raisons, ce métier n'est pas accessible aux résidents permanents.";
-        reasonEn = "For various reasons, this occupation is not open to permanent residents.";
-      } else if (s && !s.isAgeAdmissible) {
-        isEligible = false;
-        reasonFr = s.ageReason;
-        reasonEn = s.ageReasonEn;
-      } else if (this.pforType() === "cmr") {
+        return {
+          job,
+          isEligible: false,
+          reasonFr: "Résident permanent de moins de 3 ans",
+          reasonEn: "Permanent resident under 3 years",
+        };
+      }
+
+      const s = this.evaluateJobAdmissibility(id);
+      const reasonsFr: string[] = [];
+      const reasonsEn: string[] = [];
+
+      if (this.citizenship() === "PR > 3 years" && !this.jobService.isJobRp(id)) {
+        reasonsFr.push("Pour diverses raisons, ce métier n'est pas accessible aux résidents permanents.");
+        reasonsEn.push("For various reasons, this occupation is not open to permanent residents.");
+      }
+      if (s && !s.isAgeAdmissible) {
+        reasonsFr.push(s.ageReason);
+        reasonsEn.push(s.ageReasonEn);
+      }
+
+      if (this.pforType() === "cmr") {
         if (this.cmrNotYetEvaluated()) {
-          const inAttentes = this.jobService.isJobInGestionDesAttentes(id);
-          if (inAttentes) {
-            isEligible = false;
-            reasonFr = "Ce métier est considéré complet pour la présente année (gestion des attentes).";
-            reasonEn = "This occupation is considered full for the current year (expectations management).";
-          } else {
-            isEligible = true;
+          if (this.jobService.isJobInGestionDesAttentes(id)) {
+            reasonsFr.push("Ce métier est considéré complet pour la présente année (gestion des attentes).");
+            reasonsEn.push("This occupation is considered full for the current year (expectations management).");
           }
         } else if (this.cmrRefused()) {
-          isEligible = false;
-          reasonFr = "Candidat non admis au Collège militaire royal du Canada (CMR). Réorientation nécessaire.";
-          reasonEn = "Candidate not admitted to the Royal Military College of Canada (RMC). Reorientation required.";
+          reasonsFr.push("Candidat non admis au Collège militaire royal du Canada (CMR). Réorientation nécessaire.");
+          reasonsEn.push("Candidate not admitted to the Royal Military College of Canada (RMC). Reorientation required.");
         } else if (this.cmrMinCriteriaNotMet()) {
-          isEligible = false;
-          reasonFr = "Critère minimal pour le PFOR non rencontré (DES requis). Réorientation nécessaire.";
-          reasonEn = "Minimum requirement for ROTP not met (High school diploma required). Reorientation required.";
+          reasonsFr.push("Critère minimal pour le PFOR non rencontré (DES requis). Réorientation nécessaire.");
+          reasonsEn.push("Minimum requirement for ROTP not met (High school diploma required). Reorientation required.");
         } else {
           const cmrInfo = CMR_JOB_DOMAINS[id];
           if (!cmrInfo) {
-            isEligible = false;
-            reasonFr = "Ce métier n'est pas offert au CMR sous le PFOR.";
-            reasonEn = "This occupation is not offered at RMC under ROTP.";
+            reasonsFr.push("Ce métier n'est pas offert au CMR sous le PFOR.");
+            reasonsEn.push("This occupation is not offered at RMC under ROTP.");
           } else {
-          const arts = this.cmrArts();
-          const science = this.cmrScience();
-          const genie = this.cmrGenie();
-          const match =
-            (arts && cmrInfo.arts) ||
-            (science && cmrInfo.science) ||
-            (genie && cmrInfo.genie);
+            const arts = this.cmrArts();
+            const science = this.cmrScience();
+            const genie = this.cmrGenie();
+            const match =
+              (arts && cmrInfo.arts) ||
+              (science && cmrInfo.science) ||
+              (genie && cmrInfo.genie);
 
-          if (!match) {
-            isEligible = false;
-            const reqFr = this.getCmrJobRequiredDomainsFr(id);
-            const admFr = this.getCmrAdmittedDomainsFr();
-            reasonFr = `Requiert admission au CMR en ${reqFr} (actuellement admis en : ${admFr || "aucun"}).`;
-            reasonEn = `Requires admission to RMC in ${this.getCmrJobRequiredDomainsEn(id)}.`;
-          } else if (!hasPfor || isPforClosed) {
-            isEligible = false;
-            reasonFr = "Il n'y a plus de postes disponibles pour ce métier dans le cadre du Programme de formation des officiers de la force régulière (PFOR).";
-            reasonEn = "There are no longer positions available for this occupation under the Regular Officer Training Plan (ROTP).";
+            if (!match) {
+              const reqFr = this.getCmrJobRequiredDomainsFr(id);
+              const admFr = this.getCmrAdmittedDomainsFr();
+              reasonsFr.push(`Requiert admission au CMR en ${reqFr} (actuellement admis en : ${admFr || "aucun"}).`);
+              reasonsEn.push(`Requires admission to RMC in ${this.getCmrJobRequiredDomainsEn(id)}.`);
+            } else if (!hasPfor || isPforClosed) {
+              reasonsFr.push("Il n'y a plus de postes disponibles pour ce métier dans le cadre du Programme de formation des officiers de la force régulière (PFOR).");
+              reasonsEn.push("There are no longer positions available for this occupation under the Regular Officer Training Plan (ROTP).");
+            }
           }
         }
-      }
-    } else {
+      } else {
         // Civil
         const isCivilPfor = this.jobService.isPforCivilJob(id);
         if (!hasPfor && !isCivilPfor) {
-          isEligible = false;
-          reasonFr = "Ce métier ne comporte aucune position pour le PFOR Civil.";
-          reasonEn = "No positions available for Civil ROTP.";
+          reasonsFr.push("Ce métier ne comporte aucune position pour le PFOR Civil.");
+          reasonsEn.push("No positions available for Civil ROTP.");
         } else if (isPforClosed) {
-          isEligible = false;
-          reasonFr = "Il n'y a plus de postes disponibles pour ce métier dans le cadre du Programme de formation des officiers de la force régulière (PFOR).";
-          reasonEn = "There are no longer positions available for this occupation under the Regular Officer Training Plan (ROTP).";
+          reasonsFr.push("Il n'y a plus de postes disponibles pour ce métier dans le cadre du Programme de formation des officiers de la force régulière (PFOR).");
+          reasonsEn.push("There are no longer positions available for this occupation under the Regular Officer Training Plan (ROTP).");
         }
       }
+
+      if (s && !s.isMedicalAdmissible) {
+        reasonsFr.push("Limitation médicale");
+        reasonsEn.push("Medical limitation");
+      }
+
+      isEligible = reasonsFr.length === 0;
+      reasonFr = reasonsFr.join(", ");
+      reasonEn = reasonsEn.join(", ");
 
       return {
         job,
@@ -802,6 +865,10 @@ export class PforComponent {
     this.includeTraitement.set(false);
     this.sharedState.resetExtraTestStates();
     this.hasMedicalLimitation.set(false);
+    this.medicalV.set("2");
+    this.medicalCV.set("2");
+    this.medicalH.set("2");
+    this.melService.resetApplicantLimitations();
     this.reorientationCriteria.resetAll();
   }
 
@@ -926,32 +993,15 @@ export class PforComponent {
     }
 
     let isMedicalAdmissible = true;
-    const medicalReason = "Votre profil médical actuel ne rencontre pas le standard minimal pour ce métier.";
-    const medicalReasonEn = "Your current medical profile does not meet the minimum requirement for this occupation.";
+    let medicalReason = "";
+    let medicalReasonEn = "";
 
     if (this.hasMedicalLimitation()) {
-      if (job && job.medicalStandard) {
-        const reqV = job.medicalStandard.v;
-        const reqCV = job.medicalStandard.cv;
-        const reqH = job.medicalStandard.h;
-        const userV = parseInt(this.medicalV(), 10);
-        const userCV = parseInt(this.medicalCV(), 10);
-        const userH = parseInt(this.medicalH(), 10);
-
-        if (!isNaN(reqV) && !isNaN(userV) && userV > reqV) isMedicalAdmissible = false;
-        if (!isNaN(reqCV) && !isNaN(userCV) && userCV > reqCV) isMedicalAdmissible = false;
-        if (!isNaN(reqH) && !isNaN(userH) && userH > reqH) isMedicalAdmissible = false;
-      }
-
-      const applicantLimitations = this.melService.applicantLimitations();
-      for (const [melId, hasLim] of Object.entries(applicantLimitations)) {
-        if (hasLim) {
-          const isAcceptable = this.melService.isJobAcceptableForMel(melId, jobId);
-          if (!isAcceptable) {
-            isMedicalAdmissible = false;
-            break;
-          }
-        }
+      const medCheck = this.checkJobMedicalEligibility(jobId);
+      if (!medCheck.eligible) {
+        isMedicalAdmissible = false;
+        medicalReason = medCheck.reasonFr;
+        medicalReasonEn = medCheck.reasonEn;
       }
     }
 

@@ -6,6 +6,22 @@ import { ChangelogEntry } from '../models/changelog.models';
  */
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: '2026_12_08_pfor_no_highly_competitive_note',
+    date: '2026-12-08',
+    category: 'removed',
+    scope: 'recruiter',
+    titleKey: 'changelog.entry.2026_12_08_pfor_no_highly_competitive_note.title',
+    summaryKey: 'changelog.entry.2026_12_08_pfor_no_highly_competitive_note.summary',
+  },
+  {
+    id: '2026_12_08_pfor_medical_compatibility',
+    date: '2026-12-08',
+    category: 'changed',
+    scope: 'recruiter',
+    titleKey: 'changelog.entry.2026_12_08_pfor_medical_compatibility.title',
+    summaryKey: 'changelog.entry.2026_12_08_pfor_medical_compatibility.summary',
+  },
+  {
     id: '2026_12_07_sip_update',
     date: '2026-12-07',
     category: 'changed',

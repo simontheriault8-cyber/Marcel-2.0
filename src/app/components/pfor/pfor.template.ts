@@ -528,24 +528,39 @@ export const PFOR_TEMPLATE = `
                       </option>
                     }
                   </select>
-                  @if (selectedDossierJobId1() && selectedDossierJobId1() !== '00003' && age() !== null && age()! > 0) {
+                  @if (selectedDossierJobId1() && selectedDossierJobId1() !== '00003') {
                     @let s1 = evaluateJobAdmissibility(selectedDossierJobId1());
                     @if (s1) {
-                      @if (!s1.isAgeAdmissible) {
-                        <div class="mt-1.5 p-2 bg-rose-50 border border-rose-200 rounded-lg text-xs text-rose-800 flex items-start gap-1.5 font-medium">
-                          <svg class="w-4 h-4 text-rose-600 shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="10"></circle>
-                            <line x1="12" y1="8" x2="12" y2="12"></line>
-                            <line x1="12" y1="16" x2="12.01" y2="16"></line>
-                          </svg>
-                          <span><strong>{{ i18n.t('pfor.ageExceeded') }}</strong> {{ i18n.lang() === 'en' ? (s1.ageReasonEn || s1.ageReason) : s1.ageReason }}</span>
-                        </div>
-                      } @else {
-                        <div class="mt-1 text-[11px] text-emerald-700 font-medium flex items-center gap-1">
-                          <svg class="w-3.5 h-3.5 text-emerald-600 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="20 6 9 17 4 12"></polyline>
-                          </svg>
-                          <span>{{ i18n.t('pfor.ageAdmissibleMsg', { years: s1.durationYears, maxAge: 59 - s1.durationYears }) }}</span>
+                      @if (age() !== null && age()! > 0) {
+                        @if (!s1.isAgeAdmissible) {
+                          <div class="mt-1.5 p-2 bg-rose-50 border border-rose-200 rounded-lg text-xs text-rose-800 flex items-start gap-1.5 font-medium">
+                            <svg class="w-4 h-4 text-rose-600 shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                              <circle cx="12" cy="12" r="10"></circle>
+                              <line x1="12" y1="8" x2="12" y2="12"></line>
+                              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                            </svg>
+                            <span><strong>{{ i18n.t('pfor.ageExceeded') }}</strong> {{ i18n.lang() === 'en' ? (s1.ageReasonEn || s1.ageReason) : s1.ageReason }}</span>
+                          </div>
+                        } @else {
+                          <div class="mt-1 text-[11px] text-emerald-700 font-medium flex items-center gap-1">
+                            <svg class="w-3.5 h-3.5 text-emerald-600 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                              <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>{{ i18n.t('pfor.ageAdmissibleMsg', { years: s1.durationYears, maxAge: 59 - s1.durationYears }) }}</span>
+                          </div>
+                        }
+                      }
+                      @if (hasMedicalLimitation()) {
+                        <div class="mt-1 text-[11px] flex items-start gap-1 font-medium">
+                          <span class="font-bold" [class.text-emerald-600]="s1.isMedicalAdmissible" [class.text-rose-600]="!s1.isMedicalAdmissible">
+                            {{ s1.isMedicalAdmissible ? '✓' : '✗' }}
+                          </span>
+                          <div>
+                            <span class="font-semibold text-slate-700">{{ i18n.t('reo.medicalRatingLabel') }}</span>
+                            <span [class.text-rose-700]="!s1.isMedicalAdmissible" [class.text-emerald-700]="s1.isMedicalAdmissible">
+                              {{ s1.isMedicalAdmissible ? i18n.t('reo.medStandardConform') : (i18n.lang() === 'en' ? (s1.medicalReasonEn || s1.medicalReason) : s1.medicalReason) }}
+                            </span>
+                          </div>
                         </div>
                       }
                     }
@@ -580,24 +595,39 @@ export const PFOR_TEMPLATE = `
                       </option>
                     }
                   </select>
-                  @if (selectedDossierJobId2() && selectedDossierJobId2() !== '00003' && age() !== null && age()! > 0) {
+                  @if (selectedDossierJobId2() && selectedDossierJobId2() !== '00003') {
                     @let s2 = evaluateJobAdmissibility(selectedDossierJobId2());
                     @if (s2) {
-                      @if (!s2.isAgeAdmissible) {
-                        <div class="mt-1.5 p-2 bg-rose-50 border border-rose-200 rounded-lg text-xs text-rose-800 flex items-start gap-1.5 font-medium">
-                          <svg class="w-4 h-4 text-rose-600 shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="10"></circle>
-                            <line x1="12" y1="8" x2="12" y2="12"></line>
-                            <line x1="12" y1="16" x2="12.01" y2="16"></line>
-                          </svg>
-                          <span><strong>{{ i18n.t('pfor.ageExceeded') }}</strong> {{ i18n.lang() === 'en' ? (s2.ageReasonEn || s2.ageReason) : s2.ageReason }}</span>
-                        </div>
-                      } @else {
-                        <div class="mt-1 text-[11px] text-emerald-700 font-medium flex items-center gap-1">
-                          <svg class="w-3.5 h-3.5 text-emerald-600 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="20 6 9 17 4 12"></polyline>
-                          </svg>
-                          <span>{{ i18n.t('pfor.ageAdmissibleMsg', { years: s2.durationYears, maxAge: 59 - s2.durationYears }) }}</span>
+                      @if (age() !== null && age()! > 0) {
+                        @if (!s2.isAgeAdmissible) {
+                          <div class="mt-1.5 p-2 bg-rose-50 border border-rose-200 rounded-lg text-xs text-rose-800 flex items-start gap-1.5 font-medium">
+                            <svg class="w-4 h-4 text-rose-600 shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                              <circle cx="12" cy="12" r="10"></circle>
+                              <line x1="12" y1="8" x2="12" y2="12"></line>
+                              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                            </svg>
+                            <span><strong>{{ i18n.t('pfor.ageExceeded') }}</strong> {{ i18n.lang() === 'en' ? (s2.ageReasonEn || s2.ageReason) : s2.ageReason }}</span>
+                          </div>
+                        } @else {
+                          <div class="mt-1 text-[11px] text-emerald-700 font-medium flex items-center gap-1">
+                            <svg class="w-3.5 h-3.5 text-emerald-600 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                              <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>{{ i18n.t('pfor.ageAdmissibleMsg', { years: s2.durationYears, maxAge: 59 - s2.durationYears }) }}</span>
+                          </div>
+                        }
+                      }
+                      @if (hasMedicalLimitation()) {
+                        <div class="mt-1 text-[11px] flex items-start gap-1 font-medium">
+                          <span class="font-bold" [class.text-emerald-600]="s2.isMedicalAdmissible" [class.text-rose-600]="!s2.isMedicalAdmissible">
+                            {{ s2.isMedicalAdmissible ? '✓' : '✗' }}
+                          </span>
+                          <div>
+                            <span class="font-semibold text-slate-700">{{ i18n.t('reo.medicalRatingLabel') }}</span>
+                            <span [class.text-rose-700]="!s2.isMedicalAdmissible" [class.text-emerald-700]="s2.isMedicalAdmissible">
+                              {{ s2.isMedicalAdmissible ? i18n.t('reo.medStandardConform') : (i18n.lang() === 'en' ? (s2.medicalReasonEn || s2.medicalReason) : s2.medicalReason) }}
+                            </span>
+                          </div>
                         </div>
                       }
                     }
@@ -632,24 +662,39 @@ export const PFOR_TEMPLATE = `
                       </option>
                     }
                   </select>
-                  @if (selectedDossierJobId3() && selectedDossierJobId3() !== '00003' && age() !== null && age()! > 0) {
+                  @if (selectedDossierJobId3() && selectedDossierJobId3() !== '00003') {
                     @let s3 = evaluateJobAdmissibility(selectedDossierJobId3());
                     @if (s3) {
-                      @if (!s3.isAgeAdmissible) {
-                        <div class="mt-1.5 p-2 bg-rose-50 border border-rose-200 rounded-lg text-xs text-rose-800 flex items-start gap-1.5 font-medium">
-                          <svg class="w-4 h-4 text-rose-600 shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="10"></circle>
-                            <line x1="12" y1="8" x2="12" y2="12"></line>
-                            <line x1="12" y1="16" x2="12.01" y2="16"></line>
-                          </svg>
-                          <span><strong>{{ i18n.t('pfor.ageExceeded') }}</strong> {{ i18n.lang() === 'en' ? (s3.ageReasonEn || s3.ageReason) : s3.ageReason }}</span>
-                        </div>
-                      } @else {
-                        <div class="mt-1 text-[11px] text-emerald-700 font-medium flex items-center gap-1">
-                          <svg class="w-3.5 h-3.5 text-emerald-600 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="20 6 9 17 4 12"></polyline>
-                          </svg>
-                          <span>{{ i18n.t('pfor.ageAdmissibleMsg', { years: s3.durationYears, maxAge: 59 - s3.durationYears }) }}</span>
+                      @if (age() !== null && age()! > 0) {
+                        @if (!s3.isAgeAdmissible) {
+                          <div class="mt-1.5 p-2 bg-rose-50 border border-rose-200 rounded-lg text-xs text-rose-800 flex items-start gap-1.5 font-medium">
+                            <svg class="w-4 h-4 text-rose-600 shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                              <circle cx="12" cy="12" r="10"></circle>
+                              <line x1="12" y1="8" x2="12" y2="12"></line>
+                              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                            </svg>
+                            <span><strong>{{ i18n.t('pfor.ageExceeded') }}</strong> {{ i18n.lang() === 'en' ? (s3.ageReasonEn || s3.ageReason) : s3.ageReason }}</span>
+                          </div>
+                        } @else {
+                          <div class="mt-1 text-[11px] text-emerald-700 font-medium flex items-center gap-1">
+                            <svg class="w-3.5 h-3.5 text-emerald-600 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                              <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>{{ i18n.t('pfor.ageAdmissibleMsg', { years: s3.durationYears, maxAge: 59 - s3.durationYears }) }}</span>
+                          </div>
+                        }
+                      }
+                      @if (hasMedicalLimitation()) {
+                        <div class="mt-1 text-[11px] flex items-start gap-1 font-medium">
+                          <span class="font-bold" [class.text-emerald-600]="s3.isMedicalAdmissible" [class.text-rose-600]="!s3.isMedicalAdmissible">
+                            {{ s3.isMedicalAdmissible ? '✓' : '✗' }}
+                          </span>
+                          <div>
+                            <span class="font-semibold text-slate-700">{{ i18n.t('reo.medicalRatingLabel') }}</span>
+                            <span [class.text-rose-700]="!s3.isMedicalAdmissible" [class.text-emerald-700]="s3.isMedicalAdmissible">
+                              {{ s3.isMedicalAdmissible ? i18n.t('reo.medStandardConform') : (i18n.lang() === 'en' ? (s3.medicalReasonEn || s3.medicalReason) : s3.medicalReason) }}
+                            </span>
+                          </div>
                         </div>
                       }
                     }
@@ -665,7 +710,7 @@ export const PFOR_TEMPLATE = `
               <h3 class="text-sm font-bold uppercase tracking-wider text-slate-700">
                 {{ i18n.t('pfor.medProfileMin') }}
               </h3>
-              <div class="flex items-center justify-center overflow-x-auto pb-1 sm:pb-0 w-full">
+                <div class="flex items-center justify-center overflow-x-auto pb-1 sm:pb-0 w-full">
                 <div class="inline-flex border border-slate-300 rounded-lg overflow-hidden bg-slate-50 divide-x divide-slate-300 shadow-sm">
                   <div class="flex flex-col items-center">
                     <div class="px-3 py-1 bg-slate-100 text-xs font-bold text-slate-700 border-b border-slate-300 w-full text-center">V</div>
@@ -681,10 +726,61 @@ export const PFOR_TEMPLATE = `
                   </div>
                 </div>
               </div>
+
+              <!-- Medical Employment Limitations Table -->
+              <div class="mt-2 border border-slate-300 rounded-lg overflow-hidden w-full text-sm">
+                <div class="bg-indigo-50 font-bold text-center py-2 border-b border-slate-300 text-slate-800">
+                  {{ i18n.t('reo.melTableTitle') }}
+                </div>
+
+                <!-- Geographic Section -->
+                <div class="flex flex-col md:flex-row border-b border-slate-300 bg-white">
+                  <div class="w-full md:w-32 bg-slate-200 flex items-center justify-center font-bold text-slate-700 border-b md:border-b-0 md:border-r border-slate-300 py-2 md:py-0">
+                    <span class="tracking-wider">{{ i18n.t('reo.melGeographic') }}</span>
+                  </div>
+                  <div class="flex-1 flex flex-col">
+                    @for (mel of geographicLimitations; track mel.id) {
+                      <label
+                        class="flex items-start gap-3 p-2.5 hover:bg-slate-50 border-b border-slate-200 cursor-pointer transition-colors last:border-b-0"
+                      >
+                        <input
+                          type="checkbox"
+                          [checked]="hasMel(mel.id)"
+                          (change)="toggleMel(mel.id)"
+                          class="mt-0.5 w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 bg-white cursor-pointer"
+                        />
+                        <span class="text-slate-700 leading-snug">{{ i18n.lang() === 'fr' ? (mel.textFr || mel.text) : mel.text }}</span>
+                      </label>
+                    }
+                  </div>
+                </div>
+
+                <!-- Occupational Section -->
+                <div class="flex flex-col md:flex-row bg-white">
+                  <div class="w-full md:w-32 bg-slate-200 flex items-center justify-center font-bold text-slate-700 border-b md:border-b-0 md:border-r border-slate-300 py-2 md:py-0">
+                    <span class="tracking-wider">{{ i18n.t('reo.melOccupational') }}</span>
+                  </div>
+                  <div class="flex-1 flex flex-col">
+                    @for (mel of occupationalLimitations; track mel.id) {
+                      <label
+                        class="flex items-start gap-3 p-2.5 hover:bg-slate-50 border-b border-slate-200 cursor-pointer transition-colors last:border-b-0"
+                      >
+                        <input
+                          type="checkbox"
+                          [checked]="hasMel(mel.id)"
+                          (change)="toggleMel(mel.id)"
+                          class="mt-0.5 w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 bg-white cursor-pointer"
+                        />
+                        <span class="text-slate-700 leading-snug">{{ i18n.lang() === 'fr' ? (mel.textFr || mel.text) : mel.text }}</span>
+                      </label>
+                    }
+                  </div>
+                </div>
+              </div>
             </div>
           }
 
-          <!-- Si PFOR CMR (Refus CMR / Critère minimal non rencontré) OU Âge dépassé pour les métiers choisis : Panneaux Scolarité et Expérience -->
+          <!-- Si PFOR CMR (Refus CMR / Critère minimal non rencontré) OU Âge dépassé OU Limitation médicale : Panneaux Scolarité et Expérience -->
           @if (showScolariteExperiencePanel()) {
             <div class="p-5 bg-white border border-rose-200 rounded-xl shadow-sm flex flex-col gap-4">
               <div class="flex items-center justify-between border-b border-rose-100 pb-3">
@@ -704,9 +800,13 @@ export const PFOR_TEMPLATE = `
                   <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200">
                     {{ i18n.t('pfor.cmrMinCriteriaNotMetBadge') }}
                   </span>
-                } @else {
+                } @else if (isCandidateTooOld() || hasAgeInadmissibilityInDossier()) {
                   <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 border border-rose-200">
                     {{ i18n.t('pfor.ageMaxExceededBadge') }}
+                  </span>
+                } @else if (hasMedicalLimitation()) {
+                  <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 border border-rose-200">
+                    {{ i18n.t('pfor.medLimBadge') }}
                   </span>
                 }
               </div>

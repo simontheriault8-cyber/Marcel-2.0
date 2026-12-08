@@ -37,6 +37,12 @@ export const CHANGELOG_FR: TranslationDictionary = {
   'changelog.resetFilters': 'Réinitialiser les filtres',
 
   // Changelog Entries (newest first)
+  'changelog.entry.2026_12_08_pfor_no_highly_competitive_note.title': 'Retrait de la mention « Très Contingenté* » en réorientation PFOR',
+  'changelog.entry.2026_12_08_pfor_no_highly_competitive_note.summary': "Retrait du badge et de la note « Très Contingenté* » dans les courriels de réorientation PFOR (réorientation PFOR, gestion des attentes, dossier non encore évalué par les CMC et refus CMR), cette note ne s'appliquant pas au programme PFOR.",
+
+  'changelog.entry.2026_12_08_pfor_medical_compatibility.title': 'Compatibilité complète de la logique médicale en réorientation PFOR',
+  'changelog.entry.2026_12_08_pfor_medical_compatibility.summary': "Alignement complet du volet PFOR avec la logique médicale de réorientation : ajout des limitations d'emploi médicales (MEL), filtrage médical des métiers PFOR proposés, affichage des raisons médicales détaillées par choix au dossier, mise à jour de la note de registre et ouverture automatique des critères MR lorsqu'une limitation médicale empêche l'admissibilité PFOR.",
+
   'changelog.entry.2026_12_07_sip_update.title': 'Mise à jour du SIP du 7 décembre 2026',
   'changelog.entry.2026_12_07_sip_update.summary': "Actualisation des données du SIP en date du 7 décembre 2026 (sans modification des programmes PFOR), incluant l'ouverture du métier 00197 en EDO à l'admission, la fermeture à l'admission du métier 00299 (Non qualifié) et l'ajout du programme PFS-MR pour le métier 00409.",
 
@@ -114,6 +120,12 @@ export const CHANGELOG_EN: TranslationDictionary = {
   'changelog.resetFilters': 'Reset filters',
 
   // Changelog Entries (newest first)
+  'changelog.entry.2026_12_08_pfor_no_highly_competitive_note.title': 'Removed “Highly Competitive*” notice from ROTP reorientation',
+  'changelog.entry.2026_12_08_pfor_no_highly_competitive_note.summary': 'Removed the “Highly Competitive*” badge and footnote from ROTP reorientation emails (ROTP reorientation, expectations management, file not yet evaluated by CMC, and RMC refusal), as this notice does not apply to ROTP.',
+
+  'changelog.entry.2026_12_08_pfor_medical_compatibility.title': 'Full medical reorientation compatibility in ROTP',
+  'changelog.entry.2026_12_08_pfor_medical_compatibility.summary': 'Fully aligned the ROTP stream with the medical reorientation logic: added Medical Employment Limitations (MEL) checkboxes, medical filtering of suggested ROTP occupations, detailed per-choice medical diagnostics, updated registry notes, and automatic NCM education/experience panel support when medical limitations block ROTP eligibility.',
+
   'changelog.entry.2026_12_07_sip_update.title': 'SIP update for December 7, 2026',
   'changelog.entry.2026_12_07_sip_update.summary': 'Updated SIP data as of December 7, 2026 (excluding PFOR programs), including opening admission for occupation 00197 (DEO), closing admission for occupation 00299 (Unskilled), and adding NCM-STEP (PFS-MR) status for occupation 00409.',
 
