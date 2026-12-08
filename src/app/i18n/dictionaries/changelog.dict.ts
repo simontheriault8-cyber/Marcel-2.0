@@ -37,6 +37,12 @@ export const CHANGELOG_FR: TranslationDictionary = {
   'changelog.resetFilters': 'Réinitialiser les filtres',
 
   // Changelog Entries (newest first)
+  'changelog.entry.2026_12_08_reo_waiver_registry_note.title': "Ajout de la mention « Dispense possible » dans la note au registre",
+  'changelog.entry.2026_12_08_reo_waiver_registry_note.summary': "Lorsqu'une dispense possible est cochée pour un métier au dossier en réorientation standard, la mention « Dispense possible » s'ajoute désormais dans la parenthèse du métier dans la note au registre.",
+
+  'changelog.entry.2026_12_08_reo_possible_waiver.title': "Ajout de l'option « Dispense possible » par métier au dossier (Réorientation)",
+  'changelog.entry.2026_12_08_reo_possible_waiver.summary': "Ajout de la case à cocher « Dispense possible » dans la pastille de chaque métier au dossier dans l'onglet de réorientation standard afin d'ignorer les exigences de scolarité pour ce métier et de le considérer comme admissible sur le plan académique.",
+
   'changelog.entry.2026_12_08_pfor_no_highly_competitive_note.title': 'Retrait de la mention « Très Contingenté* » en réorientation PFOR',
   'changelog.entry.2026_12_08_pfor_no_highly_competitive_note.summary': "Retrait du badge et de la note « Très Contingenté* » dans les courriels de réorientation PFOR (réorientation PFOR, gestion des attentes, dossier non encore évalué par les CMC et refus CMR), cette note ne s'appliquant pas au programme PFOR.",
 
@@ -120,6 +126,12 @@ export const CHANGELOG_EN: TranslationDictionary = {
   'changelog.resetFilters': 'Reset filters',
 
   // Changelog Entries (newest first)
+  'changelog.entry.2026_12_08_reo_waiver_registry_note.title': 'Added “Possible waiver” notice to the registry note',
+  'changelog.entry.2026_12_08_reo_waiver_registry_note.summary': 'When “Possible waiver” is checked for an occupation on file in standard reorientation, “Possible waiver” is now automatically included inside that occupation’s parentheses in the registry note.',
+
+  'changelog.entry.2026_12_08_reo_possible_waiver.title': 'Added “Possible waiver” option per file occupation (Reorientation)',
+  'changelog.entry.2026_12_08_reo_possible_waiver.summary': 'Added a “Possible waiver” checkbox inside the card for each occupation on file in the standard Reorientation tab to ignore education requirements for that occupation and treat it as academically eligible.',
+
   'changelog.entry.2026_12_08_pfor_no_highly_competitive_note.title': 'Removed “Highly Competitive*” notice from ROTP reorientation',
   'changelog.entry.2026_12_08_pfor_no_highly_competitive_note.summary': 'Removed the “Highly Competitive*” badge and footnote from ROTP reorientation emails (ROTP reorientation, expectations management, file not yet evaluated by CMC, and RMC refusal), as this notice does not apply to ROTP.',
 

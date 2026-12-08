@@ -136,6 +136,21 @@ export const REORIENTATION_TEMPLATE_PART2 = `
                               </div>
                             </div>
                           }
+
+                          <!-- Education waiver checkbox (standard reorientation only) -->
+                          @if (!isPforApplicant()) {
+                            <label
+                              class="mt-2 pt-1.5 border-t border-slate-200/70 flex items-center gap-2 cursor-pointer select-none text-[11px] font-semibold text-slate-700 hover:text-slate-900"
+                            >
+                              <input
+                                type="checkbox"
+                                [checked]="dossierJobWaiver2()"
+                                (change)="toggleDossierJobWaiver(2)"
+                                class="w-3.5 h-3.5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 bg-white cursor-pointer shrink-0"
+                              />
+                              <span>{{ i18n.t('reo.possibleWaiver') }}</span>
+                            </label>
+                          }
                         </div>
 
                         <!-- SIP Status Warning -->
@@ -441,6 +456,21 @@ export const REORIENTATION_TEMPLATE_PART2 = `
                                 </span>
                               </div>
                             </div>
+                          }
+
+                          <!-- Education waiver checkbox (standard reorientation only) -->
+                          @if (!isPforApplicant()) {
+                            <label
+                              class="mt-2 pt-1.5 border-t border-slate-200/70 flex items-center gap-2 cursor-pointer select-none text-[11px] font-semibold text-slate-700 hover:text-slate-900"
+                            >
+                              <input
+                                type="checkbox"
+                                [checked]="dossierJobWaiver3()"
+                                (change)="toggleDossierJobWaiver(3)"
+                                class="w-3.5 h-3.5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 bg-white cursor-pointer shrink-0"
+                              />
+                              <span>{{ i18n.t('reo.possibleWaiver') }}</span>
+                            </label>
                           }
                         </div>
 

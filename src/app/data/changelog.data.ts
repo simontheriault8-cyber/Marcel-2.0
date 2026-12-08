@@ -6,6 +6,22 @@ import { ChangelogEntry } from '../models/changelog.models';
  */
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: '2026_12_08_reo_waiver_registry_note',
+    date: '2026-12-08',
+    category: 'changed',
+    scope: 'recruiter',
+    titleKey: 'changelog.entry.2026_12_08_reo_waiver_registry_note.title',
+    summaryKey: 'changelog.entry.2026_12_08_reo_waiver_registry_note.summary',
+  },
+  {
+    id: '2026_12_08_reo_possible_waiver',
+    date: '2026-12-08',
+    category: 'added',
+    scope: 'recruiter',
+    titleKey: 'changelog.entry.2026_12_08_reo_possible_waiver.title',
+    summaryKey: 'changelog.entry.2026_12_08_reo_possible_waiver.summary',
+  },
+  {
     id: '2026_12_08_pfor_no_highly_competitive_note',
     date: '2026-12-08',
     category: 'removed',

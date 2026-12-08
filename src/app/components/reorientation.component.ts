@@ -116,6 +116,26 @@ export class ReorientationComponent {
         });
       }
     });
+
+    effect(() => {
+      const id1 = this.selectedDossierJobId1();
+      const id2 = this.selectedDossierJobId2();
+      const id3 = this.selectedDossierJobId3();
+      untracked(() => {
+        if (id1 !== this.prevDossierJobIds[0]) {
+          this.prevDossierJobIds[0] = id1;
+          this.dossierJobWaiver1.set(false);
+        }
+        if (id2 !== this.prevDossierJobIds[1]) {
+          this.prevDossierJobIds[1] = id2;
+          this.dossierJobWaiver2.set(false);
+        }
+        if (id3 !== this.prevDossierJobIds[2]) {
+          this.prevDossierJobIds[2] = id3;
+          this.dossierJobWaiver3.set(false);
+        }
+      });
+    });
   }
 
   ignoreSip = signal<boolean>(false);
@@ -296,6 +316,11 @@ export class ReorientationComponent {
   togglePforApplicant() {
     this.isPforApplicant.update((v) => !v);
     this.sharedState.isPostulantPfor.set(this.isPforApplicant());
+    if (this.isPforApplicant()) {
+      this.dossierJobWaiver1.set(false);
+      this.dossierJobWaiver2.set(false);
+      this.dossierJobWaiver3.set(false);
+    }
   }
 
   toggleDomaine(domaine: string) {
@@ -331,6 +356,9 @@ export class ReorientationComponent {
     this.selectedDossierJobId1.set("");
     this.selectedDossierJobId2.set("");
     this.selectedDossierJobId3.set("");
+    this.dossierJobWaiver1.set(false);
+    this.dossierJobWaiver2.set(false);
+    this.dossierJobWaiver3.set(false);
     this.searchDossierQuery1.set("");
     this.searchDossierQuery2.set("");
     this.searchDossierQuery3.set("");
@@ -429,7 +457,7 @@ export class ReorientationComponent {
 
     const hasAge = this.age() !== null && this.age()! > 0;
     const hasCitizenship = !!this.citizenship();
-    if (!hasAge || !hasCitizenship || !this.hasEducationFilled()) {
+    if (!hasAge || !hasCitizenship || (!this.hasEducationFilled() && !this.hasAnyDossierWaiver())) {
       return false;
     }
 
@@ -464,9 +492,41 @@ export class ReorientationComponent {
   selectedDossierJobId1 = this.sharedState.selectedDossierJobId1;
   selectedDossierJobId2 = this.sharedState.selectedDossierJobId2;
   selectedDossierJobId3 = this.sharedState.selectedDossierJobId3;
+  private prevDossierJobIds: [string, string, string] = [
+    this.sharedState.selectedDossierJobId1(),
+    this.sharedState.selectedDossierJobId2(),
+    this.sharedState.selectedDossierJobId3(),
+  ];
+  dossierJobWaiver1 = signal<boolean>(false);
+  dossierJobWaiver2 = signal<boolean>(false);
+  dossierJobWaiver3 = signal<boolean>(false);
   dropdownOpen1 = signal<boolean>(false);
   dropdownOpen2 = signal<boolean>(false);
   dropdownOpen3 = signal<boolean>(false);
+
+  toggleDossierJobWaiver(index: 1 | 2 | 3) {
+    if (index === 1) this.dossierJobWaiver1.update((v) => !v);
+    else if (index === 2) this.dossierJobWaiver2.update((v) => !v);
+    else if (index === 3) this.dossierJobWaiver3.update((v) => !v);
+  }
+
+  hasEducationWaiverForJob(jobId: string): boolean {
+    if (!jobId || jobId === "00003" || this.isPforApplicant()) return false;
+    return (
+      (this.selectedDossierJobId1() === jobId && this.dossierJobWaiver1()) ||
+      (this.selectedDossierJobId2() === jobId && this.dossierJobWaiver2()) ||
+      (this.selectedDossierJobId3() === jobId && this.dossierJobWaiver3())
+    );
+  }
+
+  hasAnyDossierWaiver = computed<boolean>(() => {
+    if (this.isPforApplicant()) return false;
+    return (
+      (!!this.selectedDossierJobId1() && this.selectedDossierJobId1() !== "00003" && this.dossierJobWaiver1()) ||
+      (!!this.selectedDossierJobId2() && this.selectedDossierJobId2() !== "00003" && this.dossierJobWaiver2()) ||
+      (!!this.selectedDossierJobId3() && this.selectedDossierJobId3() !== "00003" && this.dossierJobWaiver3())
+    );
+  });
 
   testEcePassed = this.sharedState.testEcePassed;
   testEceNotCompleted = this.sharedState.testEceNotCompleted;
@@ -847,6 +907,9 @@ export class ReorientationComponent {
     this.selectedDossierJobId1.set("");
     this.selectedDossierJobId2.set("");
     this.selectedDossierJobId3.set("");
+    this.dossierJobWaiver1.set(false);
+    this.dossierJobWaiver2.set(false);
+    this.dossierJobWaiver3.set(false);
     this.searchDossierQuery1.set("");
     this.searchDossierQuery2.set("");
     this.searchDossierQuery3.set("");

@@ -71,12 +71,11 @@ export function computeReoEligibleJobs(this: any): string[] {
     }
 
     const rawSelected = this.selectedCriteriaIds();
-    if (rawSelected.size === 0) return [];
-
     const hasEducationFilled = Array.from(rawSelected as Set<string>).some(
       (id) => !id.startsWith("exp_") && id !== "etude_anglais" && id !== "etude_hors_canada"
     );
-    if (!hasEducationFilled) return [];
+    const hasAnyWaiver = !!this.hasAnyDossierWaiver?.();
+    if (!hasEducationFilled && !hasAnyWaiver) return [];
 
     // If PR < 3 years, they are not admissible to the Canadian Armed Forces at all.
     if (citizenship === "PR < 3 years") {
@@ -205,7 +204,11 @@ export function computeReoJobsExcludedByAge(this: any): string[] {
     }
 
     const rawSelected = this.selectedCriteriaIds();
-    if (rawSelected.size === 0) return [];
+    const hasEducationFilled = Array.from(rawSelected as Set<string>).some(
+      (id) => !id.startsWith("exp_") && id !== "etude_anglais" && id !== "etude_hors_canada"
+    );
+    const hasAnyWaiver = !!this.hasAnyDossierWaiver?.();
+    if (!hasEducationFilled && !hasAnyWaiver) return [];
 
     if (citizenship === "PR < 3 years") {
       return [];
@@ -254,6 +257,9 @@ export function computeReoJobsExcludedByAge(this: any): string[] {
 }
 
 export function checkReoJobEducationEligibility(this: any, jobId: string): { eligible: boolean; missingFr?: string; missingEn?: string } {
+    if (!this.isPforApplicant() && this.hasEducationWaiverForJob?.(jobId)) {
+      return { eligible: true };
+    }
     if (this.rulesService) {
       return this.rulesService.checkJobEducationEligibility(jobId, this.selectedCriteriaIds());
     }
@@ -712,7 +718,11 @@ export function evaluateReoJobAdmissibility(this: any, jobId: string) {
       (id) => !id.startsWith("exp_") && id !== "etude_anglais" && id !== "etude_hors_canada"
     );
 
-    if (!hasEducationFilled) {
+    const hasEduWaiver = !!this.hasEducationWaiverForJob?.(jobId);
+
+    if (hasEduWaiver) {
+      isEducationAdmissible = true;
+    } else if (!hasEducationFilled) {
       isEducationAdmissible = false;
       educationReason = "Le panneau de scolarité n'a pas encore été rempli.";
       educationReasonEn = "The education panel has not been filled yet.";

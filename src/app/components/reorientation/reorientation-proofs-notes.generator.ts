@@ -659,24 +659,31 @@ export function generateReoNoteRegistry(this: any): string {
       return buildPforToEdoProgramChangeRegistryNote(this, isEn);
     }
 
-    const dossierIds = [
-      this.selectedDossierJobId1(),
-      this.selectedDossierJobId2(),
-      this.selectedDossierJobId3(),
-    ].filter((id: string) => !!id);
+    const dossierSlots = [
+      { id: this.selectedDossierJobId1(), hasWaiver: !this.isPforApplicant() && !!this.dossierJobWaiver1?.() },
+      { id: this.selectedDossierJobId2(), hasWaiver: !this.isPforApplicant() && !!this.dossierJobWaiver2?.() },
+      { id: this.selectedDossierJobId3(), hasWaiver: !this.isPforApplicant() && !!this.dossierJobWaiver3?.() },
+    ].filter((slot) => !!slot.id);
 
     let metierRaison = "";
 
-    if (dossierIds.length === 0) {
+    if (dossierSlots.length === 0) {
       metierRaison = isEn ? "no trade selected on file" : "aucun métier sélectionné au dossier";
     } else {
       const parts: string[] = [];
-      for (const id of dossierIds) {
+      for (const slot of dossierSlots) {
+        const id = slot.id;
         if (id === "00003") {
           parts.push(`00003 : ${isEn ? "No trade" : "Sans métier"}`);
           continue;
         }
         const s = this.evaluateJobAdmissibility(id);
+        const hasWaiver = !this.isPforApplicant() && (slot.hasWaiver || !!this.hasEducationWaiverForJob?.(id));
+        const waiverLabel = hasWaiver
+          ? (this.i18n
+              ? this.i18n.tLang("regNotes.possibleWaiver", isEn ? "en" : "fr")
+              : (isEn ? "Possible waiver" : "Dispense possible"))
+          : "";
         let reasonTxt = "";
         if (s) {
           const reasonsList: string[] = [];
@@ -738,10 +745,18 @@ export function generateReoNoteRegistry(this: any): string {
           }
 
           if (reasonsList.length > 0) {
+            if (waiverLabel) {
+              reasonsList.push(waiverLabel);
+            }
             reasonTxt = reasonsList.join(", ");
           } else {
             reasonTxt = isEn ? "Eligible" : "Admissible";
+            if (waiverLabel) {
+              reasonTxt += `, ${waiverLabel}`;
+            }
           }
+        } else if (waiverLabel) {
+          reasonTxt = waiverLabel;
         }
         parts.push(`(${id} : ${reasonTxt})`);
       }

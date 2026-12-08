@@ -108,6 +108,7 @@ export const REGISTRY_NOTES_FR: TranslationDictionary = {
   'regNotes.closedAtAdmissionPlural': "Les métiers {jobs} sont fermés à l'admission.",
   'regNotes.pforClosedAtAdmissionSingle': "le métier {jobs} est fermé à l'admission",
   'regNotes.pforClosedAtAdmissionPlural': "les métiers {jobs} sont fermés à l'admission",
+  'regNotes.possibleWaiver': 'Dispense possible',
 };
 
 export const REGISTRY_NOTES_EN: TranslationDictionary = {
@@ -218,6 +219,7 @@ export const REGISTRY_NOTES_EN: TranslationDictionary = {
   'regNotes.closedAtAdmissionPlural': 'Trades {jobs} are closed for admission.',
   'regNotes.pforClosedAtAdmissionSingle': 'trade {jobs} is closed for admission',
   'regNotes.pforClosedAtAdmissionPlural': 'trades {jobs} are closed for admission',
+  'regNotes.possibleWaiver': 'Possible waiver',
 };
 
 /**
