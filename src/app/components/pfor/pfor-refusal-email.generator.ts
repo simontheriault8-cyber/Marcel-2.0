@@ -9,6 +9,11 @@ import {
   getPortalInactiveNotice,
   renderMergedTasksBoxFromState,
 } from "../shared/email-blocks.helper";
+import {
+  getQuebecDocsEmailNotice,
+  hasQuebecDocsEmailNotice,
+  isQuebecRecruiterOfflineMode,
+} from "../../helpers/portal-offline-email.helper";
 
 export function getPforCmrMinMissingCriteriaFr(this: any): string[] {
     const selected = this.reorientationCriteria.selectedCriteriaIds();
@@ -107,6 +112,11 @@ export function buildPforCmrRefusalEmail(this: any, isHtml: boolean): string {
       (this.sharedState.includeLinkedEmail() ||
         (this.sharedState.hasReassignedTasks() && this.showResultsPanel())) &&
       hasTasks;
+    const mergedTasksAskForDocs =
+      mergeTasks && (hasQuebecDocsEmailNotice(rawHtml) || hasQuebecDocsEmailNotice(rawTxt));
+    const showQuebecDocs =
+      isQuebecRecruiterOfflineMode(this) &&
+      (!this.cmrMinCriteriaNotMet() || mergedTasksAskForDocs);
     const isEn = this.i18n?.isEn ? this.i18n.isEn() : (this.i18n?.lang?.() === 'en');
 
     const renderHtmlNcmList = (
@@ -224,6 +234,10 @@ export function buildPforCmrRefusalEmail(this: any, isHtml: boolean): string {
           "<p class=\"mt-4 mb-6\">Si vous désirez poursuivre votre démarche vers l’un de ces métiers ou procéder à la fermeture de votre dossier, veuillez nous faire part de votre décision en répondant directement à ce courriel.</p>\n";
       }
 
+      if (showQuebecDocs) {
+        h += getQuebecDocsEmailNotice("fr", true, this.i18n);
+      }
+
       h += '<p class="mb-4">Cordialement,</p>\n';
       h += '<p class="text-sm leading-relaxed text-slate-800">\n';
       h += "  L’équipe de recrutement des Forces armées canadiennes<br>\n";
@@ -300,6 +314,10 @@ export function buildPforCmrRefusalEmail(this: any, isHtml: boolean): string {
       } else {
         hEn +=
           "<p class=\"mt-4 mb-6\">If you wish to proceed with one of these occupations or request the closure of your file, please let us know by replying directly to this email.</p>\n";
+      }
+
+      if (showQuebecDocs) {
+        hEn += getQuebecDocsEmailNotice("en", true, this.i18n);
       }
 
       hEn += '<p class="mb-4">Sincerely,</p>\n';
@@ -384,6 +402,10 @@ export function buildPforCmrRefusalEmail(this: any, isHtml: boolean): string {
           "\nSi vous désirez poursuivre votre démarche vers l’un de ces métiers ou procéder à la fermeture de votre dossier, veuillez nous faire part de votre décision en répondant directement à ce courriel.\n\n";
       }
 
+      if (showQuebecDocs) {
+        t += getQuebecDocsEmailNotice("fr", false, this.i18n);
+      }
+
       t += "Cordialement,\n\n";
       t += "L’équipe de recrutement des Forces armées canadiennes\n";
       t += "Centre de recrutement des Forces canadiennes Québec\n";
@@ -446,6 +468,10 @@ export function buildPforCmrRefusalEmail(this: any, isHtml: boolean): string {
       } else {
         tEn +=
           "\nIf you wish to proceed with one of these occupations or request the closure of your file, please let us know by replying directly to this email.\n\n";
+      }
+
+      if (showQuebecDocs) {
+        tEn += getQuebecDocsEmailNotice("en", false, this.i18n);
       }
 
       tEn += "Sincerely,\n\n";

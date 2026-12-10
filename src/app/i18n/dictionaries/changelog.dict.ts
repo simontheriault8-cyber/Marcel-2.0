@@ -37,6 +37,15 @@ export const CHANGELOG_FR: TranslationDictionary = {
   'changelog.resetFilters': 'Réinitialiser les filtres',
 
   // Changelog Entries (newest first)
+  'changelog.entry.2026_12_10_quebec_compliant_step2_wording.title': 'Précision du libellé temporaire au point 2 du courriel de dossier conforme (AOR Québec)',
+  'changelog.entry.2026_12_10_quebec_compliant_step2_wording.summary': "Dans le texte temporaire du point 2 du courriel de dossier conforme pour l'AOR de Québec, retrait de la mention « Après avoir regardé la vidéo » et ajout de la précision « Vous serez bientôt contacté(e) », en français et en anglais.",
+
+  'changelog.entry.2026_12_10_quebec_compliant_step2_offline.title': 'Adaptation temporaire du point 2 du courriel de dossier conforme (AOR Québec)',
+  'changelog.entry.2026_12_10_quebec_compliant_step2_offline.summary': "En mode portail hors ligne dans l'AOR de Québec (volet Recruteur), remplacement de l'instruction de prise de rendez-vous sur le portail au point 2 du courriel de dossier conforme afin d'indiquer au postulant qu'il sera contacté par un recruteur pour effectuer sa séance d'information obligatoire, en français et en anglais.",
+
+  'changelog.entry.2026_12_10_quebec_docs_regional_emails.title': "Ajout de la note temporaire des adresses courriel régionales pour les demandes de documents (AOR Québec)",
+  'changelog.entry.2026_12_10_quebec_docs_regional_emails.summary': "En mode portail hors ligne dans l'AOR de Québec (volet Recruteur), ajout automatique d'une note temporaire indiquant les adresses courriel régionales (Québec, Montréal, Sherbrooke, Chicoutimi et Rimouski) dans tous les courriels demandant de fournir des documents ou des photos de documents, en français et en anglais.",
+
   'changelog.entry.2026_12_10_des_math_level_fix.title': "Correction de l'équivalence mathématique liée au DES (provinces avec 10e générale)",
   'changelog.entry.2026_12_10_des_math_level_fix.summary': "Correction d'un bogue où le cochage de « DES/12e années complété » accordait automatiquement le préalable de mathématiques appliquées de 10e année, rendant faussement admissibles certains métiers en C.-B./Yukon, Alberta/T.N.-O./Nunavut et Nouveau-Brunswick lorsque seul le cours de mathématiques de 10e générale était coché.",
 
@@ -138,6 +147,15 @@ export const CHANGELOG_EN: TranslationDictionary = {
   'changelog.resetFilters': 'Reset filters',
 
   // Changelog Entries (newest first)
+  'changelog.entry.2026_12_10_quebec_compliant_step2_wording.title': 'Refined temporary wording for item 2 of the compliant file email (Quebec AOR)',
+  'changelog.entry.2026_12_10_quebec_compliant_step2_wording.summary': 'In the temporary item 2 wording of the compliant file email for the Quebec AOR, removed “After viewing the video” and updated the phrasing to “You will soon be contacted”, in both French and English.',
+
+  'changelog.entry.2026_12_10_quebec_compliant_step2_offline.title': 'Temporary update to item 2 of the compliant file email (Quebec AOR)',
+  'changelog.entry.2026_12_10_quebec_compliant_step2_offline.summary': 'While the applicant portal is offline in the Quebec AOR (Recruiter stream), replaced the portal appointment-booking instruction in item 2 of the compliant file email to inform the applicant that they will be contacted by a recruiter to complete their mandatory information session, in both French and English.',
+
+  'changelog.entry.2026_12_10_quebec_docs_regional_emails.title': 'Added temporary regional email addresses notice for document requests (Quebec AOR)',
+  'changelog.entry.2026_12_10_quebec_docs_regional_emails.summary': 'While the applicant portal is offline in the Quebec AOR (Recruiter stream), automatically adds a temporary notice listing the regional email addresses (Quebec, Montreal, Sherbrooke, Chicoutimi, and Rimouski) to every email requesting documents or photos of documents, in both French and English.',
+
   'changelog.entry.2026_12_10_des_math_level_fix.title': 'Fixed High School Diploma math equivalence (provinces starting at Grade 10 General)',
   'changelog.entry.2026_12_10_des_math_level_fix.summary': 'Fixed a bug where checking “High School Diploma / Grade 12 completed” automatically granted the Grade 10 Applied Math prerequisite, causing occupations requiring Applied Math to appear erroneously as eligible in BC/Yukon, Alberta/NWT/Nunavut, and New Brunswick when only Grade 10 General Math was checked.',
 

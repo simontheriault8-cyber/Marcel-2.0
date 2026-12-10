@@ -6,6 +6,30 @@ import { ChangelogEntry } from '../models/changelog.models';
  */
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: '2026_12_10_quebec_compliant_step2_wording',
+    date: '2026-12-10',
+    category: 'changed',
+    scope: 'recruiter',
+    titleKey: 'changelog.entry.2026_12_10_quebec_compliant_step2_wording.title',
+    summaryKey: 'changelog.entry.2026_12_10_quebec_compliant_step2_wording.summary',
+  },
+  {
+    id: '2026_12_10_quebec_compliant_step2_offline',
+    date: '2026-12-10',
+    category: 'changed',
+    scope: 'recruiter',
+    titleKey: 'changelog.entry.2026_12_10_quebec_compliant_step2_offline.title',
+    summaryKey: 'changelog.entry.2026_12_10_quebec_compliant_step2_offline.summary',
+  },
+  {
+    id: '2026_12_10_quebec_docs_regional_emails',
+    date: '2026-12-10',
+    category: 'added',
+    scope: 'recruiter',
+    titleKey: 'changelog.entry.2026_12_10_quebec_docs_regional_emails.title',
+    summaryKey: 'changelog.entry.2026_12_10_quebec_docs_regional_emails.summary',
+  },
+  {
     id: '2026_12_10_des_math_level_fix',
     date: '2026-12-10',
     category: 'fixed',

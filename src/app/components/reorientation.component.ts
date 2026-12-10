@@ -6,6 +6,7 @@ import { SharedStateService } from "../../services/shared-state.service";
 import { MelService, MEL_LIMITATIONS } from "../../services/mel.service";
 import { ReorientationCriteriaService } from "../../services/reorientation-criteria.service";
 import { AdminAuthService } from "../../services/admin-auth.service";
+import { AorService } from "../../services/aor.service";
 import { JOB_URLS } from "../data/job-urls.data";
 
 import { ManualCriterion, JobRule, PROVINCES, MATH_COURSES, MANUAL_CRITERIA, JOB_RULES, CMR_JOB_DOMAINS } from "../data/reorientation-criteria.data";
@@ -47,6 +48,7 @@ export class ReorientationComponent {
   reorientationCriteria = inject(ReorientationCriteriaService);
   rulesService = inject(ReorientationRulesService);
   adminAuth = inject(AdminAuthService);
+  aorService = inject(AorService);
   i18n = inject(TranslationService);
 
   showOptionsDropdown = signal<boolean>(false);

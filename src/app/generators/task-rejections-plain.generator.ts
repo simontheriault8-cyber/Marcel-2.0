@@ -10,6 +10,11 @@ import {
   buildCombinedSections
 } from "./task-rejections-shared.helper";
 import { getPortalInactiveNotice, hasPortalInactiveNotice } from "../components/shared/email-blocks.helper";
+import {
+  doesCategorizedRejectionRequestDocs,
+  getQuebecDocsEmailNotice,
+  isQuebecRecruiterOfflineMode,
+} from "../helpers/portal-offline-email.helper";
 
 export function getRejectionPlainBodyFr(this: any): string {
   const categorized = categorizeStructuredRejections(this);
@@ -97,6 +102,11 @@ export function getRejectionPlainBodyFr(this: any): string {
 
   if (this.forceGeneralReminder()) {
     emailFr += `\n\nVeuillez également vous assurer de compléter les autres tâches manquantes sur votre portail.`;
+  }
+
+  // @temporary-portal-offline
+  if (isQuebecRecruiterOfflineMode(this) && doesCategorizedRejectionRequestDocs(this, categorized)) {
+    emailFr += `\n\n` + getQuebecDocsEmailNotice('fr', false, this.i18n).trimEnd();
   }
 
   emailFr += `\n\nSi vous ne prenez aucune action, votre dossier sera désactivé automatiquement après 30 jours.`;
@@ -190,6 +200,11 @@ export function getRejectionPlainBodyEn(this: any): string {
 
   if (this.forceGeneralReminder()) {
     emailEn += `\n\nPlease also ensure that you complete the other missing tasks on your portal.`;
+  }
+
+  // @temporary-portal-offline
+  if (isQuebecRecruiterOfflineMode(this) && doesCategorizedRejectionRequestDocs(this, categorized)) {
+    emailEn += `\n\n` + getQuebecDocsEmailNotice('en', false, this.i18n).trimEnd();
   }
 
   emailEn += `\n\nIf you take no action, your file will be automatically deactivated after 30 days.`;

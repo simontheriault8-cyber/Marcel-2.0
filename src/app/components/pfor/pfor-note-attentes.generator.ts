@@ -4,6 +4,11 @@ import {
   getPortalInactiveNotice,
   renderMergedTasksBoxFromState,
 } from "../shared/email-blocks.helper";
+import {
+  getQuebecDocsEmailNotice,
+  hasQuebecDocsEmailNotice,
+  isQuebecRecruiterOfflineMode,
+} from "../../helpers/portal-offline-email.helper";
 import { generatePforNotYetEvaluatedNote } from "./pfor-not-yet-evaluated.generator";
 
 export function generatePforNoteRegistry(this: any): string {
@@ -206,6 +211,8 @@ export function buildPforGestionDesAttentesEmail(this: any, isHtml: boolean): st
       this.sharedState.hasReassignedTasks() &&
       (rawHtml.includes("Bonjour,") || rawHtml.includes("<!-- START_TASK_BODY_") || rawTxt.includes("Bonjour,"));
     const mergeTasks = (this.sharedState.includeLinkedEmail() || (this.sharedState.hasReassignedTasks() && this.showResultsPanel())) && hasTasks;
+    const mergedTasksAskForDocs = mergeTasks && (hasQuebecDocsEmailNotice(rawHtml) || hasQuebecDocsEmailNotice(rawTxt));
+    const showQuebecDocs = isQuebecRecruiterOfflineMode(this) && mergedTasksAskForDocs;
 
     const allEligibleJobs = this.eligiblePforJobs().filter(
       (j) => !dossierChoices.includes(j.id),
@@ -296,6 +303,10 @@ export function buildPforGestionDesAttentesEmail(this: any, isHtml: boolean): st
       h +=
         '<p class="mt-4">Nous vous remercions pour votre intérêt envers les Forces armées canadiennes. Veuillez nous faire part de votre décision en répondant directement à ce courriel afin de poursuivre ou de mettre à jour votre dossier.</p>\n';
 
+      if (showQuebecDocs) {
+        h += getQuebecDocsEmailNotice("fr", true, this.i18n);
+      }
+
       h += '<p>' + this.sharedState.getHtmlSignatureFr() + '</p>\n';
       const frHtml = h;
 
@@ -368,6 +379,10 @@ export function buildPforGestionDesAttentesEmail(this: any, isHtml: boolean): st
 
       hEn +=
         '<p class="mt-4">Furthermore, please note that these occupations are available as of today; however, they may no longer be available in the coming days.</p>\n';
+
+      if (showQuebecDocs) {
+        hEn += getQuebecDocsEmailNotice("en", true, this.i18n);
+      }
 
       hEn += '<p>' + this.sharedState.getHtmlSignatureEn() + '</p>\n';
 
@@ -447,6 +462,10 @@ export function buildPforGestionDesAttentesEmail(this: any, isHtml: boolean): st
       t +=
         "Nous vous remercions pour votre intérêt envers les Forces armées canadiennes. Veuillez nous faire part de votre décision en répondant directement à ce courriel afin de poursuivre ou de mettre à jour votre dossier.\n\n";
 
+      if (showQuebecDocs) {
+        t += getQuebecDocsEmailNotice("fr", false, this.i18n);
+      }
+
       t += this.sharedState.getSignatureFr() + "\n";
       const frPlain = t.trim();
 
@@ -512,6 +531,10 @@ export function buildPforGestionDesAttentesEmail(this: any, isHtml: boolean): st
 
       tEn +=
         "Furthermore, please note that these occupations are available as of today; however, they may no longer be available in the coming days.\n\n";
+
+      if (showQuebecDocs) {
+        tEn += getQuebecDocsEmailNotice("en", false, this.i18n);
+      }
 
       tEn += this.sharedState.getSignatureEn() + "\n";
 

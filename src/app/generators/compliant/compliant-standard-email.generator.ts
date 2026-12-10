@@ -7,10 +7,15 @@ import {
 } from "../../data/app-links.data";
 import { AppLang } from "../../i18n";
 import {
+  doesCompliantTasksRequestDocs,
   isPasHqBorden,
   tCompliant,
   wrapBilingualCompliantEmail,
 } from "./compliant-email-shared.helper";
+import {
+  getQuebecDocsEmailNotice,
+  isQuebecRecruiterOfflineMode,
+} from "../../helpers/portal-offline-email.helper";
 
 function buildStandardEmailBlockHtml(
   ctx: any,
@@ -41,16 +46,26 @@ function buildStandardEmailBlockHtml(
   html += `</ul>`;
 
   if (!hideForces101AndPoint2) {
-    const step2Heading = isFr
-      ? `<strong>${tCompliant(ctx, "compliantEmail.std.step2Bold", lang)}</strong>`
-      : `<strong>${tCompliant(ctx, "compliantEmail.std.step2BoldBefore", lang)}<span style="font-weight: bold;">${tCompliant(ctx, "compliantEmail.std.step2BoldHighlight", lang)}</span>${tCompliant(ctx, "compliantEmail.std.step2BoldAfter", lang)}</strong>`;
+    // @temporary-portal-offline
+    if (isQuebecRecruiterOfflineMode(ctx)) {
+      html += `<p><strong>${tCompliant(ctx, "compliantEmail.std.step2OfflineQuebec", lang)}</strong></p>`;
+    } else {
+      const step2Heading = isFr
+        ? `<strong>${tCompliant(ctx, "compliantEmail.std.step2Bold", lang)}</strong>`
+        : `<strong>${tCompliant(ctx, "compliantEmail.std.step2BoldBefore", lang)}<span style="font-weight: bold;">${tCompliant(ctx, "compliantEmail.std.step2BoldHighlight", lang)}</span>${tCompliant(ctx, "compliantEmail.std.step2BoldAfter", lang)}</strong>`;
 
-    html += `<p>${step2Heading} <a href="${PORTAL_CANDIDATE_URL}" target="_blank" ${linkStyle}>${tCompliant(ctx, "compliantEmail.std.step2PortalLink", lang)}</a>&nbsp;<span style="background-color: #00FF00; padding: 0 4px; font-weight: 500;">${tCompliant(ctx, "compliantEmail.std.step2Highlight", lang)}</span></p>`;
+      html += `<p>${step2Heading} <a href="${PORTAL_CANDIDATE_URL}" target="_blank" ${linkStyle}>${tCompliant(ctx, "compliantEmail.std.step2PortalLink", lang)}</a>&nbsp;<span style="background-color: #00FF00; padding: 0 4px; font-weight: 500;">${tCompliant(ctx, "compliantEmail.std.step2Highlight", lang)}</span></p>`;
+    }
     html += `<p>${tCompliant(ctx, "compliantEmail.std.step2ConsultationDesc", lang)}</p>`;
   }
 
   if (nonMandatoryTasksHtml) {
     html += nonMandatoryTasksHtml;
+  }
+
+  // @temporary-portal-offline
+  if (isQuebecRecruiterOfflineMode(ctx) && doesCompliantTasksRequestDocs(ctx)) {
+    html += getQuebecDocsEmailNotice(lang, true, ctx.i18n);
   }
 
   html += `<p>${tCompliant(ctx, "compliantEmail.std.closing30Days", lang)}</p>`;
@@ -85,15 +100,25 @@ function buildStandardEmailBlockPlain(
   plain += `•\t${tCompliant(ctx, "compliantEmail.std.step1BasicTrainingPrefix", lang)}${tCompliant(ctx, "compliantEmail.std.step1BasicTrainingLink", lang)}${tCompliant(ctx, "compliantEmail.std.step1BasicTrainingSuffix", lang)} (${getBasicTrainingUrl(!isFr)})\n\n`;
 
   if (!hideForces101AndPoint2) {
-    const step2Lead = isFr
-      ? tCompliant(ctx, "compliantEmail.std.step2Bold", lang)
-      : tCompliant(ctx, "compliantEmail.std.step2BoldPlain", lang);
-    plain += `${step2Lead} ${tCompliant(ctx, "compliantEmail.std.step2PortalLink", lang)} (${PORTAL_CANDIDATE_URL}) ${tCompliant(ctx, "compliantEmail.std.step2Highlight", lang)}\n\n`;
+    // @temporary-portal-offline
+    if (isQuebecRecruiterOfflineMode(ctx)) {
+      plain += `${tCompliant(ctx, "compliantEmail.std.step2OfflineQuebec", lang)}\n\n`;
+    } else {
+      const step2Lead = isFr
+        ? tCompliant(ctx, "compliantEmail.std.step2Bold", lang)
+        : tCompliant(ctx, "compliantEmail.std.step2BoldPlain", lang);
+      plain += `${step2Lead} ${tCompliant(ctx, "compliantEmail.std.step2PortalLink", lang)} (${PORTAL_CANDIDATE_URL}) ${tCompliant(ctx, "compliantEmail.std.step2Highlight", lang)}\n\n`;
+    }
     plain += `${tCompliant(ctx, "compliantEmail.std.step2ConsultationDesc", lang)}\n\n`;
   }
 
   if (nonMandatoryTasksPlain) {
     plain += `${nonMandatoryTasksPlain}\n\n`;
+  }
+
+  // @temporary-portal-offline
+  if (isQuebecRecruiterOfflineMode(ctx) && doesCompliantTasksRequestDocs(ctx)) {
+    plain += getQuebecDocsEmailNotice(lang, false, ctx.i18n);
   }
 
   plain += `${tCompliant(ctx, "compliantEmail.std.closing30Days", lang)}\n\n`;

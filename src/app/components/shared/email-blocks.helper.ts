@@ -1,51 +1,18 @@
 import { AppLang, TranslationService } from "../../i18n";
+import {
+  getPortalInactiveNotice,
+  getQuebecDocsEmailNotice,
+  hasPortalInactiveNotice,
+  stripPortalInactiveNotice,
+  stripQuebecDocsEmailNotice,
+} from "../../helpers/portal-offline-email.helper";
 
-const PORTAL_NOTICE_FR =
-  "Le portail du postulant est actuellement inactif et inaccessible, donc, si vous avez des tâches à compléter qui requièrent que vous fournissiez un document quelconque, veuillez les fournir en pièce jointe dans un courriel en réponse à ce présent courriel. Si vos tâches à compléter requièrent de remplir un formulaire sur le portail du postulant, alors nous sommes désolés du délai occasionné, mais vous devrez attendre la réouverture du portail pour pouvoir compléter ces tâches.";
-const PORTAL_NOTICE_EN =
-  "The applicant portal is currently inactive and inaccessible; therefore, if you have pending tasks that require you to provide any documents, please attach them in a reply email to this message. If your tasks require filling out a form on the applicant portal, we apologize for the delay, but you will need to wait until the portal reopens to complete those tasks.";
-
-export function hasPortalInactiveNotice(content: string): boolean {
-  if (!content) return false;
-  return (
-    content.includes("Le portail du postulant est actuellement inactif et inaccessible") ||
-    content.includes("The applicant portal is currently inactive and inaccessible")
-  );
-}
-
-export function stripPortalInactiveNotice(content: string, isHtml: boolean): string {
-  if (!content) return "";
-  if (isHtml) {
-    return content
-      .replace(
-        /<p[^>]*>[\s\S]*?(?:Le portail du postulant est actuellement inactif et inaccessible|The applicant portal is currently inactive and inaccessible)[\s\S]*?<\/p>\s*/gi,
-        "",
-      )
-      .trim();
-  }
-  return content
-    .replace(
-      /(?:Le portail du postulant est actuellement inactif et inaccessible[^\n]*\n*|The applicant portal is currently inactive and inaccessible[^\n]*\n*)/gi,
-      "",
-    )
-    .trim();
-}
-
-export function getPortalInactiveNotice(
-  lang: "fr" | "en",
-  isHtml: boolean,
-  i18n?: TranslationService,
-): string {
-  const fallback = lang === "fr" ? PORTAL_NOTICE_FR : PORTAL_NOTICE_EN;
-  const text = i18n?.tLang
-    ? i18n.tLang("emailHeader.portalInactiveNotice", lang) || fallback
-    : fallback;
-
-  if (isHtml) {
-    return `<p style="font-weight: bold; background-color: #fdba74; mso-highlight: #fdba74; color: #000000; padding: 10px 12px; margin-bottom: 16px; border-left: 4px solid #ea580c; border-radius: 4px;"><strong>${text}</strong></p>\n`;
-  }
-  return `${text}\n\n`;
-}
+// @temporary-portal-offline
+export {
+  getPortalInactiveNotice,
+  hasPortalInactiveNotice,
+  stripPortalInactiveNotice,
+};
 
 export function wrapBilingualEmail(
   frBlock: string,
@@ -320,6 +287,7 @@ export function extractMergedTasksBody(
 
   if (extracted) {
     extracted = stripPortalInactiveNotice(extracted, isHtml);
+    extracted = stripQuebecDocsEmailNotice(extracted, isHtml);
   }
 
   return extracted;
@@ -475,6 +443,7 @@ export function renderConclusionAndFooter(
     lang: AppLang;
     extraPlainNewlineAfterTasks?: boolean;
     hasHighlyCompetitiveJobs?: boolean;
+    showQuebecDocsNotice?: boolean;
   },
 ): string {
   const { mergeTasks, isPRAdmissible, portalUrl, isHtml, lang } = opts;
@@ -506,6 +475,9 @@ export function renderConclusionAndFooter(
       }
       h += `<p class="mt-4">${i18n.tLang("reoEmail.conclusion.thanks", lang)}</p>\n`;
     }
+    if (opts.showQuebecDocsNotice) {
+      h += getQuebecDocsEmailNotice(lang, true, i18n);
+    }
     h += `<p class="mt-4 text-sm text-slate-600">${i18n.tLang("reoEmail.warning30Days", lang)}</p>\n`;
     h += `<p>${sig}</p>\n`;
     return h;
@@ -531,6 +503,9 @@ export function renderConclusionAndFooter(
     if (opts.extraPlainNewlineAfterTasks) {
       t += "\n";
     }
+  }
+  if (opts.showQuebecDocsNotice) {
+    t += "\n" + getQuebecDocsEmailNotice(lang, false, i18n).trimEnd() + "\n";
   }
   t += `\n${i18n.tLang("reoEmail.warning30Days", lang)}\n\n`;
   t += `${sig}\n`;

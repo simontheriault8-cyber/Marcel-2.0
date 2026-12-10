@@ -20,6 +20,8 @@ export const EMAILS_COMPLIANT_FR: TranslationDictionary = {
   'compliantEmail.std.step1BasicTrainingLink': 'Instruction de base',
   'compliantEmail.std.step1BasicTrainingSuffix': ' du site Forces.ca',
   'compliantEmail.std.step2Bold': '2-Après avoir regardé la vidéo, Prendre rendez-vous pour une consultation via le calendrier de votre portail.',
+  // @temporary-portal-offline
+  'compliantEmail.std.step2OfflineQuebec': '2-Vous serez bientôt contacté(e) par un recruteur afin d’effectuer votre séance d’information obligatoire.',
   'compliantEmail.std.step2PortalLink': "Lien vers le Portail d'enrôlement des Forces armées canadiennes",
   'compliantEmail.std.step2Highlight': 'De nouvelles plages horaires ouvriront d’ici 14 jours sur votre portail.',
   'compliantEmail.std.step2ConsultationDesc': 'Cette consultation auprès d’un recruteur sera nécessaire afin de valider votre connaissance des professions militaires qui vous intéressent, de la nature du cours de qualification militaire de base (QMB) et des exigences que comporte un engagement au sein de la force régulière des Forces armées canadiennes. Cette consultation n’est pas une entrevue officielle. Lorsque votre dossier sera distribué à un gestionnaire de dossier, celui-ci vous attribuera une tâche pour prendre un rendez-vous avec un conseiller en carrière militaire et c’est avec ce conseiller que vous ferez votre entrevue officielle pour un emploie dans les forces armées canadienne.',
@@ -101,6 +103,8 @@ export const EMAILS_COMPLIANT_EN: TranslationDictionary = {
   'compliantEmail.std.step2BoldHighlight': 'Schedule an appointment',
   'compliantEmail.std.step2BoldAfter': ' for a consultation through your portal calendar.',
   'compliantEmail.std.step2BoldPlain': '2-After viewing the video, Schedule an appointment for a consultation through your portal calendar.',
+  // @temporary-portal-offline
+  'compliantEmail.std.step2OfflineQuebec': '2-You will soon be contacted by a recruiter to complete your mandatory information session.',
   'compliantEmail.std.step2PortalLink': 'Canadian Armed Forces enrolment Portal link',
   'compliantEmail.std.step2Highlight': 'New time slots will open on your portal within 14 days.',
   'compliantEmail.std.step2ConsultationDesc': 'This consultation with a recruiter will be required to validate your understanding of the military occupations that interest you, the nature of the Basic Military Qualification (BMQ), and the requirements associated with enrolling in the Regular Force of the Canadian Armed Forces. This consultation is not an official interview. Once your file has been assigned to a file administrator, you will be given a task to schedule an appointment with a Military Career Counsellor. It is with this counsellor that you will complete your official interview for employment with the Canadian Armed Forces.',

@@ -7,6 +7,10 @@ import {
   renderPilotNotice,
 } from "../shared/email-blocks.helper";
 import {
+  hasQuebecDocsEmailNotice,
+  isQuebecRecruiterOfflineMode,
+} from "../../helpers/portal-offline-email.helper";
+import {
   PforJobListsData,
   renderPforNcmJobsList,
   renderPforOfficerJobsList,
@@ -258,6 +262,8 @@ export function buildPforEmailSection(
   const cmrAdmitted = isFr ? sec.cmrAdmittedFr : sec.cmrAdmittedEn;
   const { isCandidateTooOld, isPforCmr, mergeTasks, hasNoJobCode } = sec;
 
+  let mergedTasksAskForDocs = false;
+
   let out = isHtml
     ? `<p class="mt-4">${i18n.tLang("reoEmail.greeting", lang)}</p>\n`
     : `${i18n.tLang("reoEmail.greeting", lang)}\n\n`;
@@ -299,6 +305,7 @@ export function buildPforEmailSection(
       : isHtml
         ? ctx.sharedState.taskEmailHtmlEn() || ctx.sharedState.taskEmailHtmlFr()
         : ctx.sharedState.taskEmailEn() || ctx.sharedState.taskEmailFr();
+    mergedTasksAskForDocs = hasQuebecDocsEmailNotice(rawTaskSource);
     const taskBody = extractMergedTasksBody(rawTaskSource, lang, isHtml, false);
     out += renderMergedTasksContainer(taskBody, lang, isHtml, i18n, "dashes");
   } else if (hasNoJobCode) {
@@ -334,6 +341,9 @@ export function buildPforEmailSection(
     portalUrl: PORTAL_CANDIDATE_URL,
     isHtml,
     lang,
+    showQuebecDocsNotice:
+      isQuebecRecruiterOfflineMode(ctx) &&
+      (mergedTasksAskForDocs || sec.isPRAdmissible),
   });
 
   return isHtml ? out : out.trim();

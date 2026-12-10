@@ -24,6 +24,28 @@ export function hasDisplayedReoHighlyCompetitiveJobs(
   return displayedJobs.some((jId) => ctx.jobService.isJobHighlyCompetitive(jId));
 }
 
+// @temporary-portal-offline
+export function hasDisplayedReoMissingProofs(
+  ctx: any,
+  ncmJobs: string[],
+  offJobs: string[],
+): boolean {
+  const isPfor = ctx.isPforApplicant();
+  if (isPfor) return false;
+  const ignoreSip = ctx.ignoreSip();
+  const isJobClosed = (j: string) =>
+    ctx.jobService.isJobClosed(j, ctx.currentSipPhase());
+
+  const displayedJobs = ignoreSip
+    ? [...ncmJobs, ...offJobs]
+    : [...ncmJobs.filter((j) => !isJobClosed(j)), ...offJobs.filter((j) => !isJobClosed(j))];
+
+  return displayedJobs.some((jId) => {
+    const missing = ctx.getMissingProofs(jId);
+    return (missing?.fr?.length ?? 0) > 0 || (missing?.en?.length ?? 0) > 0;
+  });
+}
+
 export function renderReoEligibleJobsList(
   ctx: any,
   ncmJobs: string[],

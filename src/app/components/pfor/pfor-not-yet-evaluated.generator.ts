@@ -4,6 +4,11 @@ import {
   getPortalInactiveNotice,
   renderMergedTasksBoxFromState,
 } from "../shared/email-blocks.helper";
+import {
+  getQuebecDocsEmailNotice,
+  hasQuebecDocsEmailNotice,
+  isQuebecRecruiterOfflineMode,
+} from "../../helpers/portal-offline-email.helper";
 
 /**
  * Returns trades from the applicant's current dossier choices that are offered under PFOR
@@ -125,6 +130,9 @@ export function buildPforNotYetEvaluatedEmail(this: any, isHtml: boolean): strin
     (this.sharedState.includeLinkedEmail() ||
       (this.sharedState.hasReassignedTasks() && this.showResultsPanel())) &&
     hasTasks;
+  const mergedTasksAskForDocs =
+    mergeTasks && (hasQuebecDocsEmailNotice(rawHtml) || hasQuebecDocsEmailNotice(rawTxt));
+  const showQuebecDocs = isQuebecRecruiterOfflineMode(this) && mergedTasksAskForDocs;
 
   // Helper for bullet list items
   const formatBulletItem = (id: string, isFrench: boolean): string => {
@@ -201,6 +209,7 @@ export function buildPforNotYetEvaluatedEmail(this: any, isHtml: boolean): strin
       '<p class="mt-4">Sachez également que les métiers que vous avez sélectionnés sont extrêmement populaires et qu’il se pourrait que, même l’an prochain, l’admission demeure très compétitive.</p>\n' +
       '<p class="mt-4">Si vous avez des questions ou souhaitez nous faire part de votre décision, vous pouvez répondre directement à ce courriel.</p>\n' +
       '<p class="mt-4">Merci de votre intérêt envers les Forces armées canadiennes.<br/>Bonne journée,</p>\n' +
+      (showQuebecDocs ? getQuebecDocsEmailNotice("fr", true, this.i18n) : '') +
       '<p class="mt-4">' + this.sharedState.getHtmlSignatureFr() + '</p>\n';
 
     const enHtml =
@@ -220,6 +229,7 @@ export function buildPforNotYetEvaluatedEmail(this: any, isHtml: boolean): strin
       '<p class="mt-4">Please also be aware that the occupations you have selected are extremely popular, and admission may remain highly competitive even next year.</p>\n' +
       '<p class="mt-4">If you have any questions or wish to share your decision with us, you can reply directly to this email.</p>\n' +
       '<p class="mt-4">Thank you for your interest in the Canadian Armed Forces.<br/>Have a great day,</p>\n' +
+      (showQuebecDocs ? getQuebecDocsEmailNotice("en", true, this.i18n) : '') +
       '<p class="mt-4">' + this.sharedState.getHtmlSignatureEn() + '</p>\n';
 
     const divider = '<p class="my-6 border-t border-slate-300" style="margin-top: 24px; margin-bottom: 24px; border-top: 1px solid #cbd5e1;"></p>\n';
@@ -260,6 +270,7 @@ export function buildPforNotYetEvaluatedEmail(this: any, isHtml: boolean): strin
       "Si vous avez des questions ou souhaitez nous faire part de votre décision, vous pouvez répondre directement à ce courriel.\n\n" +
       "Merci de votre intérêt envers les Forces armées canadiennes.\n" +
       "Bonne journée,\n\n" +
+      (showQuebecDocs ? getQuebecDocsEmailNotice("fr", false, this.i18n) : "") +
       this.sharedState.getSignatureFr();
 
     const enPlain =
@@ -280,6 +291,7 @@ export function buildPforNotYetEvaluatedEmail(this: any, isHtml: boolean): strin
       "If you have any questions or wish to share your decision with us, you can reply directly to this email.\n\n" +
       "Thank you for your interest in the Canadian Armed Forces.\n" +
       "Have a great day,\n\n" +
+      (showQuebecDocs ? getQuebecDocsEmailNotice("en", false, this.i18n) : "") +
       this.sharedState.getSignatureEn();
 
     const divider = "\n\n______________________________________________________________________________\n\n";

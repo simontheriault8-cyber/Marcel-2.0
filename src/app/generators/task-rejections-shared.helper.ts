@@ -173,9 +173,10 @@ export function resolveStandaloneCombinedEmail(
     scenario.id === "inadmissibilite_pfor_trop_jeune" ||
     (!context.isMedicalEvaluationActive() && !context.offreNormaleChecked() && !context.offreEtudesSubventionneesChecked() && !context.hasSelectedRejections())
   )) {
+    const isRecruiter = !context.selectedRole || context.selectedRole() === "recruiter";
     return isPlain
-      ? context.sharedState.getCustomizedScenarioText(scenario.bodyText)
-      : context.sharedState.getCustomizedScenarioHtml(scenario.bodyHtml);
+      ? context.sharedState.getCustomizedScenarioText(scenario.bodyText, undefined, scenario.id, isRecruiter)
+      : context.sharedState.getCustomizedScenarioHtml(scenario.bodyHtml, undefined, scenario.id, isRecruiter);
   }
 
   const hasMed = context.isMedicalEvaluationActive();

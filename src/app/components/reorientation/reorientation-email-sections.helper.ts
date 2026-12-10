@@ -8,8 +8,13 @@ import {
 } from "../shared/email-blocks.helper";
 import {
   hasDisplayedReoHighlyCompetitiveJobs,
+  hasDisplayedReoMissingProofs,
   renderReoEligibleJobsList,
 } from "./reorientation-email-lists.helper";
+import {
+  hasQuebecDocsEmailNotice,
+  isQuebecRecruiterOfflineMode,
+} from "../../helpers/portal-offline-email.helper";
 
 import { buildPforToEdoProgramChangeEmailSection } from "./reorientation-pfor-to-edo.helper";
 
@@ -305,6 +310,8 @@ export function buildReoEmailSection(
   const cmrAdmitted = isFr ? sec.cmrAdmittedFr : sec.cmrAdmittedEn;
   const { isCandidateTooOld, isPforCmr, isPforCivil, mergeTasks, hasNoJobCode } = sec;
 
+  let mergedTasksAskForDocs = false;
+
   let out = isHtml
     ? `<p class="mt-4">${i18n.tLang("reoEmail.greeting", lang)}</p>\n`
     : `${i18n.tLang("reoEmail.greeting", lang)}\n\n`;
@@ -350,6 +357,7 @@ export function buildReoEmailSection(
     const rawTasksSource = isHtml
       ? ctx.sharedState.taskEmailHtmlFr()
       : ctx.sharedState.taskEmailFr();
+    mergedTasksAskForDocs = hasQuebecDocsEmailNotice(rawTasksSource);
     const taskBody = extractMergedTasksBody(rawTasksSource, lang, isHtml, true);
     out += renderMergedTasksContainer(taskBody, lang, isHtml, i18n, "equals");
   } else if (hasNoJobCode) {
@@ -413,6 +421,11 @@ export function buildReoEmailSection(
     lang,
     extraPlainNewlineAfterTasks: true,
     hasHighlyCompetitiveJobs: hasDisplayedReoHighlyCompetitiveJobs(ctx, sec.listNCM, sec.listOFF),
+    showQuebecDocsNotice:
+      isQuebecRecruiterOfflineMode(ctx) &&
+      (mergedTasksAskForDocs ||
+        sec.isPRAdmissible ||
+        hasDisplayedReoMissingProofs(ctx, sec.listNCM, sec.listOFF)),
   });
 
   return isHtml ? out : out.trim();

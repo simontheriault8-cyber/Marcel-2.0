@@ -12,10 +12,15 @@ import {
 } from "../../data/app-links.data";
 import { AppLang } from "../../i18n";
 import {
+  doesCompliantTasksRequestDocs,
   isPasHqBorden,
   tCompliant,
   wrapBilingualCompliantEmail,
 } from "./compliant-email-shared.helper";
+import {
+  getQuebecDocsEmailNotice,
+  isQuebecRecruiterOfflineMode,
+} from "../../helpers/portal-offline-email.helper";
 
 export function getPforCaf101HighDemandWarningHtml(this: any, lang: "fr" | "en"): string {
   const dossierJobs = this.getDossierJobObjects().filter(
@@ -105,6 +110,11 @@ function buildPforEmailBlockHtml(
 
   html += ctx.getPforCaf101HighDemandWarningHtml(lang);
 
+  // @temporary-portal-offline
+  if (isQuebecRecruiterOfflineMode(ctx) && doesCompliantTasksRequestDocs(ctx)) {
+    html += getQuebecDocsEmailNotice(lang, true, ctx.i18n);
+  }
+
   html += `<p>${tCompliant(ctx, "compliantEmail.pfor.closing30Days", lang)}</p>`;
   html += `<p>${isFr ? ctx.getHtmlSignatureFr() : ctx.getHtmlSignatureEn()}</p>`;
 
@@ -154,6 +164,11 @@ function buildPforEmailBlockPlain(
   }
 
   plain += ctx.getPforCaf101HighDemandWarningPlain(lang);
+
+  // @temporary-portal-offline
+  if (isQuebecRecruiterOfflineMode(ctx) && doesCompliantTasksRequestDocs(ctx)) {
+    plain += getQuebecDocsEmailNotice(lang, false, ctx.i18n);
+  }
 
   plain += `${tCompliant(ctx, "compliantEmail.pfor.closing30Days", lang)}\n\n`;
   plain += isFr ? ctx.getSignatureFr() : ctx.getSignatureEn();

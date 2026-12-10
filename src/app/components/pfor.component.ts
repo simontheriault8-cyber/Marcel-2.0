@@ -6,6 +6,7 @@ import { JobDatabaseService } from "../../services/job-database.service";
 import { SharedStateService } from "../../services/shared-state.service";
 import { MelService, MEL_LIMITATIONS } from "../../services/mel.service";
 import { ReorientationCriteriaService } from "../../services/reorientation-criteria.service";
+import { AorService } from "../../services/aor.service";
 import { ScolariteExperienceComponent } from "./scolarite-experience.component";
 import { JobEntry } from "../../services/jobs-data";
 import { JOB_URLS } from "../data/job-urls.data";
@@ -33,6 +34,7 @@ export class PforComponent {
   melService = inject(MelService);
   sanitizer = inject(DomSanitizer);
   reorientationCriteria = inject(ReorientationCriteriaService);
+  aorService = inject(AorService);
   i18n = inject(TranslationService);
 
   constructor() {

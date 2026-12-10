@@ -6,8 +6,17 @@ export const EMAILS_SUBJECTS_HEADERS_FR: TranslationDictionary = {
   'emailHeader.noticeFollow': 'English message will follow.',
   'emailHeader.noticeFollowHtml': '<p><span style="background-color: yellow;">English message will follow.</span></p>',
   'emailHeader.noticeFollowPlain': 'English message will follow.\n\n',
+  // @temporary-portal-offline
   'emailHeader.portalInactiveNotice':
     'Le portail du postulant est actuellement inactif et inaccessible, donc, si vous avez des tâches à compléter qui requièrent que vous fournissiez un document quelconque, veuillez les fournir en pièce jointe dans un courriel en réponse à ce présent courriel. Si vos tâches à compléter requièrent de remplir un formulaire sur le portail du postulant, alors nous sommes désolés du délai occasionné, mais vous devrez attendre la réouverture du portail pour pouvoir compléter ces tâches.',
+  // @temporary-portal-offline
+  'emailHeader.quebecDocsRegionalIntro':
+    'Nous vous invitons à faire parvenir tous les documents par courriel à l’adresse correspondant à votre région. Afin de faciliter le traitement de votre dossier, veuillez utiliser une seule adresse courriel pour l’ensemble de vos communications.',
+  'emailHeader.quebecDocsRegion.quebec': 'Région de Québec',
+  'emailHeader.quebecDocsRegion.montreal': 'Région de Montréal',
+  'emailHeader.quebecDocsRegion.sherbrooke': 'Région de Sherbrooke',
+  'emailHeader.quebecDocsRegion.chicoutimi': 'Région de Chicoutimi',
+  'emailHeader.quebecDocsRegion.rimouski': 'Région de Rimouski',
   'emailHeader.greeting': 'Bonjour,',
   'emailHeader.closing': 'Cordialement,',
   'emailHeader.teamSignature': 'L’équipe de recrutement des Forces armées canadiennes\nCentre de recrutement des Forces armées canadiennes\nCommandement du personnel militaire / Forces armées canadiennes',
@@ -85,8 +94,17 @@ export const EMAILS_SUBJECTS_HEADERS_EN: TranslationDictionary = {
   'emailHeader.noticeFollow': 'Un message en français suivra.',
   'emailHeader.noticeFollowHtml': '<p><span style="background-color: yellow;">Un message en français suivra.</span></p>',
   'emailHeader.noticeFollowPlain': 'Un message en français suivra.\n\n',
+  // @temporary-portal-offline
   'emailHeader.portalInactiveNotice':
     'The applicant portal is currently inactive and inaccessible; therefore, if you have pending tasks that require you to provide any documents, please attach them in a reply email to this message. If your tasks require filling out a form on the applicant portal, we apologize for the delay, but you will need to wait until the portal reopens to complete those tasks.',
+  // @temporary-portal-offline
+  'emailHeader.quebecDocsRegionalIntro':
+    'We invite you to send all documents by email to the address corresponding to your region. To facilitate the processing of your file, please use a single email address for all your communications.',
+  'emailHeader.quebecDocsRegion.quebec': 'Quebec Region',
+  'emailHeader.quebecDocsRegion.montreal': 'Montreal Region',
+  'emailHeader.quebecDocsRegion.sherbrooke': 'Sherbrooke Region',
+  'emailHeader.quebecDocsRegion.chicoutimi': 'Chicoutimi Region',
+  'emailHeader.quebecDocsRegion.rimouski': 'Rimouski Region',
   'emailHeader.greeting': 'Hello,',
   'emailHeader.closing': 'Sincerely,',
   'emailHeader.teamSignature': 'The Canadian Armed Forces Recruiting Team\nCanadian Armed Forces Recruiting Centre\nMilitary Personnel Command / Canadian Armed Forces',

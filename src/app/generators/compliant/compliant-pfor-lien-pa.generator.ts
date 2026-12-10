@@ -8,6 +8,10 @@ import {
   tCompliant,
   wrapBilingualCompliantEmail,
 } from "./compliant-email-shared.helper";
+import {
+  getQuebecDocsEmailNotice,
+  isQuebecRecruiterOfflineMode,
+} from "../../helpers/portal-offline-email.helper";
 
 function buildPforLienPaBlockHtml(ctx: any, lang: AppLang): string {
   const isFr = lang === "fr";
@@ -26,6 +30,10 @@ function buildPforLienPaBlockHtml(ctx: any, lang: AppLang): string {
   html += `<p><strong>${tCompliant(ctx, "compliantEmail.lienPa.foreignNotice", lang)}</strong></p>`;
   html += `<p>${tCompliant(ctx, "compliantEmail.lienPa.p3", lang)}</p>`;
   html += `<p>${tCompliant(ctx, "compliantEmail.lienPa.p4", lang)}</p>`;
+  // @temporary-portal-offline
+  if (isQuebecRecruiterOfflineMode(ctx)) {
+    html += getQuebecDocsEmailNotice(lang, true, ctx.i18n);
+  }
   html += `<p>${tCompliant(ctx, "compliantEmail.lienPa.questionsPrefix", lang)}<a href="mailto:PFOR_CRFC_Quebec@Forces.gc.ca" style="color: #4f46e5; text-decoration: underline;">PFOR_CRFC_Quebec@Forces.gc.ca</a>${tCompliant(ctx, "compliantEmail.lienPa.questionsSuffix", lang)}</p>`;
   html += `<p>${tCompliant(ctx, "compliantEmail.lienPa.closingThanks", lang)}</p>`;
   html += `<p>${isFr ? ctx.getHtmlSignatureFr() : ctx.getHtmlSignatureEn()}</p>`;
@@ -52,6 +60,10 @@ function buildPforLienPaBlockPlain(ctx: any, lang: AppLang): string {
   plain += `${tCompliant(ctx, "compliantEmail.lienPa.foreignNotice", lang)}\n\n`;
   plain += `${tCompliant(ctx, "compliantEmail.lienPa.p3", lang)}\n\n`;
   plain += `${tCompliant(ctx, "compliantEmail.lienPa.p4", lang)}\n\n`;
+  // @temporary-portal-offline
+  if (isQuebecRecruiterOfflineMode(ctx)) {
+    plain += getQuebecDocsEmailNotice(lang, false, ctx.i18n);
+  }
   plain += `${tCompliant(ctx, "compliantEmail.lienPa.questionsPrefix", lang)}PFOR_CRFC_Quebec@Forces.gc.ca${tCompliant(ctx, "compliantEmail.lienPa.questionsSuffix", lang)}\n\n`;
   plain += `${tCompliant(ctx, "compliantEmail.lienPa.closingThanks", lang)}\n\n`;
   plain += isFr ? ctx.getSignatureFr() : ctx.getSignatureEn();

@@ -6,6 +6,11 @@ import {
   renderHighlyCompetitiveNote,
   renderMergedTasksContainer,
 } from "../shared/email-blocks.helper";
+import {
+  getQuebecDocsEmailNotice,
+  hasQuebecDocsEmailNotice,
+  isQuebecRecruiterOfflineMode,
+} from "../../helpers/portal-offline-email.helper";
 import { ReoEmailSectionContext } from "./reorientation-email-sections.helper";
 
 export function isReoPforToEdoProgramChangeOnly(ctx: any): boolean {
@@ -86,6 +91,8 @@ export function buildPforToEdoProgramChangeEmailSection(
       ? ctx.sharedState.getHtmlSignatureEn()
       : ctx.sharedState.getSignatureEn();
 
+  let mergedTasksAskForDocs = false;
+
   let out = isHtml
     ? `<p class="mt-4">${i18n.tLang("reoEmail.greeting", lang)}</p>\n`
     : `${i18n.tLang("reoEmail.greeting", lang)}\n\n`;
@@ -101,6 +108,7 @@ export function buildPforToEdoProgramChangeEmailSection(
     const rawTasksSource = isHtml
       ? ctx.sharedState.taskEmailHtmlFr()
       : ctx.sharedState.taskEmailFr();
+    mergedTasksAskForDocs = hasQuebecDocsEmailNotice(rawTasksSource);
     const taskBody = extractMergedTasksBody(rawTasksSource, lang, isHtml, true);
     out += renderMergedTasksContainer(
       taskBody,
@@ -169,6 +177,9 @@ export function buildPforToEdoProgramChangeEmailSection(
   }
 
   const requiresPortalAction = mergeTasks || isPRAdmissible || hasMissingProofs;
+  const showQuebecDocs =
+    isQuebecRecruiterOfflineMode(ctx) &&
+    (mergedTasksAskForDocs || isPRAdmissible || hasMissingProofs);
 
   if (isHtml) {
     if (mergeTasks) {
@@ -191,6 +202,9 @@ export function buildPforToEdoProgramChangeEmailSection(
       out += `<p class="mt-4">${i18n.tLang(closingKey, lang)}</p>\n`;
     }
 
+    if (showQuebecDocs) {
+      out += getQuebecDocsEmailNotice(lang, true, i18n);
+    }
     if (requiresPortalAction) {
       out += `<p class="mt-4 text-sm text-slate-600">${i18n.tLang("reoEmail.warning30Days", lang)}</p>\n`;
     }
@@ -216,6 +230,9 @@ export function buildPforToEdoProgramChangeEmailSection(
     out += `${i18n.tLang(closingKey, lang)}\n\n`;
   }
 
+  if (showQuebecDocs) {
+    out += getQuebecDocsEmailNotice(lang, false, i18n);
+  }
   if (requiresPortalAction) {
     out += `${i18n.tLang("reoEmail.warning30Days", lang)}\n\n`;
   }

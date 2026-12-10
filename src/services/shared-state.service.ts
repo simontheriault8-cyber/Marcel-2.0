@@ -2,7 +2,14 @@ import { Injectable, signal, computed, inject, effect } from "@angular/core";
 import { TranslationService } from "../app/i18n";
 import { JOBS_DICTIONARY } from "../app/i18n/dictionaries/jobs.dict";
 import { getForcesHelpCentreUrl } from "../app/data/app-links.data";
-import { getPortalInactiveNotice, hasPortalInactiveNotice } from "../app/components/shared/email-blocks.helper";
+import { AorService } from "./aor.service";
+import { PORTAL_OFFLINE_MODE } from "../app/data/portal-status.config";
+import {
+  DOC_REQUEST_SCENARIO_IDS,
+  getPortalInactiveNotice,
+  getQuebecDocsEmailNotice,
+  hasPortalInactiveNotice,
+} from "../app/helpers/portal-offline-email.helper";
 
 export const DEFAULT_SIG_FR = `Cordialement,
 
@@ -96,6 +103,7 @@ export class SharedStateService {
   testCspn00184Passed = signal<boolean>(false);
 
   private readonly i18n = inject(TranslationService);
+  private readonly aorService = inject(AorService);
 
   constructor() {
     effect(() => {
@@ -290,8 +298,28 @@ export class SharedStateService {
     }
   }
 
-  getCustomizedScenarioText(bodyText: string, isOta = this.isOtaDossier()): string {
+  getCustomizedScenarioText(
+    bodyText: string,
+    isOta = this.isOtaDossier(),
+    scenarioId?: string,
+    isRecruiter = false,
+  ): string {
     let text = bodyText;
+    // @temporary-portal-offline
+    const showQuebecDocs =
+      PORTAL_OFFLINE_MODE &&
+      isRecruiter &&
+      this.aorService.selectedAor() === "quebec" &&
+      !!scenarioId &&
+      DOC_REQUEST_SCENARIO_IDS.has(scenarioId);
+
+    if (showQuebecDocs) {
+      const qcFr = getQuebecDocsEmailNotice("fr", false, this.i18n);
+      const qcEn = getQuebecDocsEmailNotice("en", false, this.i18n);
+      text = text.replace(/\nCordialement,/, `\n${qcFr}Cordialement,`);
+      text = text.replace(/\nSincerely,/, `\n${qcEn}Sincerely,`);
+    }
+
     const sigFr = this.getSignatureFr(isOta);
     const sigEn = this.getSignatureEn(isOta);
     
@@ -327,8 +355,28 @@ export class SharedStateService {
     return text;
   }
 
-  getCustomizedScenarioHtml(bodyHtml: string, isOta = this.isOtaDossier()): string {
+  getCustomizedScenarioHtml(
+    bodyHtml: string,
+    isOta = this.isOtaDossier(),
+    scenarioId?: string,
+    isRecruiter = false,
+  ): string {
     let html = bodyHtml;
+    // @temporary-portal-offline
+    const showQuebecDocs =
+      PORTAL_OFFLINE_MODE &&
+      isRecruiter &&
+      this.aorService.selectedAor() === "quebec" &&
+      !!scenarioId &&
+      DOC_REQUEST_SCENARIO_IDS.has(scenarioId);
+
+    if (showQuebecDocs) {
+      const qcFr = getQuebecDocsEmailNotice("fr", true, this.i18n);
+      const qcEn = getQuebecDocsEmailNotice("en", true, this.i18n);
+      html = html.replace("<p>Cordialement,</p>", `${qcFr}<p>Cordialement,</p>`);
+      html = html.replace("<p>Sincerely,</p>", `${qcEn}<p>Sincerely,</p>`);
+    }
+
     const htmlSigFr = this.getHtmlSignatureFr(isOta);
     const htmlSigEn = this.getHtmlSignatureEn(isOta);
     

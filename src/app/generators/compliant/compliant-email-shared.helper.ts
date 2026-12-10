@@ -2,6 +2,7 @@ import { Task, DocumentItem, RejectionReason } from "../../../services/recruitme
 import { JOB_URLS } from "../../data/job-urls.data";
 import { getForcesCareersUrl } from "../../data/app-links.data";
 import { getDocumentRejectionInstructions, formatGroupedRejectionLabels, getTaskNotCompletedInstructions } from "../../helpers/rejection-instruction.helper";
+import { doesTaskListRequestDocuments } from "../../helpers/portal-offline-email.helper";
 import { AppLang, EMAILS_COMPLIANT_FR, EMAILS_COMPLIANT_EN } from "../../i18n";
 
 export function isPasHqBorden(ctx: any): boolean {
@@ -84,6 +85,12 @@ function collectCompliantNonMandatoryTasks(ctx: any) {
     }
   }
   return relevantTasks;
+}
+
+// @temporary-portal-offline
+export function doesCompliantTasksRequestDocs(ctx: any): boolean {
+  const relevantTasks = collectCompliantNonMandatoryTasks(ctx);
+  return doesTaskListRequestDocuments(relevantTasks);
 }
 
 function resolveDocRejectionLabel(ctx: any, task: Task, item: { doc: DocumentItem; reason: RejectionReason }, lang: AppLang): string {
