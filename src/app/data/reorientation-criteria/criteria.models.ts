@@ -340,6 +340,14 @@ export function applyProvincialMathBaseCredits(selected: Set<string>): void {
   }
 }
 
+export function getLowestMathCourseIdForProvince(provinceId: string): string {
+  const courses = MATH_COURSES[provinceId] || MATH_COURSES["QC"] || [];
+  if (courses.length === 0) return "qc_10_gen";
+  const sorted = [...courses].sort(
+    (a, b) => a.grade - b.grade || a.diff - b.diff,
+  );
+  return sorted[0].id;
+}
 
 export function hasDes(selected: Set<string>): boolean {
   return selected.has("des_12e_annee") || selected.has("aens");

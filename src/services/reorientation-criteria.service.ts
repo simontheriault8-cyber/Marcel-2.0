@@ -191,7 +191,11 @@ export class ReorientationCriteriaService {
   });
 
   toggleManualCriterion(id: string) {
-    const next = applyCriterionToggleAndCleanup(this.selectedCriteriaIds(), id);
+    const next = applyCriterionToggleAndCleanup(
+      this.selectedCriteriaIds(),
+      id,
+      this.selectedProvince(),
+    );
     this.selectedCriteriaIds.set(next);
   }
 

@@ -2,7 +2,7 @@
  * Provincial math prerequisite/equivalence cascades for all provinces in MATH_COURSES.
  * Checking a course automatically checks all included lower/equivalent courses in that province.
  * Unchecking a course cleanly removes its cascaded courses and re-applies cascades from any
- * remaining checked courses (and DES for Quebec CST IV if still checked).
+ * remaining checked courses (and DES for the lowest-level math course of the selected province if still checked).
  */
 export const PROVINCIAL_MATH_CASCADES: Record<string, string[]> = {
   // Québec (QC)

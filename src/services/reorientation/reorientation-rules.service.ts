@@ -142,14 +142,12 @@ export class ReorientationRulesService {
     // Apply provincial math equivalences (exact PDF table for Alberta/NWT/Nunavut, standard hierarchy for other provinces)
     applyProvincialMathBaseCredits(selected);
 
-    // DES / 12e année cascades
+    // DES / 12e année cascades (math equivalences come strictly from checked provincial math courses)
     if (selected.has("des_12e_annee") || selected.has("aens")) {
       selected.add("sec4_24_credits");
       selected.add("francais_sec4_10e");
       selected.add("francais_sec5_11e");
       selected.add("sci_tech4_sci10");
-      selected.add("base_math_10_gen");
-      selected.add("base_math_10_app");
     }
 
     if (selected.has("francais_sec5_11e")) {

@@ -6,6 +6,22 @@ import { ChangelogEntry } from '../models/changelog.models';
  */
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: '2026_12_10_des_math_level_fix',
+    date: '2026-12-10',
+    category: 'fixed',
+    scope: 'recruiter',
+    titleKey: 'changelog.entry.2026_12_10_des_math_level_fix.title',
+    summaryKey: 'changelog.entry.2026_12_10_des_math_level_fix.summary',
+  },
+  {
+    id: '2026_12_10_des_lowest_math_by_province',
+    date: '2026-12-10',
+    category: 'changed',
+    scope: 'recruiter',
+    titleKey: 'changelog.entry.2026_12_10_des_lowest_math_by_province.title',
+    summaryKey: 'changelog.entry.2026_12_10_des_lowest_math_by_province.summary',
+  },
+  {
     id: '2026_12_10_compliant_email_refactor',
     date: '2026-12-10',
     category: 'changed',

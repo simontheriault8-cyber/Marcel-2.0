@@ -1,6 +1,7 @@
 import {
   MANUAL_CRITERIA,
   applyProvincialMathBaseCredits,
+  getLowestMathCourseIdForProvince,
 } from "../../app/data/reorientation-criteria.data";
 import { PROVINCIAL_MATH_CASCADES } from "./provincial-math-cascades";
 
@@ -10,14 +11,16 @@ import { PROVINCIAL_MATH_CASCADES } from "./provincial-math-cascades";
  */
 export function applyCriterionToggleAndCleanup(
   selectedCriteriaIds: Set<string>,
-  id: string
+  id: string,
+  selectedProvince: string = "QC",
 ): Set<string> {
   const current = new Set(selectedCriteriaIds);
+  const lowestMathId = getLowestMathCourseIdForProvince(selectedProvince);
   if (current.has(id)) {
     current.delete(id);
 
     // When unchecking a provincial math course, clean up its cascaded prerequisites
-    // then re-apply cascades from any remaining checked math courses (or DES for QC CST IV).
+    // then re-apply cascades from any remaining checked math courses (or DES for the province's lowest math).
     if (PROVINCIAL_MATH_CASCADES[id]) {
       for (const creditedId of PROVINCIAL_MATH_CASCADES[id]) {
         current.delete(creditedId);
@@ -29,8 +32,8 @@ export function applyCriterionToggleAndCleanup(
           }
         }
       }
-      if (current.has("des_12e_annee") && id !== "qc_10_gen") {
-        current.add("qc_10_gen");
+      if (current.has("des_12e_annee") && id !== lowestMathId) {
+        current.add(lowestMathId);
       }
     }
   } else {
@@ -71,7 +74,7 @@ export function applyCriterionToggleAndCleanup(
       current.add("sec4_24_credits");
       current.add("francais_sec4_10e");
       current.add("francais_sec5_11e");
-      current.add("qc_10_gen"); // Math CST IV
+      current.add(lowestMathId);
       current.add("sci_tech4_sci10");
       current.add("histoire_sec4");
     }

@@ -37,6 +37,12 @@ export const CHANGELOG_FR: TranslationDictionary = {
   'changelog.resetFilters': 'Réinitialiser les filtres',
 
   // Changelog Entries (newest first)
+  'changelog.entry.2026_12_10_des_math_level_fix.title': "Correction de l'équivalence mathématique liée au DES (provinces avec 10e générale)",
+  'changelog.entry.2026_12_10_des_math_level_fix.summary': "Correction d'un bogue où le cochage de « DES/12e années complété » accordait automatiquement le préalable de mathématiques appliquées de 10e année, rendant faussement admissibles certains métiers en C.-B./Yukon, Alberta/T.N.-O./Nunavut et Nouveau-Brunswick lorsque seul le cours de mathématiques de 10e générale était coché.",
+
+  'changelog.entry.2026_12_10_des_lowest_math_by_province.title': 'Sélection automatique des mathématiques selon la province (DES / 12e année)',
+  'changelog.entry.2026_12_10_des_lowest_math_by_province.summary': "Lorsqu'on coche « DES/12e années complété » dans le panneau de scolarité des onglets de réorientation, l'application coche désormais automatiquement le cours de mathématiques du niveau le plus bas correspondant à la province sélectionnée dans la liste déroulante au lieu de toujours cocher CST IV.",
+
   'changelog.entry.2026_12_10_compliant_email_refactor.title': 'Refactorisation des courriels de dossiers conformes',
   'changelog.entry.2026_12_10_compliant_email_refactor.summary': 'Découpage du générateur des courriels de dossiers conformes (régulier, CAF 101 PFOR et Lien PA PFOR) en modules dédiés et centralisation de leurs textes français et anglais dans un dictionnaire de traduction.',
 
@@ -132,6 +138,12 @@ export const CHANGELOG_EN: TranslationDictionary = {
   'changelog.resetFilters': 'Reset filters',
 
   // Changelog Entries (newest first)
+  'changelog.entry.2026_12_10_des_math_level_fix.title': 'Fixed High School Diploma math equivalence (provinces starting at Grade 10 General)',
+  'changelog.entry.2026_12_10_des_math_level_fix.summary': 'Fixed a bug where checking “High School Diploma / Grade 12 completed” automatically granted the Grade 10 Applied Math prerequisite, causing occupations requiring Applied Math to appear erroneously as eligible in BC/Yukon, Alberta/NWT/Nunavut, and New Brunswick when only Grade 10 General Math was checked.',
+
+  'changelog.entry.2026_12_10_des_lowest_math_by_province.title': 'Automatic math selection by province (High School Diploma / Grade 12)',
+  'changelog.entry.2026_12_10_des_lowest_math_by_province.summary': 'When checking “High School Diploma / Grade 12 completed” in the education panel of the reorientation tabs, the application now automatically checks the lowest-level mathematics course for the province currently selected in the dropdown instead of always checking CST IV.',
+
   'changelog.entry.2026_12_10_compliant_email_refactor.title': 'Refactored compliant file email generators',
   'changelog.entry.2026_12_10_compliant_email_refactor.summary': 'Split the compliant file email generator (standard, ROTP CAF 101, and ROTP PA Link) into dedicated modules and centralized their French and English text in a translation dictionary.',
 

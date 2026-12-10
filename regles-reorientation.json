@@ -68,7 +68,7 @@
               {
                 "id": "des_12e_annee",
                 "libelle": "DES/12e années complété",
-                "effetCascades": "Coche automatiquement Sec 4 (24 crédits), Français sec 4, Français sec 5, Math CST IV (QC) et Science & Technologie sec 4."
+                "effetCascades": "Coche automatiquement Sec 4 (24 crédits), Français sec 4, Français sec 5, Histoire sec 4, Science & Technologie sec 4 ainsi que le cours de mathématiques du niveau le plus bas de la province sélectionnée."
               },
               {
                 "id": "aens",

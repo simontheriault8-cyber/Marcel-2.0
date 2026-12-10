@@ -8,7 +8,11 @@ export function computeReoExperienceCriteria(this: any): ManualCriterion[] {
 }
 
 export function toggleReoManualCriterion(this: any, id: string): void {
-  const next = applyCriterionToggleAndCleanup(this.selectedCriteriaIds(), id);
+  const next = applyCriterionToggleAndCleanup(
+    this.selectedCriteriaIds(),
+    id,
+    this.selectedProvince(),
+  );
   this.selectedCriteriaIds.set(next);
 }
 
