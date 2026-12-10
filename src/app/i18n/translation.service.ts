@@ -12,6 +12,7 @@ import { CRITERIA_MATRIX_DICT_FR, CRITERIA_MATRIX_DICT_EN } from './dictionaries
 import { EMAILS_PFOR_FR, EMAILS_PFOR_EN } from './dictionaries/emails-pfor.dict';
 import { EMAILS_REORIENTATION_FR, EMAILS_REORIENTATION_EN } from './dictionaries/emails-reorientation.dict';
 import { EMAILS_REJECTIONS_FR, EMAILS_REJECTIONS_EN } from './dictionaries/emails-rejections.dict';
+import { EMAILS_COMPLIANT_FR, EMAILS_COMPLIANT_EN } from './dictionaries/emails-compliant.dict';
 import { FOLLOW_UP_NOTE_FR, FOLLOW_UP_NOTE_EN } from './dictionaries/follow-up-note.dict';
 import { CHANGELOG_FR, CHANGELOG_EN } from './dictionaries/changelog.dict';
 
@@ -53,6 +54,7 @@ export class TranslationService {
       ...EMAILS_PFOR_FR,
       ...EMAILS_REORIENTATION_FR,
       ...EMAILS_REJECTIONS_FR,
+      ...EMAILS_COMPLIANT_FR,
       ...FOLLOW_UP_NOTE_FR,
       ...CHANGELOG_FR,
     },
@@ -69,6 +71,7 @@ export class TranslationService {
       ...EMAILS_PFOR_EN,
       ...EMAILS_REORIENTATION_EN,
       ...EMAILS_REJECTIONS_EN,
+      ...EMAILS_COMPLIANT_EN,
       ...FOLLOW_UP_NOTE_EN,
       ...CHANGELOG_EN,
     },

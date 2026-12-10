@@ -37,6 +37,12 @@ export const CHANGELOG_FR: TranslationDictionary = {
   'changelog.resetFilters': 'Réinitialiser les filtres',
 
   // Changelog Entries (newest first)
+  'changelog.entry.2026_12_10_compliant_email_refactor.title': 'Refactorisation des courriels de dossiers conformes',
+  'changelog.entry.2026_12_10_compliant_email_refactor.summary': 'Découpage du générateur des courriels de dossiers conformes (régulier, CAF 101 PFOR et Lien PA PFOR) en modules dédiés et centralisation de leurs textes français et anglais dans un dictionnaire de traduction.',
+
+  'changelog.entry.2026_12_10_hq_borden_pas_caf101_compliant_email.title': "Adaptation des courriels CAF 101 et dossier conforme pour l'option PAS (HQ/Borden)",
+  'changelog.entry.2026_12_10_hq_borden_pas_caf101_compliant_email.summary': "Dans l'option PAS de l'AOR HQ/Borden (postulants réguliers et PFOR), retrait de la présentation Forces 101 du point 1 dans le courriel CAF 101 et le courriel de dossier conforme, ainsi que retrait complet du point 2 concernant la prise de rendez-vous et la consultation auprès d'un recruteur, en français et en anglais.",
+
   'changelog.entry.2026_12_08_reo_waiver_registry_note.title': "Ajout de la mention « Dispense possible » dans la note au registre",
   'changelog.entry.2026_12_08_reo_waiver_registry_note.summary': "Lorsqu'une dispense possible est cochée pour un métier au dossier en réorientation standard, la mention « Dispense possible » s'ajoute désormais dans la parenthèse du métier dans la note au registre.",
 
@@ -126,6 +132,12 @@ export const CHANGELOG_EN: TranslationDictionary = {
   'changelog.resetFilters': 'Reset filters',
 
   // Changelog Entries (newest first)
+  'changelog.entry.2026_12_10_compliant_email_refactor.title': 'Refactored compliant file email generators',
+  'changelog.entry.2026_12_10_compliant_email_refactor.summary': 'Split the compliant file email generator (standard, ROTP CAF 101, and ROTP PA Link) into dedicated modules and centralized their French and English text in a translation dictionary.',
+
+  'changelog.entry.2026_12_10_hq_borden_pas_caf101_compliant_email.title': 'Updated CAF 101 and compliant file emails for PAS option (HQ/Borden)',
+  'changelog.entry.2026_12_10_hq_borden_pas_caf101_compliant_email.summary': 'For the HQ/Borden AOR PAS option (regular and ROTP applicants), removed the Forces 101 presentation from item 1 in the CAF 101 email and compliant file email, as well as the entire item 2 regarding scheduling a consultation appointment with a recruiter, in both French and English.',
+
   'changelog.entry.2026_12_08_reo_waiver_registry_note.title': 'Added “Possible waiver” notice to the registry note',
   'changelog.entry.2026_12_08_reo_waiver_registry_note.summary': 'When “Possible waiver” is checked for an occupation on file in standard reorientation, “Possible waiver” is now automatically included inside that occupation’s parentheses in the registry note.',
 

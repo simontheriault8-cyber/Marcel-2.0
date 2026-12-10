@@ -6,6 +6,22 @@ import { ChangelogEntry } from '../models/changelog.models';
  */
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: '2026_12_10_compliant_email_refactor',
+    date: '2026-12-10',
+    category: 'changed',
+    scope: 'recruiter',
+    titleKey: 'changelog.entry.2026_12_10_compliant_email_refactor.title',
+    summaryKey: 'changelog.entry.2026_12_10_compliant_email_refactor.summary',
+  },
+  {
+    id: '2026_12_10_hq_borden_pas_caf101_compliant_email',
+    date: '2026-12-10',
+    category: 'changed',
+    scope: 'recruiter',
+    titleKey: 'changelog.entry.2026_12_10_hq_borden_pas_caf101_compliant_email.title',
+    summaryKey: 'changelog.entry.2026_12_10_hq_borden_pas_caf101_compliant_email.summary',
+  },
+  {
     id: '2026_12_08_reo_waiver_registry_note',
     date: '2026-12-08',
     category: 'changed',
