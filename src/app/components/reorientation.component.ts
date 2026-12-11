@@ -560,8 +560,7 @@ export class ReorientationComponent {
     this.dossierJobIds().some((id) => id === "00182" || id === "00183" || id === "00184")
   );
   hasAnyExtraTest = computed(() =>
-    this.includeTraitement() &&
-    (this.hasEceJob() || this.hasEsomJob() || this.hasCeopmJob() || this.hasCspnJob())
+    this.hasEceJob() || this.hasEsomJob() || this.hasCeopmJob() || this.hasCspnJob()
   );
 
   onEceMainToggle(checked: boolean) {
@@ -643,7 +642,6 @@ export class ReorientationComponent {
     reasonEn: string;
   } {
     return evaluateExtraTestEligibility(jobId, {
-      includeTraitement: this.includeTraitement(),
       hasEceJob: this.hasEceJob(),
       hasEsomJob: this.hasEsomJob(),
       hasCeopmJob: this.hasCeopmJob(),

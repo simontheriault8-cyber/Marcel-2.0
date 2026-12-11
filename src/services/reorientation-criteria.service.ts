@@ -221,7 +221,6 @@ export class ReorientationCriteriaService {
 
   checkJobExtraTestEligibility(jobId: string) {
     return evaluateExtraTestEligibility(jobId, {
-      includeTraitement: this.includeTraitement(),
       hasEceJob: this.hasEceJob(),
       hasEsomJob: this.hasEsomJob(),
       hasCeopmJob: this.hasCeopmJob(),

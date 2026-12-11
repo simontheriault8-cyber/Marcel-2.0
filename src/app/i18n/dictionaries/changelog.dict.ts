@@ -37,6 +37,9 @@ export const CHANGELOG_FR: TranslationDictionary = {
   'changelog.resetFilters': 'Réinitialiser les filtres',
 
   // Changelog Entries (newest first)
+  'changelog.entry.2026_12_11_extra_tests_direct_visibility.title': 'Affichage direct des tests supplémentaires dans le panneau Expérience',
+  'changelog.entry.2026_12_11_extra_tests_direct_visibility.summary': "Les tests supplémentaires (ECE, ESOM, CEOPM et CSPN) s'affichent et s'évaluent désormais directement dans le panneau Expérience dès qu'un métier qui en requiert un est ajouté au dossier du postulant, sans dépendre de la case « Postulant déjà Intaker ».",
+
   'changelog.entry.2026_12_10_quebec_compliant_step2_wording.title': 'Précision du libellé temporaire au point 2 du courriel de dossier conforme (AOR Québec)',
   'changelog.entry.2026_12_10_quebec_compliant_step2_wording.summary': "Dans le texte temporaire du point 2 du courriel de dossier conforme pour l'AOR de Québec, retrait de la mention « Après avoir regardé la vidéo » et ajout de la précision « Vous serez bientôt contacté(e) », en français et en anglais.",
 
@@ -147,6 +150,9 @@ export const CHANGELOG_EN: TranslationDictionary = {
   'changelog.resetFilters': 'Reset filters',
 
   // Changelog Entries (newest first)
+  'changelog.entry.2026_12_11_extra_tests_direct_visibility.title': 'Direct display of additional selection tests in the Experience panel',
+  'changelog.entry.2026_12_11_extra_tests_direct_visibility.summary': "Additional selection tests (ECE, ESOM, CEOPM, and CSPN) now display and evaluate directly in the Experience panel as soon as an occupation requiring one is added to the applicant's file, without requiring the “Applicant Already Intaked” checkbox.",
+
   'changelog.entry.2026_12_10_quebec_compliant_step2_wording.title': 'Refined temporary wording for item 2 of the compliant file email (Quebec AOR)',
   'changelog.entry.2026_12_10_quebec_compliant_step2_wording.summary': 'In the temporary item 2 wording of the compliant file email for the Quebec AOR, removed “After viewing the video” and updated the phrasing to “You will soon be contacted”, in both French and English.',
 

@@ -171,11 +171,7 @@ export class SharedStateService {
   }
 
   toggleIncludeTraitement() {
-    const next = !this.includeTraitement();
-    this.includeTraitement.set(next);
-    if (!next) {
-      this.resetExtraTestStates();
-    }
+    this.includeTraitement.set(!this.includeTraitement());
   }
 
   resetExtraTestStates() {
