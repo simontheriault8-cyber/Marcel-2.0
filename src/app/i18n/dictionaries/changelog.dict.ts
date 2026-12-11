@@ -37,6 +37,9 @@ export const CHANGELOG_FR: TranslationDictionary = {
   'changelog.resetFilters': 'Réinitialiser les filtres',
 
   // Changelog Entries (newest first)
+  'changelog.entry.2026_12_11_additional_docs_job_titles_en.title': 'Traduction en anglais des noms de métiers dans les documents additionnels',
+  'changelog.entry.2026_12_11_additional_docs_job_titles_en.summary': "Correction de l'affichage dans la section « Documents supplémentaires selon les métiers » du volet Recruteur afin que le nom de chaque métier s'affiche en anglais lorsque l'application est en version anglaise, tout en conservant l'affichage en français dans la version française.",
+
   'changelog.entry.2026_12_11_extra_tests_direct_visibility.title': 'Affichage direct des tests supplémentaires dans le panneau Expérience',
   'changelog.entry.2026_12_11_extra_tests_direct_visibility.summary': "Les tests supplémentaires (ECE, ESOM, CEOPM et CSPN) s'affichent et s'évaluent désormais directement dans le panneau Expérience dès qu'un métier qui en requiert un est ajouté au dossier du postulant, sans dépendre de la case « Postulant déjà Intaker ».",
 
@@ -150,6 +153,9 @@ export const CHANGELOG_EN: TranslationDictionary = {
   'changelog.resetFilters': 'Reset filters',
 
   // Changelog Entries (newest first)
+  'changelog.entry.2026_12_11_additional_docs_job_titles_en.title': 'English translation of occupation names in additional documents',
+  'changelog.entry.2026_12_11_additional_docs_job_titles_en.summary': 'Fixed the “Additional documents based on occupations” section in the Recruiter stream so that each occupation name displays in English when the application is set to English, while preserving the French display in the French version.',
+
   'changelog.entry.2026_12_11_extra_tests_direct_visibility.title': 'Direct display of additional selection tests in the Experience panel',
   'changelog.entry.2026_12_11_extra_tests_direct_visibility.summary': "Additional selection tests (ECE, ESOM, CEOPM, and CSPN) now display and evaluate directly in the Experience panel as soon as an occupation requiring one is added to the applicant's file, without requiring the “Applicant Already Intaked” checkbox.",
 

@@ -389,7 +389,7 @@ export const APP_PREVIEW_MODALS_TEMPLATE = `
                               <div class="space-y-1 bg-slate-50/80 p-2.5 rounded-xl border border-slate-200/80">
                                 <div class="text-xs font-bold text-slate-800 pb-1.5 px-0.5 flex items-center gap-2 border-b border-slate-200/80 mb-1.5">
                                   <span class="inline-block w-2 h-2 rounded-full bg-blue-600"></span>
-                                  <span>{{ i18n.t('taskWorkspace.forTrade', { trade: job.id + ' - ' + job.title }) }}</span>
+                                  <span>{{ i18n.t('taskWorkspace.forTrade', { trade: jobService.getJobDisplayLabel(job, i18n.lang()) }) }}</span>
                                 </div>
                                 @for (doc of task.documents; track doc.nameFr) {
                                   @if (!isSubsidizedDoc(doc) && !isTaskBasedAdditionalDoc(doc) && isAdditionalDocRequiredForJob(doc.nameFr, job.id) && shouldShowDoc(task, doc)) {
