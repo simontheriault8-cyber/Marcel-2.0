@@ -6,6 +6,22 @@ import { ChangelogEntry } from '../models/changelog.models';
  */
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: '2026_12_14_pr_ineligible_email_update',
+    date: '2026-12-14',
+    category: 'changed',
+    scope: 'recruiter',
+    titleKey: 'changelog.entry.2026_12_14_pr_ineligible_email_update.title',
+    summaryKey: 'changelog.entry.2026_12_14_pr_ineligible_email_update.summary',
+  },
+  {
+    id: '2026_12_14_sip_update',
+    date: '2026-12-14',
+    category: 'changed',
+    scope: 'general',
+    titleKey: 'changelog.entry.2026_12_14_sip_update.title',
+    summaryKey: 'changelog.entry.2026_12_14_sip_update.summary',
+  },
+  {
     id: '2026_12_11_additional_docs_job_titles_en',
     date: '2026-12-11',
     category: 'fixed',

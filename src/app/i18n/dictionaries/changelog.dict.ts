@@ -37,6 +37,12 @@ export const CHANGELOG_FR: TranslationDictionary = {
   'changelog.resetFilters': 'Réinitialiser les filtres',
 
   // Changelog Entries (newest first)
+  'changelog.entry.2026_12_14_pr_ineligible_email_update.title': "Mise à jour du courriel d'inadmissibilité pour les résidents permanents",
+  'changelog.entry.2026_12_14_pr_ineligible_email_update.summary': "Actualisation du courriel d'inadmissibilité des résidents permanents (< 3 ans) dans la banque de courriels et dans les onglets de réorientation afin de préciser la capture d'écran et la durée totale requises du calculateur IRCC ainsi que la prise en compte du temps passé au Canada avant la résidence permanente (0,5 jour par jour jusqu'à 365 jours avec pièces justificatives), en français et en anglais.",
+
+  'changelog.entry.2026_12_14_sip_update.title': 'Mise à jour du SIP du 14 décembre 2026',
+  'changelog.entry.2026_12_14_sip_update.summary': "Actualisation des données du SIP en date du 14 décembre 2026 (sans modification des programmes PFOR), incluant la fermeture à l'admission des métiers 00115 (Non qualifié), 00135 (PFS-MR), 00138 (Non qualifié), 00155 (PFS-MR), 00394 (Semi-qualifié) et 00405 (PFS-MR), ainsi que l'ouverture au traitement du métier 00409 (PFS-MR).",
+
   'changelog.entry.2026_12_11_additional_docs_job_titles_en.title': 'Traduction en anglais des noms de métiers dans les documents additionnels',
   'changelog.entry.2026_12_11_additional_docs_job_titles_en.summary': "Correction de l'affichage dans la section « Documents supplémentaires selon les métiers » du volet Recruteur afin que le nom de chaque métier s'affiche en anglais lorsque l'application est en version anglaise, tout en conservant l'affichage en français dans la version française.",
 
@@ -153,6 +159,12 @@ export const CHANGELOG_EN: TranslationDictionary = {
   'changelog.resetFilters': 'Reset filters',
 
   // Changelog Entries (newest first)
+  'changelog.entry.2026_12_14_pr_ineligible_email_update.title': 'Updated Permanent Resident ineligibility email',
+  'changelog.entry.2026_12_14_pr_ineligible_email_update.summary': 'Updated the Permanent Resident (< 3 years) ineligibility email in both the email bank and reorientation tabs to specify the required IRCC calculator screenshot and total duration, as well as how pre-permanent-residence time in Canada is counted (0.5 days per day up to 365 days with supporting documents), in both French and English.',
+
+  'changelog.entry.2026_12_14_sip_update.title': 'SIP update for December 14, 2026',
+  'changelog.entry.2026_12_14_sip_update.summary': 'Updated SIP data as of December 14, 2026 (excluding PFOR programs), including closing admission for occupations 00115 (Unskilled), 00135 (NCM-STEP), 00138 (Unskilled), 00155 (NCM-STEP), 00394 (Semi-skilled), and 00405 (NCM-STEP), as well as opening processing for occupation 00409 (NCM-STEP).',
+
   'changelog.entry.2026_12_11_additional_docs_job_titles_en.title': 'English translation of occupation names in additional documents',
   'changelog.entry.2026_12_11_additional_docs_job_titles_en.summary': 'Fixed the “Additional documents based on occupations” section in the Recruiter stream so that each occupation name displays in English when the application is set to English, while preserving the French display in the French version.',
 

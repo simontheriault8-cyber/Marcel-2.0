@@ -32,7 +32,7 @@ export const EMAILS_REORIENTATION_FR: TranslationDictionary = {
   'reoEmail.prUnder3.opt2Bold':
     "Soit fournir le résultat officiel du calculateur de présence physique d'Immigration, Réfugiés et Citoyenneté Canada (IRCC)",
   'reoEmail.prUnder3.opt2Rest':
-    'prouvant que vous avez accumulé ces trois ans (1 095 jours) sur le territoire canadien.',
+    "(incluant une capture d'écran et la durée totale de présence physique) prouvant que vous avez accumulé ces trois ans (1 095 jours) sur le territoire canadien. Le temps passé au Canada avant l'obtention de la résidence permanente à titre de résident temporaire (visiteur, étudiant étranger, travailleur temporaire ou titulaire d'un permis de séjour temporaire) ou de personne protégée peut également être pris en compte (à raison de 0,5 jour par jour, jusqu'à un maximum de 365 jours), à condition de fournir les pièces justificatives appuyant ce statut et cette présence (par exemple : relevés de passeport, preuve d'emploi, permis d'études ou décision confirmant le statut).",
   'reoEmail.prUnder3.closing1':
     "Puisque vous ne remplissez pas cette condition pour le moment, votre dossier de candidature actuel sera fermé. Dès que vous respecterez l'une de ces conditions, nous vous invitons à déposer une nouvelle candidature.",
   'reoEmail.prUnder3.closing2':
@@ -255,7 +255,7 @@ export const EMAILS_REORIENTATION_EN: TranslationDictionary = {
   'reoEmail.prUnder3.opt2Bold':
     'Or provide the official result from the Immigration, Refugees and Citizenship Canada (IRCC) physical presence calculator',
   'reoEmail.prUnder3.opt2Rest':
-    'proving that you have accumulated those three years (1,095 days) on Canadian soil.',
+    '(including a screenshot and the total duration of physical presence) proving that you have accumulated those three years (1,095 days) on Canadian soil. Time spent in Canada before obtaining permanent residence as a temporary resident (visitor, international student, temporary worker, or temporary resident permit holder) or protected person may also be counted (at a rate of 0.5 days per day, up to a maximum of 365 days), provided you submit supporting documents substantiating that status and presence (for example: passport records, proof of employment, study permit, or decision confirming your status).',
   'reoEmail.prUnder3.closing1':
     'Since you do not meet this condition at this time, your current application file will be closed. As soon as you satisfy one of these requirements, you are welcome to submit a new application.',
   'reoEmail.prUnder3.closing2': 'Thank you for your interest in the Canadian Armed Forces.',
