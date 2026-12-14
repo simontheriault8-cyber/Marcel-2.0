@@ -6,6 +6,38 @@ import { ChangelogEntry } from '../models/changelog.models';
  */
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: '2026_12_14_quebec_offline_merged_regional_email',
+    date: '2026-12-14',
+    category: 'changed',
+    scope: 'recruiter',
+    titleKey: 'changelog.entry.2026_12_14_quebec_offline_merged_regional_email.title',
+    summaryKey: 'changelog.entry.2026_12_14_quebec_offline_merged_regional_email.summary',
+  },
+  {
+    id: '2026_12_14_remove_portal_link_sentences',
+    date: '2026-12-14',
+    category: 'changed',
+    scope: 'general',
+    titleKey: 'changelog.entry.2026_12_14_remove_portal_link_sentences.title',
+    summaryKey: 'changelog.entry.2026_12_14_remove_portal_link_sentences.summary',
+  },
+  {
+    id: '2026_12_14_pfor_experience_panel_visibility_fix',
+    date: '2026-12-14',
+    category: 'fixed',
+    scope: 'recruiter',
+    titleKey: 'changelog.entry.2026_12_14_pfor_experience_panel_visibility_fix.title',
+    summaryKey: 'changelog.entry.2026_12_14_pfor_experience_panel_visibility_fix.summary',
+  },
+  {
+    id: '2026_12_14_pfor_extra_tests_experience_panel',
+    date: '2026-12-14',
+    category: 'added',
+    scope: 'recruiter',
+    titleKey: 'changelog.entry.2026_12_14_pfor_extra_tests_experience_panel.title',
+    summaryKey: 'changelog.entry.2026_12_14_pfor_extra_tests_experience_panel.summary',
+  },
+  {
     id: '2026_12_14_citizenship_missing_from_file_reasons',
     date: '2026-12-14',
     category: 'added',

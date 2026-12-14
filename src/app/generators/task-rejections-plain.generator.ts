@@ -1,4 +1,5 @@
 import { PORTAL_CANDIDATE_URL } from "../data/app-links.data";
+import { PORTAL_OFFLINE_MODE } from "../data/portal-status.config";
 import { getDocumentRejectionInstructions, formatGroupedRejectionLabels, getTaskNotCompletedInstructions } from "../helpers/rejection-instruction.helper";
 import {
   categorizeStructuredRejections,
@@ -45,7 +46,11 @@ export function getRejectionPlainBodyFr(this: any): string {
         }
       }
     }
-    emailFr += `\n\nEn raison du volume élevé de candidatures, nous devons prioriser le traitement des dossiers dont toutes les tâches sont complétées.\n\nRendez-vous sur votre portail pour les compléter : ${PORTAL_CANDIDATE_URL}`;
+    emailFr += `\n\nEn raison du volume élevé de candidatures, nous devons prioriser le traitement des dossiers dont toutes les tâches sont complétées.`;
+    // @temporary-portal-offline
+    if (!PORTAL_OFFLINE_MODE) {
+      emailFr += `\n\nRendez-vous sur votre portail pour les compléter : ${PORTAL_CANDIDATE_URL}`;
+    }
   }
 
   if (confirmationTasks.size > 0) {
@@ -143,7 +148,11 @@ export function getRejectionPlainBodyEn(this: any): string {
         }
       }
     }
-    emailEn += `\n\nDue to the high volume of applications, we must prioritize the processing of files where all tasks are complete.\n\nPlease log in to your portal to complete them: ${PORTAL_CANDIDATE_URL}`;
+    emailEn += `\n\nDue to the high volume of applications, we must prioritize the processing of files where all tasks are complete.`;
+    // @temporary-portal-offline
+    if (!PORTAL_OFFLINE_MODE) {
+      emailEn += `\n\nPlease log in to your portal to complete them: ${PORTAL_CANDIDATE_URL}`;
+    }
   }
 
   if (confirmationTasks.size > 0) {

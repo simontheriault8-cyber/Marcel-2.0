@@ -151,9 +151,10 @@ export function getQuebecDocsEmailNotice(
   lang: AppLang,
   isHtml: boolean,
   i18n?: TranslationService,
+  customIntro?: string,
 ): string {
   if (!PORTAL_OFFLINE_MODE) return "";
-  const intro = resolveHeaderDictText("emailHeader.quebecDocsRegionalIntro", lang, i18n);
+  const intro = customIntro || resolveHeaderDictText("emailHeader.quebecDocsRegionalIntro", lang, i18n);
   const sep = lang === "fr" ? " : " : ": ";
   const lines = QUEBEC_DOCS_EMAIL_REGIONS.map(({ key, email }) => {
     const label = resolveHeaderDictText(key, lang, i18n);

@@ -1,5 +1,6 @@
 import { SafeHtml } from "@angular/platform-browser";
 import { PORTAL_CANDIDATE_URL, SELFIE_EXAMPLE_URL } from "../data/app-links.data";
+import { PORTAL_OFFLINE_MODE } from "../data/portal-status.config";
 import { getPortalInactiveNotice } from "../components/shared/email-blocks.helper";
 import { formatDateForLang, translateDateToEn as translateDateStrToEn } from "../helpers/date-translation.helper";
 
@@ -116,12 +117,15 @@ Veuillez vous connecter à votre portail du postulant afin d'y retrouver tous le
 IMPORTANT : Veuillez nous avertir le plus rapidement possible si la date ne vous convient pas.`;
     }
 
+    // @temporary-portal-offline
+    const portalLinkLine = PORTAL_OFFLINE_MODE
+      ? ''
+      : `\n\nAu besoin, voici le lien de connexion à votre portail : ${PORTAL_CANDIDATE_URL}`;
+
     const p4 = `\n\nPourriez-vous me dire si vous avez du service militaire antérieur? (Cadet, Force de réserve/régulière, Armée étrangère)
 
 Je reste à votre disposition afin de répondre à toutes questions que vous pourriez avoir concernant votre dossier.
-Enfin, veuillez m’informer de tous changements à apporter à votre dossier, par exemple : changement d’adresse, études, nouvelles qualifications, nouvelle pièce d’identité, changement quant à votre dossier médical ou judiciaire, etc.
-
-Au besoin, voici le lien de connexion à votre portail : ${PORTAL_CANDIDATE_URL}
+Enfin, veuillez m’informer de tous changements à apporter à votre dossier, par exemple : changement d’adresse, études, nouvelles qualifications, nouvelle pièce d’identité, changement quant à votre dossier médical ou judiciaire, etc.${portalLinkLine}
 
 Je vous remercie de votre intérêt pour les forces armées canadiennes.
 Merci de votre collaboration.`;
@@ -152,12 +156,15 @@ Please log in to your applicant portal to find all the details regarding your ap
 IMPORTANT: Please notify us as soon as possible if this date does not work for you.`;
     }
 
+    // @temporary-portal-offline
+    const portalLinkLine = PORTAL_OFFLINE_MODE
+      ? ''
+      : `\n\nIf necessary, here is the link to log into your portal: ${PORTAL_CANDIDATE_URL}`;
+
     const p4 = `\n\nCould you tell me if you have any prior military service? (Cadets, Reserve/Regular Force, Foreign Military)
 
 I remain at your disposal to answer any questions you may have regarding your file.
-Finally, please inform me of any changes to be made to your file, for example: change of address, studies, new qualifications, new identification document, change regarding your medical or criminal record, etc.
-
-If necessary, here is the link to log into your portal: ${PORTAL_CANDIDATE_URL}
+Finally, please inform me of any changes to be made to your file, for example: change of address, studies, new qualifications, new identification document, change regarding your medical or criminal record, etc.${portalLinkLine}
 
 Thank you for your interest in the Canadian Armed Forces.
 Thank you for your cooperation.`;
@@ -200,7 +207,12 @@ export function getPremierContactSectionHtmlFr(this: any): string {
       p3Html = `<p style="margin-top: 0cm; margin-bottom: 12.0pt; line-height: normal; font-family: Calibri, sans-serif; font-size: 11.0pt; color: #000000;">Votre rendez-vous pour votre évaluation médicale a été fixé au centre de recrutement de ${otaCity}.<br>Veuillez vous connecter à votre portail du postulant afin d'y retrouver tous les détails concernant votre rendez-vous.<br><strong style="background-color: #fee2e2; color: #991b1b; padding: 2px 4px;">IMPORTANT : Veuillez nous avertir le plus rapidement possible si la date ne vous convient pas.</strong></p>`;
     }
 
-    const p4Html = `<p style="margin-top: 0cm; margin-bottom: 12.0pt; line-height: normal; font-family: Calibri, sans-serif; font-size: 11.0pt; color: #000000;">Pourriez-vous me dire si vous avez du service militaire antérieur? (Cadet, Force de réserve/régulière, Armée étrangère)</p><p style="margin-top: 0cm; margin-bottom: 12.0pt; line-height: normal; font-family: Calibri, sans-serif; font-size: 11.0pt; color: #000000;">Je reste à votre disposition afin de répondre à toutes questions que vous pourriez avoir concernant votre dossier.<br>Enfin, <span style="background-color: yellow; mso-highlight: yellow;">veuillez m’informer de tous changements à apporter à votre dossier</span>, par exemple : changement d’adresse, études, nouvelles qualifications, nouvelle pièce d’identité, changement quant à votre dossier médical ou judiciaire, etc.<br><br>Au besoin, voici le lien de connexion à votre portail : <a href="${PORTAL_CANDIDATE_URL}" target="_blank" style="color: #0563c1; text-decoration: underline;">${PORTAL_CANDIDATE_URL}</a><br><br>Je vous remercie de votre intérêt pour les forces armées canadiennes.<br>Merci de votre collaboration.</p>`;
+    // @temporary-portal-offline
+    const portalLinkHtml = PORTAL_OFFLINE_MODE
+      ? ''
+      : `<br><br>Au besoin, voici le lien de connexion à votre portail : <a href="${PORTAL_CANDIDATE_URL}" target="_blank" style="color: #0563c1; text-decoration: underline;">${PORTAL_CANDIDATE_URL}</a>`;
+
+    const p4Html = `<p style="margin-top: 0cm; margin-bottom: 12.0pt; line-height: normal; font-family: Calibri, sans-serif; font-size: 11.0pt; color: #000000;">Pourriez-vous me dire si vous avez du service militaire antérieur? (Cadet, Force de réserve/régulière, Armée étrangère)</p><p style="margin-top: 0cm; margin-bottom: 12.0pt; line-height: normal; font-family: Calibri, sans-serif; font-size: 11.0pt; color: #000000;">Je reste à votre disposition afin de répondre à toutes questions que vous pourriez avoir concernant votre dossier.<br>Enfin, <span style="background-color: yellow; mso-highlight: yellow;">veuillez m’informer de tous changements à apporter à votre dossier</span>, par exemple : changement d’adresse, études, nouvelles qualifications, nouvelle pièce d’identité, changement quant à votre dossier médical ou judiciaire, etc.${portalLinkHtml}<br><br>Je vous remercie de votre intérêt pour les forces armées canadiennes.<br>Merci de votre collaboration.</p>`;
 
     return `${p1Html}${p2Html}${p3Html}${p4Html}`;
   }
@@ -229,7 +241,12 @@ export function getPremierContactSectionHtmlEn(this: any): string {
       p3Html = `<p style="margin-top: 0cm; margin-bottom: 12.0pt; line-height: normal; font-family: Calibri, sans-serif; font-size: 11.0pt; color: #000000;">Your appointment for your Medical Evaluation has been scheduled at the ${otaCityEn} recruitment centre.<br>Please log in to your applicant portal to find all the details regarding your appointment.<br><strong style="background-color: #fee2e2; color: #991b1b; padding: 2px 4px;">IMPORTANT: Please notify us as soon as possible if this date does not work for you.</strong></p>`;
     }
 
-    const p4Html = `<p style="margin-top: 0cm; margin-bottom: 12.0pt; line-height: normal; font-family: Calibri, sans-serif; font-size: 11.0pt; color: #000000;">Could you tell me if you have any prior military service? (Cadets, Reserve/Regular Force, Foreign Military)</p><p style="margin-top: 0cm; margin-bottom: 12.0pt; line-height: normal; font-family: Calibri, sans-serif; font-size: 11.0pt; color: #000000;">I remain at your disposal to answer any questions you may have regarding your file.<br>Finally, <span style="background-color: yellow; mso-highlight: yellow;">please inform me of any changes to be made to your file</span>, for example: change of address, studies, new qualifications, new identification document, change regarding your medical or criminal record, etc.<br><br>If necessary, here is the link to log into your portal: <a href="${PORTAL_CANDIDATE_URL}" target="_blank" style="color: #0563c1; text-decoration: underline;">${PORTAL_CANDIDATE_URL}</a><br><br>Thank you for your interest in the Canadian Armed Forces.<br>Thank you for your cooperation.</p>`;
+    // @temporary-portal-offline
+    const portalLinkHtml = PORTAL_OFFLINE_MODE
+      ? ''
+      : `<br><br>If necessary, here is the link to log into your portal: <a href="${PORTAL_CANDIDATE_URL}" target="_blank" style="color: #0563c1; text-decoration: underline;">${PORTAL_CANDIDATE_URL}</a>`;
+
+    const p4Html = `<p style="margin-top: 0cm; margin-bottom: 12.0pt; line-height: normal; font-family: Calibri, sans-serif; font-size: 11.0pt; color: #000000;">Could you tell me if you have any prior military service? (Cadets, Reserve/Regular Force, Foreign Military)</p><p style="margin-top: 0cm; margin-bottom: 12.0pt; line-height: normal; font-family: Calibri, sans-serif; font-size: 11.0pt; color: #000000;">I remain at your disposal to answer any questions you may have regarding your file.<br>Finally, <span style="background-color: yellow; mso-highlight: yellow;">please inform me of any changes to be made to your file</span>, for example: change of address, studies, new qualifications, new identification document, change regarding your medical or criminal record, etc.${portalLinkHtml}<br><br>Thank you for your interest in the Canadian Armed Forces.<br>Thank you for your cooperation.</p>`;
 
     return `${p1Html}${p2Html}${p3Html}${p4Html}`;
   }
@@ -512,14 +529,20 @@ export function getMedicalEmailBody(this: any, part: string): string {
     const noticeFr = getPortalInactiveNotice('fr', false, this.i18n);
     const noticeEn = getPortalInactiveNotice('en', false, this.i18n);
 
+    // @temporary-portal-offline
+    const medPortalLineFr = PORTAL_OFFLINE_MODE
+      ? ''
+      : `\n\nLien de connexion à votre portail : ${PORTAL_CANDIDATE_URL}`;
+    const medPortalLineEn = PORTAL_OFFLINE_MODE
+      ? ''
+      : `\n\nApplicant portal login link: ${PORTAL_CANDIDATE_URL}`;
+
     if (isOta) {
       let fr = `${noticeFr}Bonjour,
 
 Votre rendez-vous pour votre évaluation médicale - ${part} a été fixé au centre de recrutement de ${otaCity}.
 
-Veuillez vous connecter à votre portail du postulant afin d'y retrouver tous les détails concernant votre rendez-vous.
-
-Lien de connexion à votre portail : ${PORTAL_CANDIDATE_URL}
+Veuillez vous connecter à votre portail du postulant afin d'y retrouver tous les détails concernant votre rendez-vous.${medPortalLineFr}
 
 IMPORTANT : Veuillez nous avertir le plus rapidement possible si la date ne vous convient pas.
 
@@ -529,9 +552,7 @@ Merci de votre collaboration.`;
 
 Your appointment for your Medical Evaluation - ${partEn} has been scheduled at the ${otaCityEn} recruitment centre.
 
-Please log in to your applicant portal to find all the details regarding your appointment.
-
-Applicant portal login link: ${PORTAL_CANDIDATE_URL}
+Please log in to your applicant portal to find all the details regarding your appointment.${medPortalLineEn}
 
 IMPORTANT: Please notify us as soon as possible if this date does not work for you.
 
@@ -546,9 +567,7 @@ Une nouvelle tâche intitulée « Évaluation médicale - ${part} » vous a ét�
 
 Afin de réaliser votre évaluation médicale, vous devrez vous présenter à votre centre de recrutement attitré (dont les coordonnées sont indiquées directement dans votre portail).
 
-Dans votre portail, vous pourrez sélectionner vous-même le moment qui vous convient le mieux parmi les plages horaires disponibles.
-
-Lien de connexion à votre portail : ${PORTAL_CANDIDATE_URL}
+Dans votre portail, vous pourrez sélectionner vous-même le moment qui vous convient le mieux parmi les plages horaires disponibles.${medPortalLineFr}
 
 Merci de votre collaboration.`;
 
@@ -558,9 +577,7 @@ A new task titled "Medical Evaluation - ${partEn}" has been assigned to you in y
 
 To complete this medical evaluation, you will need to report to your assigned recruitment centre (indicated in your portal).
 
-In your portal, you will be able to select the time slot that best suits you from the available times.
-
-Applicant portal login link: ${PORTAL_CANDIDATE_URL}
+In your portal, you will be able to select the time slot that best suits you from the available times.${medPortalLineEn}
 
 Thank you for your cooperation.`;
 
@@ -590,13 +607,19 @@ export function getMedicalSectionHtmlFr(this: any, part: string): string {
     if (isOta) {
       html += `<p>Votre rendez-vous pour votre évaluation médicale - <strong>${part}</strong> a été fixé au centre de recrutement de ${otaCity}.</p>`;
       html += `<p>Veuillez vous connecter à votre portail du postulant afin d'y retrouver tous les détails concernant votre rendez-vous.</p>`;
-      html += `<p>Lien de connexion à votre portail : <a href="${PORTAL_CANDIDATE_URL}" target="_blank" style="color: #4f46e5; text-decoration: underline;">${PORTAL_CANDIDATE_URL}</a></p>`;
+      // @temporary-portal-offline
+      if (!PORTAL_OFFLINE_MODE) {
+        html += `<p>Lien de connexion à votre portail : <a href="${PORTAL_CANDIDATE_URL}" target="_blank" style="color: #4f46e5; text-decoration: underline;">${PORTAL_CANDIDATE_URL}</a></p>`;
+      }
       html += `<p style="background-color: #fef2f2; border-left: 4px solid #dc2626; padding: 10px 14px; margin: 14px 0; color: #991b1b;"><strong style="font-size: 11.5pt;">IMPORTANT : Veuillez nous avertir le plus rapidement possible si la date ne vous convient pas.</strong></p>`;
     } else {
       html += `<p>Une nouvelle tâche intitulée <strong>Évaluation médicale - ${part}</strong> vous a été attribuée dans votre portail du postulant.</p>`;
       html += `<p>Afin de réaliser votre évaluation médicale, vous devrez vous présenter à votre centre de recrutement attitré (dont les coordonnées sont indiquées directement dans votre portail).</p>`;
       html += `<p>Dans votre portail, vous pourrez sélectionner vous-même le moment qui vous convient le mieux parmi les plages horaires disponibles.</p>`;
-      html += `<p>Lien de connexion à votre portail : <a href="${PORTAL_CANDIDATE_URL}" target="_blank" style="color: #4f46e5; text-decoration: underline;">${PORTAL_CANDIDATE_URL}</a></p>`;
+      // @temporary-portal-offline
+      if (!PORTAL_OFFLINE_MODE) {
+        html += `<p>Lien de connexion à votre portail : <a href="${PORTAL_CANDIDATE_URL}" target="_blank" style="color: #4f46e5; text-decoration: underline;">${PORTAL_CANDIDATE_URL}</a></p>`;
+      }
     }
     html += `<p>Merci de votre collaboration.</p>`;
     return html;
@@ -610,13 +633,19 @@ export function getMedicalSectionHtmlEn(this: any, partEn: string): string {
     if (isOta) {
       html += `<p>Your appointment for your Medical Evaluation - <strong>${partEn}</strong> has been scheduled at the ${otaCityEn} recruitment centre.</p>`;
       html += `<p>Please log in to your applicant portal to find all the details regarding your appointment.</p>`;
-      html += `<p>Applicant portal login link: <a href="${PORTAL_CANDIDATE_URL}" target="_blank" style="color: #4f46e5; text-decoration: underline;">${PORTAL_CANDIDATE_URL}</a></p>`;
+      // @temporary-portal-offline
+      if (!PORTAL_OFFLINE_MODE) {
+        html += `<p>Applicant portal login link: <a href="${PORTAL_CANDIDATE_URL}" target="_blank" style="color: #4f46e5; text-decoration: underline;">${PORTAL_CANDIDATE_URL}</a></p>`;
+      }
       html += `<p style="background-color: #fef2f2; border-left: 4px solid #dc2626; padding: 10px 14px; margin: 14px 0; color: #991b1b;"><strong style="font-size: 11.5pt;">IMPORTANT: Please notify us as soon as possible if this date does not work for you.</strong></p>`;
     } else {
       html += `<p>A new task titled <strong>Medical Evaluation - ${partEn}</strong> has been assigned to you in your applicant portal.</p>`;
       html += `<p>To complete this medical evaluation, you will need to report to your assigned recruitment centre (indicated in your portal).</p>`;
       html += `<p>In your portal, you will be able to select the time slot that best suits you from the available times.</p>`;
-      html += `<p>Applicant portal login link: <a href="${PORTAL_CANDIDATE_URL}" target="_blank" style="color: #4f46e5; text-decoration: underline;">${PORTAL_CANDIDATE_URL}</a></p>`;
+      // @temporary-portal-offline
+      if (!PORTAL_OFFLINE_MODE) {
+        html += `<p>Applicant portal login link: <a href="${PORTAL_CANDIDATE_URL}" target="_blank" style="color: #4f46e5; text-decoration: underline;">${PORTAL_CANDIDATE_URL}</a></p>`;
+      }
     }
     html += `<p>Thank you for your cooperation.</p>`;
     return html;
@@ -629,13 +658,19 @@ export function getMedicalSectionPlainFr(this: any, part: string): string {
     if (isOta) {
       fr += `Votre rendez-vous pour votre évaluation médicale - ${part} a été fixé au centre de recrutement de ${otaCity}.\n\n`;
       fr += `Veuillez vous connecter à votre portail du postulant afin d'y retrouver tous les détails concernant votre rendez-vous.\n\n`;
-      fr += `Lien de connexion à votre portail : ${PORTAL_CANDIDATE_URL}\n\n`;
+      // @temporary-portal-offline
+      if (!PORTAL_OFFLINE_MODE) {
+        fr += `Lien de connexion à votre portail : ${PORTAL_CANDIDATE_URL}\n\n`;
+      }
       fr += `IMPORTANT : Veuillez nous avertir le plus rapidement possible si la date ne vous convient pas.\n\n`;
     } else {
       fr += `Une nouvelle tâche intitulée « Évaluation médicale - ${part} » vous a été attribuée dans votre portail du postulant.\n\n`;
       fr += `Afin de réaliser votre évaluation médicale, vous devrez vous présenter à votre centre de recrutement attitré (dont les coordonnées sont indiquées directement dans votre portail).\n\n`;
       fr += `Dans votre portail, vous pourrez sélectionner vous-même le moment qui vous convient le mieux parmi les plages horaires disponibles.\n\n`;
-      fr += `Lien de connexion à votre portail : ${PORTAL_CANDIDATE_URL}\n\n`;
+      // @temporary-portal-offline
+      if (!PORTAL_OFFLINE_MODE) {
+        fr += `Lien de connexion à votre portail : ${PORTAL_CANDIDATE_URL}\n\n`;
+      }
     }
     fr += `Merci de votre collaboration.`;
     return fr;
@@ -649,13 +684,19 @@ export function getMedicalSectionPlainEn(this: any, partEn: string): string {
     if (isOta) {
       en += `Your appointment for your Medical Evaluation - ${partEn} has been scheduled at the ${otaCityEn} recruitment centre.\n\n`;
       en += `Please log in to your applicant portal to find all the details regarding your appointment.\n\n`;
-      en += `Applicant portal login link: ${PORTAL_CANDIDATE_URL}\n\n`;
+      // @temporary-portal-offline
+      if (!PORTAL_OFFLINE_MODE) {
+        en += `Applicant portal login link: ${PORTAL_CANDIDATE_URL}\n\n`;
+      }
       en += `IMPORTANT: Please notify us as soon as possible if this date does not work for you.\n\n`;
     } else {
       en += `A new task titled "Medical Evaluation - ${partEn}" has been assigned to you in your applicant portal.\n\n`;
       en += `To complete this medical evaluation, you will need to report to your assigned recruitment centre (indicated in your portal).\n\n`;
       en += `In your portal, you will be able to select the time slot that best suits you from the available times.\n\n`;
-      en += `Applicant portal login link: ${PORTAL_CANDIDATE_URL}\n\n`;
+      // @temporary-portal-offline
+      if (!PORTAL_OFFLINE_MODE) {
+        en += `Applicant portal login link: ${PORTAL_CANDIDATE_URL}\n\n`;
+      }
     }
     en += `Thank you for your cooperation.`;
     return en;

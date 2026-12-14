@@ -90,7 +90,7 @@ export class ReorientationCriteriaService {
       this.sharedState.selectedDossierJobId1(),
       this.sharedState.selectedDossierJobId2(),
       this.sharedState.selectedDossierJobId3(),
-    ].filter(Boolean),
+    ].filter((id) => !!id && id !== "00003"),
   );
 
   hasEceJob = computed(() => this.dossierJobIds().includes("00203"));
@@ -100,6 +100,13 @@ export class ReorientationCriteriaService {
     this.dossierJobIds().some(
       (id) => id === "00182" || id === "00183" || id === "00184",
     ),
+  );
+  hasAnyExtraTest = computed(
+    () =>
+      this.hasEceJob() ||
+      this.hasEsomJob() ||
+      this.hasCeopmJob() ||
+      this.hasCspnJob(),
   );
 
   // Math courses for currently selected province
@@ -241,6 +248,16 @@ export class ReorientationCriteriaService {
 
   isJobExtraTestAdmissible(jobId: string): boolean {
     return this.checkJobExtraTestEligibility(jobId).eligible;
+  }
+
+  isExtraTestNotCompleted(jobId: string): boolean {
+    if (jobId === "00203") return this.sharedState.testEceNotCompleted();
+    if (jobId === "00207") return this.sharedState.testEsomNotCompleted();
+    if (jobId === "00214") return this.sharedState.testCeopmNotCompleted();
+    if (jobId === "00182" || jobId === "00183" || jobId === "00184") {
+      return this.sharedState.testCspnNotCompleted();
+    }
+    return false;
   }
 
   isAdmissibleOtherThanEducation(

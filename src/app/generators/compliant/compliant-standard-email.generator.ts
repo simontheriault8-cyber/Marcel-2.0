@@ -5,6 +5,7 @@ import {
   getForcesCareersUrl,
   getBasicTrainingUrl,
 } from "../../data/app-links.data";
+import { PORTAL_OFFLINE_MODE } from "../../data/portal-status.config";
 import { AppLang } from "../../i18n";
 import {
   doesCompliantTasksRequestDocs,
@@ -54,7 +55,12 @@ function buildStandardEmailBlockHtml(
         ? `<strong>${tCompliant(ctx, "compliantEmail.std.step2Bold", lang)}</strong>`
         : `<strong>${tCompliant(ctx, "compliantEmail.std.step2BoldBefore", lang)}<span style="font-weight: bold;">${tCompliant(ctx, "compliantEmail.std.step2BoldHighlight", lang)}</span>${tCompliant(ctx, "compliantEmail.std.step2BoldAfter", lang)}</strong>`;
 
-      html += `<p>${step2Heading} <a href="${PORTAL_CANDIDATE_URL}" target="_blank" ${linkStyle}>${tCompliant(ctx, "compliantEmail.std.step2PortalLink", lang)}</a>&nbsp;<span style="background-color: #00FF00; padding: 0 4px; font-weight: 500;">${tCompliant(ctx, "compliantEmail.std.step2Highlight", lang)}</span></p>`;
+      // @temporary-portal-offline
+      const portalLinkHtml = PORTAL_OFFLINE_MODE
+        ? " "
+        : ` <a href="${PORTAL_CANDIDATE_URL}" target="_blank" ${linkStyle}>${tCompliant(ctx, "compliantEmail.std.step2PortalLink", lang)}</a>&nbsp;`;
+
+      html += `<p>${step2Heading}${portalLinkHtml}<span style="background-color: #00FF00; padding: 0 4px; font-weight: 500;">${tCompliant(ctx, "compliantEmail.std.step2Highlight", lang)}</span></p>`;
     }
     html += `<p>${tCompliant(ctx, "compliantEmail.std.step2ConsultationDesc", lang)}</p>`;
   }
@@ -107,7 +113,11 @@ function buildStandardEmailBlockPlain(
       const step2Lead = isFr
         ? tCompliant(ctx, "compliantEmail.std.step2Bold", lang)
         : tCompliant(ctx, "compliantEmail.std.step2BoldPlain", lang);
-      plain += `${step2Lead} ${tCompliant(ctx, "compliantEmail.std.step2PortalLink", lang)} (${PORTAL_CANDIDATE_URL}) ${tCompliant(ctx, "compliantEmail.std.step2Highlight", lang)}\n\n`;
+      // @temporary-portal-offline
+      const portalLinkPlain = PORTAL_OFFLINE_MODE
+        ? ""
+        : ` ${tCompliant(ctx, "compliantEmail.std.step2PortalLink", lang)} (${PORTAL_CANDIDATE_URL})`;
+      plain += `${step2Lead}${portalLinkPlain} ${tCompliant(ctx, "compliantEmail.std.step2Highlight", lang)}\n\n`;
     }
     plain += `${tCompliant(ctx, "compliantEmail.std.step2ConsultationDesc", lang)}\n\n`;
   }

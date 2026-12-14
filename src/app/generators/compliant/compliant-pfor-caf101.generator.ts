@@ -10,6 +10,7 @@ import {
   getForcesCareersUrl,
   getEligibleProgramsCmrUrl,
 } from "../../data/app-links.data";
+import { PORTAL_OFFLINE_MODE } from "../../data/portal-status.config";
 import { AppLang } from "../../i18n";
 import {
   doesCompliantTasksRequestDocs,
@@ -93,8 +94,13 @@ function buildPforEmailBlockHtml(
   html += `  <li style="margin-bottom: 5px;">${tCompliant(ctx, "compliantEmail.pfor.youtubePrefix", lang)}<a href="${CMRSJ_YOUTUBE_URL}" target="_blank" ${linkStyle}>${tCompliant(ctx, "compliantEmail.pfor.youtubeLink", lang)}</a>${tCompliant(ctx, "compliantEmail.pfor.youtubeSuffix", lang)}</li>`;
   html += `</ul>`;
 
-  html += `<p style="margin-bottom: 5px;"><strong>${tCompliant(ctx, "compliantEmail.pfor.step2Title", lang)}</strong></p>`;
-  html += `<p style="margin-top: 0; margin-bottom: 15px;">${tCompliant(ctx, "compliantEmail.pfor.step2DescPrefix", lang)}<a href="${PORTAL_CANDIDATE_URL}" target="_blank" ${linkStyle}>${tCompliant(ctx, portalLinkKey, lang)}</a></p>`;
+  // @temporary-portal-offline
+  if (PORTAL_OFFLINE_MODE) {
+    html += `<p style="margin-bottom: 15px;"><strong>${tCompliant(ctx, "compliantEmail.pfor.step2Title", lang).replace(/\s*:$/, ".")}</strong></p>`;
+  } else {
+    html += `<p style="margin-bottom: 5px;"><strong>${tCompliant(ctx, "compliantEmail.pfor.step2Title", lang)}</strong></p>`;
+    html += `<p style="margin-top: 0; margin-bottom: 15px;">${tCompliant(ctx, "compliantEmail.pfor.step2DescPrefix", lang)}<a href="${PORTAL_CANDIDATE_URL}" target="_blank" ${linkStyle}>${tCompliant(ctx, portalLinkKey, lang)}</a></p>`;
+  }
 
   html += `<p style="margin-bottom: 5px;"><strong>${tCompliant(ctx, "compliantEmail.pfor.step3Title", lang)}</strong></p>`;
   html += `<ul style="margin-top: 0; margin-bottom: 15px; list-style-type: disc; padding-left: 20px;">`;
@@ -150,8 +156,13 @@ function buildPforEmailBlockPlain(
   plain += `• ${tCompliant(ctx, "compliantEmail.pfor.faqPrefix", lang)}${tCompliant(ctx, "compliantEmail.pfor.faqLink", lang)}${tCompliant(ctx, "compliantEmail.pfor.faqSuffix", lang)} (${faqUrl})\n`;
   plain += `• ${tCompliant(ctx, "compliantEmail.pfor.youtubePrefix", lang)}${tCompliant(ctx, "compliantEmail.pfor.youtubeLink", lang)}${tCompliant(ctx, "compliantEmail.pfor.youtubeSuffix", lang)} (${CMRSJ_YOUTUBE_URL})\n\n`;
 
-  plain += `${tCompliant(ctx, "compliantEmail.pfor.step2Title", lang)}\n`;
-  plain += `${tCompliant(ctx, "compliantEmail.pfor.step2DescPrefix", lang)}${tCompliant(ctx, portalLinkKey, lang)} (${PORTAL_CANDIDATE_URL})\n\n`;
+  // @temporary-portal-offline
+  if (PORTAL_OFFLINE_MODE) {
+    plain += `${tCompliant(ctx, "compliantEmail.pfor.step2Title", lang).replace(/\s*:$/, ".")}\n\n`;
+  } else {
+    plain += `${tCompliant(ctx, "compliantEmail.pfor.step2Title", lang)}\n`;
+    plain += `${tCompliant(ctx, "compliantEmail.pfor.step2DescPrefix", lang)}${tCompliant(ctx, portalLinkKey, lang)} (${PORTAL_CANDIDATE_URL})\n\n`;
+  }
 
   plain += `${tCompliant(ctx, "compliantEmail.pfor.step3Title", lang)}\n`;
   plain += `• ${tCompliant(ctx, "compliantEmail.pfor.rempartsPrefix", lang)}${tCompliant(ctx, "compliantEmail.pfor.rempartsLink", lang)} (${SPORTS_REMPARTS_URL})\n`;

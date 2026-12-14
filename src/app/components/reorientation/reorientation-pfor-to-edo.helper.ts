@@ -1,5 +1,6 @@
 import { AppLang, TranslationService } from "../../i18n";
 import { PORTAL_CANDIDATE_URL } from "../../data/app-links.data";
+import { PORTAL_OFFLINE_MODE } from "../../data/portal-status.config";
 import {
   extractMergedTasksBody,
   renderHighlyCompetitiveBadge,
@@ -183,17 +184,21 @@ export function buildPforToEdoProgramChangeEmailSection(
 
   if (isHtml) {
     if (mergeTasks) {
-      out += `<p class="mt-6 font-semibold text-slate-800">${i18n.tLang("reoEmail.nextSteps.header", lang)}</p>\n`;
-      out += `<p>${i18n.tLang("reoEmail.nextSteps.intro", lang)}</p>\n`;
-      out += '<ul class="list-disc pl-5 mt-1 mb-2 text-sm text-slate-700">\n';
-      out += `  <li>${i18n.tLang("reoEmail.nextSteps.itemTasksPrefix", lang)}<a href="${PORTAL_CANDIDATE_URL}" class="text-blue-600 hover:underline">${PORTAL_CANDIDATE_URL}</a>${i18n.tLang("reoEmail.nextSteps.itemTasksSuffix", lang)}</li>\n`;
-      if (isPRAdmissible) {
-        out += `  <li>${i18n.tLang("reoEmail.nextSteps.itemPrPrefix", lang)}<a href="${PORTAL_CANDIDATE_URL}" class="text-blue-600 hover:underline">${PORTAL_CANDIDATE_URL}</a>${i18n.tLang("reoEmail.nextSteps.itemPrSuffix", lang)}</li>\n`;
+      // @temporary-portal-offline
+      if (!PORTAL_OFFLINE_MODE) {
+        out += `<p class="mt-6 font-semibold text-slate-800">${i18n.tLang("reoEmail.nextSteps.header", lang)}</p>\n`;
+        out += `<p>${i18n.tLang("reoEmail.nextSteps.intro", lang)}</p>\n`;
+        out += '<ul class="list-disc pl-5 mt-1 mb-2 text-sm text-slate-700">\n';
+        out += `  <li>${i18n.tLang("reoEmail.nextSteps.itemTasksPrefix", lang)}<a href="${PORTAL_CANDIDATE_URL}" class="text-blue-600 hover:underline">${PORTAL_CANDIDATE_URL}</a>${i18n.tLang("reoEmail.nextSteps.itemTasksSuffix", lang)}</li>\n`;
+        if (isPRAdmissible) {
+          out += `  <li>${i18n.tLang("reoEmail.nextSteps.itemPrPrefix", lang)}<a href="${PORTAL_CANDIDATE_URL}" class="text-blue-600 hover:underline">${PORTAL_CANDIDATE_URL}</a>${i18n.tLang("reoEmail.nextSteps.itemPrSuffix", lang)}</li>\n`;
+        }
+        out += "</ul>\n";
       }
-      out += "</ul>\n";
       out += `<p class="mt-3 text-sm text-slate-700">${i18n.tLang("reoEmail.pforToEdoChange.mergeClosing", lang)}</p>\n`;
     } else {
-      if (isPRAdmissible) {
+      // @temporary-portal-offline
+      if (isPRAdmissible && !PORTAL_OFFLINE_MODE) {
         out += `<p class="mt-4 text-sm text-slate-700">${i18n.tLang("reoEmail.conclusion.prPrefix", lang)}<a href="${PORTAL_CANDIDATE_URL}" class="text-blue-600 hover:underline">${PORTAL_CANDIDATE_URL}</a>${i18n.tLang("reoEmail.conclusion.prSuffix", lang)}</p>\n`;
       }
       const closingKey = requiresPortalAction
@@ -213,15 +218,20 @@ export function buildPforToEdoProgramChangeEmailSection(
   }
 
   if (mergeTasks) {
-    out += `${i18n.tLang("reoEmail.nextSteps.header", lang)}\n`;
-    out += `${i18n.tLang("reoEmail.nextSteps.intro", lang)}\n`;
-    out += `  - ${i18n.tLang("reoEmail.nextSteps.itemTasksPrefix", lang)}${PORTAL_CANDIDATE_URL}${i18n.tLang("reoEmail.nextSteps.itemTasksSuffix", lang)}\n`;
-    if (isPRAdmissible) {
-      out += `  - ${i18n.tLang("reoEmail.nextSteps.itemPrPrefix", lang)}${PORTAL_CANDIDATE_URL}${i18n.tLang("reoEmail.nextSteps.itemPrSuffix", lang)}\n`;
+    // @temporary-portal-offline
+    if (!PORTAL_OFFLINE_MODE) {
+      out += `${i18n.tLang("reoEmail.nextSteps.header", lang)}\n`;
+      out += `${i18n.tLang("reoEmail.nextSteps.intro", lang)}\n`;
+      out += `  - ${i18n.tLang("reoEmail.nextSteps.itemTasksPrefix", lang)}${PORTAL_CANDIDATE_URL}${i18n.tLang("reoEmail.nextSteps.itemTasksSuffix", lang)}\n`;
+      if (isPRAdmissible) {
+        out += `  - ${i18n.tLang("reoEmail.nextSteps.itemPrPrefix", lang)}${PORTAL_CANDIDATE_URL}${i18n.tLang("reoEmail.nextSteps.itemPrSuffix", lang)}\n`;
+      }
+      out += `\n`;
     }
-    out += `\n${i18n.tLang("reoEmail.pforToEdoChange.mergeClosing", lang)}\n\n`;
+    out += `${i18n.tLang("reoEmail.pforToEdoChange.mergeClosing", lang)}\n\n`;
   } else {
-    if (isPRAdmissible) {
+    // @temporary-portal-offline
+    if (isPRAdmissible && !PORTAL_OFFLINE_MODE) {
       out += `${i18n.tLang("reoEmail.conclusion.prPrefix", lang)}${PORTAL_CANDIDATE_URL}${i18n.tLang("reoEmail.conclusion.prSuffix", lang)}\n\n`;
     }
     const closingKey = requiresPortalAction

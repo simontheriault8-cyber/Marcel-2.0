@@ -1,8 +1,10 @@
+import { PORTAL_OFFLINE_MODE } from "../../data/portal-status.config";
 import { AppLang, TranslationService } from "../../i18n";
 import {
   getPortalInactiveNotice,
   getQuebecDocsEmailNotice,
   hasPortalInactiveNotice,
+  isQuebecRecruiterOfflineMode,
   stripPortalInactiveNotice,
   stripQuebecDocsEmailNotice,
 } from "../../helpers/portal-offline-email.helper";
@@ -448,6 +450,8 @@ export function renderConclusionAndFooter(
 ): string {
   const { mergeTasks, isPRAdmissible, portalUrl, isHtml, lang } = opts;
   const i18n: TranslationService = ctx.i18n;
+  // @temporary-portal-offline
+  const isQuebecOffline = isQuebecRecruiterOfflineMode(ctx);
   const sig =
     lang === "fr"
       ? isHtml
@@ -459,24 +463,44 @@ export function renderConclusionAndFooter(
 
   if (isHtml) {
     let h = "";
-    if (mergeTasks) {
-      h += `<p class="mt-6 font-semibold text-slate-800">${i18n.tLang("reoEmail.nextSteps.header", lang)}</p>\n`;
-      h += `<p>${i18n.tLang("reoEmail.nextSteps.intro", lang)}</p>\n`;
-      h += '<ul class="list-disc pl-5 mt-1 mb-2 text-sm text-slate-700">\n';
-      h += `  <li>${i18n.tLang("reoEmail.nextSteps.itemTasksPrefix", lang)}<a href="${portalUrl}" class="text-blue-600 hover:underline">${portalUrl}</a>${i18n.tLang("reoEmail.nextSteps.itemTasksSuffix", lang)}</li>\n`;
-      if (isPRAdmissible) {
-        h += `  <li>${i18n.tLang("reoEmail.nextSteps.itemPrPrefix", lang)}<a href="${portalUrl}" class="text-blue-600 hover:underline">${portalUrl}</a>${i18n.tLang("reoEmail.nextSteps.itemPrSuffix", lang)}</li>\n`;
+    if (isQuebecOffline) {
+      // @temporary-portal-offline
+      if (mergeTasks) {
+        const mergedKey = opts.showQuebecDocsNotice
+          ? "reoEmail.nextSteps.quebecOfflineMergedWithDocs"
+          : "reoEmail.nextSteps.quebecOfflineMergedNoDocs";
+        h += `<p class="mt-6 font-semibold text-slate-800">${i18n.tLang("reoEmail.nextSteps.header", lang)}</p>\n`;
+        h += getQuebecDocsEmailNotice(lang, true, i18n, i18n.tLang(mergedKey, lang));
+      } else {
+        const thanksKey = opts.showQuebecDocsNotice
+          ? "reoEmail.conclusion.thanksQuebecOfflineWithDocs"
+          : "reoEmail.conclusion.thanksQuebecOfflineNoDocs";
+        h += getQuebecDocsEmailNotice(lang, true, i18n, i18n.tLang(thanksKey, lang));
       }
-      h += `  <li>${i18n.tLang("reoEmail.nextSteps.itemReply", lang)}</li>\n`;
-      h += "</ul>\n";
     } else {
-      if (isPRAdmissible) {
-        h += `<p class="mt-4 text-sm text-slate-700">${i18n.tLang("reoEmail.conclusion.prPrefix", lang)}<a href="${portalUrl}" class="text-blue-600 hover:underline">${portalUrl}</a>${i18n.tLang("reoEmail.conclusion.prSuffix", lang)}</p>\n`;
+      if (mergeTasks) {
+        h += `<p class="mt-6 font-semibold text-slate-800">${i18n.tLang("reoEmail.nextSteps.header", lang)}</p>\n`;
+        h += `<p>${i18n.tLang("reoEmail.nextSteps.intro", lang)}</p>\n`;
+        h += '<ul class="list-disc pl-5 mt-1 mb-2 text-sm text-slate-700">\n';
+        // @temporary-portal-offline
+        if (!PORTAL_OFFLINE_MODE) {
+          h += `  <li>${i18n.tLang("reoEmail.nextSteps.itemTasksPrefix", lang)}<a href="${portalUrl}" class="text-blue-600 hover:underline">${portalUrl}</a>${i18n.tLang("reoEmail.nextSteps.itemTasksSuffix", lang)}</li>\n`;
+          if (isPRAdmissible) {
+            h += `  <li>${i18n.tLang("reoEmail.nextSteps.itemPrPrefix", lang)}<a href="${portalUrl}" class="text-blue-600 hover:underline">${portalUrl}</a>${i18n.tLang("reoEmail.nextSteps.itemPrSuffix", lang)}</li>\n`;
+          }
+        }
+        h += `  <li>${i18n.tLang("reoEmail.nextSteps.itemReply", lang)}</li>\n`;
+        h += "</ul>\n";
+      } else {
+        // @temporary-portal-offline
+        if (isPRAdmissible && !PORTAL_OFFLINE_MODE) {
+          h += `<p class="mt-4 text-sm text-slate-700">${i18n.tLang("reoEmail.conclusion.prPrefix", lang)}<a href="${portalUrl}" class="text-blue-600 hover:underline">${portalUrl}</a>${i18n.tLang("reoEmail.conclusion.prSuffix", lang)}</p>\n`;
+        }
+        h += `<p class="mt-4">${i18n.tLang("reoEmail.conclusion.thanks", lang)}</p>\n`;
       }
-      h += `<p class="mt-4">${i18n.tLang("reoEmail.conclusion.thanks", lang)}</p>\n`;
-    }
-    if (opts.showQuebecDocsNotice) {
-      h += getQuebecDocsEmailNotice(lang, true, i18n);
+      if (opts.showQuebecDocsNotice) {
+        h += getQuebecDocsEmailNotice(lang, true, i18n);
+      }
     }
     h += `<p class="mt-4 text-sm text-slate-600">${i18n.tLang("reoEmail.warning30Days", lang)}</p>\n`;
     h += `<p>${sig}</p>\n`;
@@ -484,28 +508,48 @@ export function renderConclusionAndFooter(
   }
 
   let t = "";
-  if (mergeTasks) {
-    t += `\n${i18n.tLang("reoEmail.nextSteps.header", lang)}\n`;
-    t += `${i18n.tLang("reoEmail.nextSteps.intro", lang)}\n`;
-    t += `  - ${i18n.tLang("reoEmail.nextSteps.itemTasksPrefix", lang)}${portalUrl}${i18n.tLang("reoEmail.nextSteps.itemTasksSuffix", lang)}\n`;
-    if (isPRAdmissible) {
-      t += `  - ${i18n.tLang("reoEmail.nextSteps.itemPrPrefix", lang)}${portalUrl}${i18n.tLang("reoEmail.nextSteps.itemPrSuffix", lang)}\n`;
-    }
-    t += `  - ${i18n.tLang("reoEmail.nextSteps.itemReply", lang)}\n`;
-    if (opts.extraPlainNewlineAfterTasks) {
-      t += "\n";
+  if (isQuebecOffline) {
+    // @temporary-portal-offline
+    if (mergeTasks) {
+      const mergedKey = opts.showQuebecDocsNotice
+        ? "reoEmail.nextSteps.quebecOfflineMergedWithDocs"
+        : "reoEmail.nextSteps.quebecOfflineMergedNoDocs";
+      t += `\n${i18n.tLang("reoEmail.nextSteps.header", lang)}\n`;
+      t += getQuebecDocsEmailNotice(lang, false, i18n, i18n.tLang(mergedKey, lang)).trimEnd() + "\n";
+    } else {
+      const thanksKey = opts.showQuebecDocsNotice
+        ? "reoEmail.conclusion.thanksQuebecOfflineWithDocs"
+        : "reoEmail.conclusion.thanksQuebecOfflineNoDocs";
+      t += "\n" + getQuebecDocsEmailNotice(lang, false, i18n, i18n.tLang(thanksKey, lang)).trimEnd() + "\n";
     }
   } else {
-    if (isPRAdmissible) {
-      t += `\n${i18n.tLang("reoEmail.conclusion.prPrefix", lang)}${portalUrl}${i18n.tLang("reoEmail.conclusion.prSuffix", lang)}\n`;
+    if (mergeTasks) {
+      t += `\n${i18n.tLang("reoEmail.nextSteps.header", lang)}\n`;
+      t += `${i18n.tLang("reoEmail.nextSteps.intro", lang)}\n`;
+      // @temporary-portal-offline
+      if (!PORTAL_OFFLINE_MODE) {
+        t += `  - ${i18n.tLang("reoEmail.nextSteps.itemTasksPrefix", lang)}${portalUrl}${i18n.tLang("reoEmail.nextSteps.itemTasksSuffix", lang)}\n`;
+        if (isPRAdmissible) {
+          t += `  - ${i18n.tLang("reoEmail.nextSteps.itemPrPrefix", lang)}${portalUrl}${i18n.tLang("reoEmail.nextSteps.itemPrSuffix", lang)}\n`;
+        }
+      }
+      t += `  - ${i18n.tLang("reoEmail.nextSteps.itemReply", lang)}\n`;
+      if (opts.extraPlainNewlineAfterTasks) {
+        t += "\n";
+      }
+    } else {
+      // @temporary-portal-offline
+      if (isPRAdmissible && !PORTAL_OFFLINE_MODE) {
+        t += `\n${i18n.tLang("reoEmail.conclusion.prPrefix", lang)}${portalUrl}${i18n.tLang("reoEmail.conclusion.prSuffix", lang)}\n`;
+      }
+      t += `\n${i18n.tLang("reoEmail.conclusion.thanks", lang)}\n`;
+      if (opts.extraPlainNewlineAfterTasks) {
+        t += "\n";
+      }
     }
-    t += `\n${i18n.tLang("reoEmail.conclusion.thanks", lang)}\n`;
-    if (opts.extraPlainNewlineAfterTasks) {
-      t += "\n";
+    if (opts.showQuebecDocsNotice) {
+      t += "\n" + getQuebecDocsEmailNotice(lang, false, i18n).trimEnd() + "\n";
     }
-  }
-  if (opts.showQuebecDocsNotice) {
-    t += "\n" + getQuebecDocsEmailNotice(lang, false, i18n).trimEnd() + "\n";
   }
   t += `\n${i18n.tLang("reoEmail.warning30Days", lang)}\n\n`;
   t += `${sig}\n`;

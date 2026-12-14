@@ -132,7 +132,16 @@ export function buildPforNotYetEvaluatedEmail(this: any, isHtml: boolean): strin
     hasTasks;
   const mergedTasksAskForDocs =
     mergeTasks && (hasQuebecDocsEmailNotice(rawHtml) || hasQuebecDocsEmailNotice(rawTxt));
-  const showQuebecDocs = isQuebecRecruiterOfflineMode(this) && mergedTasksAskForDocs;
+  const isQuebecOffline = isQuebecRecruiterOfflineMode(this);
+  const showQuebecDocs = isQuebecOffline && mergedTasksAskForDocs;
+
+  // @temporary-portal-offline
+  const qcIntroFr = showQuebecDocs
+    ? "Si vous avez des questions, souhaitez nous faire part de votre décision ou devez nous transmettre des documents, veuillez communiquer avec nous par courriel à l’adresse correspondant à votre région. Afin de faciliter le traitement de votre dossier, veuillez utiliser une seule adresse courriel pour l’ensemble de vos communications :"
+    : "Si vous avez des questions ou souhaitez nous faire part de votre décision, veuillez communiquer avec nous par courriel à l’adresse correspondant à votre région. Afin de faciliter le traitement de votre dossier, veuillez utiliser une seule adresse courriel pour l’ensemble de vos communications :";
+  const qcIntroEn = showQuebecDocs
+    ? "If you have any questions, wish to share your decision with us, or need to send us documents, please contact us by email at the address corresponding to your region. To facilitate the processing of your file, please use a single email address for all your communications:"
+    : "If you have any questions or wish to share your decision with us, please contact us by email at the address corresponding to your region. To facilitate the processing of your file, please use a single email address for all your communications:";
 
   // Helper for bullet list items
   const formatBulletItem = (id: string, isFrench: boolean): string => {
@@ -207,9 +216,10 @@ export function buildPforNotYetEvaluatedEmail(this: any, isHtml: boolean): strin
       `<ul style="list-style-type: disc; padding-left: 24px; margin-top: 8px; margin-bottom: 16px;">\n${listItemsFr}\n</ul>\n` +
       (civilParaFr ? `<p class="mt-4">${civilParaFr}</p>\n` : '') +
       '<p class="mt-4">Sachez également que les métiers que vous avez sélectionnés sont extrêmement populaires et qu’il se pourrait que, même l’an prochain, l’admission demeure très compétitive.</p>\n' +
-      '<p class="mt-4">Si vous avez des questions ou souhaitez nous faire part de votre décision, vous pouvez répondre directement à ce courriel.</p>\n' +
+      (isQuebecOffline
+        ? getQuebecDocsEmailNotice("fr", true, this.i18n, qcIntroFr)
+        : '<p class="mt-4">Si vous avez des questions ou souhaitez nous faire part de votre décision, vous pouvez répondre directement à ce courriel.</p>\n') +
       '<p class="mt-4">Merci de votre intérêt envers les Forces armées canadiennes.<br/>Bonne journée,</p>\n' +
-      (showQuebecDocs ? getQuebecDocsEmailNotice("fr", true, this.i18n) : '') +
       '<p class="mt-4">' + this.sharedState.getHtmlSignatureFr() + '</p>\n';
 
     const enHtml =
@@ -227,9 +237,10 @@ export function buildPforNotYetEvaluatedEmail(this: any, isHtml: boolean): strin
       `<ul style="list-style-type: disc; padding-left: 24px; margin-top: 8px; margin-bottom: 16px;">\n${listItemsEn}\n</ul>\n` +
       (civilParaEn ? `<p class="mt-4">${civilParaEn}</p>\n` : '') +
       '<p class="mt-4">Please also be aware that the occupations you have selected are extremely popular, and admission may remain highly competitive even next year.</p>\n' +
-      '<p class="mt-4">If you have any questions or wish to share your decision with us, you can reply directly to this email.</p>\n' +
+      (isQuebecOffline
+        ? getQuebecDocsEmailNotice("en", true, this.i18n, qcIntroEn)
+        : '<p class="mt-4">If you have any questions or wish to share your decision with us, you can reply directly to this email.</p>\n') +
       '<p class="mt-4">Thank you for your interest in the Canadian Armed Forces.<br/>Have a great day,</p>\n' +
-      (showQuebecDocs ? getQuebecDocsEmailNotice("en", true, this.i18n) : '') +
       '<p class="mt-4">' + this.sharedState.getHtmlSignatureEn() + '</p>\n';
 
     const divider = '<p class="my-6 border-t border-slate-300" style="margin-top: 24px; margin-bottom: 24px; border-top: 1px solid #cbd5e1;"></p>\n';
@@ -267,10 +278,11 @@ export function buildPforNotYetEvaluatedEmail(this: any, isHtml: boolean): strin
       listItemsFr + "\n\n" +
       (civilParaFr ? civilParaFr + "\n\n" : "") +
       "Sachez également que les métiers que vous avez sélectionnés sont extrêmement populaires et qu’il se pourrait que, même l’an prochain, l’admission demeure très compétitive.\n\n" +
-      "Si vous avez des questions ou souhaitez nous faire part de votre décision, vous pouvez répondre directement à ce courriel.\n\n" +
+      (isQuebecOffline
+        ? getQuebecDocsEmailNotice("fr", false, this.i18n, qcIntroFr)
+        : "Si vous avez des questions ou souhaitez nous faire part de votre décision, vous pouvez répondre directement à ce courriel.\n\n") +
       "Merci de votre intérêt envers les Forces armées canadiennes.\n" +
       "Bonne journée,\n\n" +
-      (showQuebecDocs ? getQuebecDocsEmailNotice("fr", false, this.i18n) : "") +
       this.sharedState.getSignatureFr();
 
     const enPlain =
@@ -288,10 +300,11 @@ export function buildPforNotYetEvaluatedEmail(this: any, isHtml: boolean): strin
       listItemsEn + "\n\n" +
       (civilParaEn ? civilParaEn + "\n\n" : "") +
       "Please also be aware that the occupations you have selected are extremely popular, and admission may remain highly competitive even next year.\n\n" +
-      "If you have any questions or wish to share your decision with us, you can reply directly to this email.\n\n" +
+      (isQuebecOffline
+        ? getQuebecDocsEmailNotice("en", false, this.i18n, qcIntroEn)
+        : "If you have any questions or wish to share your decision with us, you can reply directly to this email.\n\n") +
       "Thank you for your interest in the Canadian Armed Forces.\n" +
       "Have a great day,\n\n" +
-      (showQuebecDocs ? getQuebecDocsEmailNotice("en", false, this.i18n) : "") +
       this.sharedState.getSignatureEn();
 
     const divider = "\n\n______________________________________________________________________________\n\n";

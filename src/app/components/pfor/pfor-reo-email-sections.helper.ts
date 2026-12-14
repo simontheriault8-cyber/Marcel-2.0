@@ -124,6 +124,20 @@ function renderPforDossierStatus(
       intro = isHtml ? `<p class="mt-4">${msg}</p>\n` : `${msg}\n`;
     }
 
+    const collectReasons = (s: any): string[] => {
+      const reasons: string[] = [];
+      if (s.isJobClosed) reasons.push(i18n.tLang("reoEmail.status.closedPfor", lang));
+      if (!s.isAgeAdmissible) reasons.push(isFr ? s.ageReason : s.ageReasonEn);
+      if (!s.isCitizenshipAdmissible) reasons.push(i18n.tLang("reoEmail.status.noPr", lang));
+      if (!s.isEducationAdmissible) reasons.push(isFr ? s.educationReason : s.educationReasonEn);
+      if (!s.isMedicalAdmissible) reasons.push(isFr ? s.medicalReason : s.medicalReasonEn);
+      if (s.isExtraTestRequired && !s.isExtraTestAdmissible) {
+        const extra = isFr ? s.extraTestReasonFr : s.extraTestReasonEn;
+        if (extra) reasons.push(extra);
+      }
+      return reasons;
+    };
+
     if (isHtml) {
       let h = intro + '<ul class="list-disc pl-5 mt-2 mb-4">\n';
       for (const id of realDossierIds) {
@@ -131,12 +145,7 @@ function renderPforDossierStatus(
         const s = ctx.evaluateJobAdmissibility(id);
         let reasonMarkup = "";
         if (s) {
-          const reasons: string[] = [];
-          if (s.isJobClosed) reasons.push(i18n.tLang("reoEmail.status.closedPfor", lang));
-          if (!s.isAgeAdmissible) reasons.push(isFr ? s.ageReason : s.ageReasonEn);
-          if (!s.isCitizenshipAdmissible) reasons.push(i18n.tLang("reoEmail.status.noPr", lang));
-          if (!s.isEducationAdmissible) reasons.push(isFr ? s.educationReason : s.educationReasonEn);
-          if (!s.isMedicalAdmissible) reasons.push(isFr ? s.medicalReason : s.medicalReasonEn);
+          const reasons = collectReasons(s);
           reasonMarkup =
             reasons.length > 0
               ? `\n    <ul class="list-disc pl-5 mt-1 text-sm text-slate-600">\n      <li>${reasons.join("</li>\n      <li>")}</li>\n    </ul>`
@@ -153,12 +162,7 @@ function renderPforDossierStatus(
       const s = ctx.evaluateJobAdmissibility(id);
       let reasonTxt = "";
       if (s) {
-        const reasons: string[] = [];
-        if (s.isJobClosed) reasons.push(i18n.tLang("reoEmail.status.closedPfor", lang));
-        if (!s.isAgeAdmissible) reasons.push(isFr ? s.ageReason : s.ageReasonEn);
-        if (!s.isCitizenshipAdmissible) reasons.push(i18n.tLang("reoEmail.status.noPr", lang));
-        if (!s.isEducationAdmissible) reasons.push(isFr ? s.educationReason : s.educationReasonEn);
-        if (!s.isMedicalAdmissible) reasons.push(isFr ? s.medicalReason : s.medicalReasonEn);
+        const reasons = collectReasons(s);
         reasonTxt =
           reasons.length > 0
             ? `\n    - ${reasons.join("\n    - ")}`

@@ -63,7 +63,8 @@ export function buildPforBilingualEmail(this: any, isHtml: boolean): string {
       s.isAgeAdmissible &&
       s.isCitizenshipAdmissible &&
       s.isEducationAdmissible &&
-      s.isMedicalAdmissible
+      s.isMedicalAdmissible &&
+      s.isExtraTestAdmissible
     ) {
       closedTraitementJobs.push(id);
     }

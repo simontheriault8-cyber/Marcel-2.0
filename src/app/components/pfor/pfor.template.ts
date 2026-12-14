@@ -137,7 +137,7 @@ export const PFOR_TEMPLATE = `
       <!-- MAIN CONTENT -->
       <div class="flex-1 overflow-y-auto p-4 md:p-6 flex flex-col lg:flex-row gap-6">
         <!-- COLONNE GAUCHE : Configuration du candidat PFOR -->
-        <div class="flex-1 flex flex-col gap-6">
+        <div class="flex-1 flex flex-col gap-6 h-fit">
           <!-- 1. PROFIL DU POSTULANT (ÂGE & CITOYENNETÉ) -->
           <div class="p-5 bg-white border border-slate-200 rounded-xl shadow-sm flex flex-col gap-4">
             <h3 class="text-sm font-bold uppercase tracking-wider text-slate-800 flex items-center gap-2">
@@ -563,6 +563,25 @@ export const PFOR_TEMPLATE = `
                           </div>
                         </div>
                       }
+                      @if (s1.isExtraTestRequired) {
+                        <div class="mt-1 text-[11px] flex items-start gap-1 font-medium">
+                          <span class="font-bold" [class.text-emerald-600]="s1.isExtraTestAdmissible" [class.text-rose-600]="!s1.isExtraTestAdmissible">
+                            {{ s1.isExtraTestAdmissible ? '✓' : '✗' }}
+                          </span>
+                          <div>
+                            <span class="font-semibold text-slate-700">{{ i18n.t('reo.testSelectionLabel', { name: s1.extraTestName }) }}</span>
+                            <span [class.text-rose-700]="!s1.isExtraTestAdmissible" [class.text-emerald-700]="s1.isExtraTestAdmissible">
+                              {{
+                                s1.isExtraTestAdmissible
+                                  ? i18n.t('reo.extraTestSuccess')
+                                  : isExtraTestNotCompleted(selectedDossierJobId1())
+                                    ? i18n.t('reo.extraTestNotCompletedYet')
+                                    : i18n.t('reo.extraTestFailed')
+                              }}
+                            </span>
+                          </div>
+                        </div>
+                      }
                     }
                   }
                 </div>
@@ -626,6 +645,25 @@ export const PFOR_TEMPLATE = `
                             <span class="font-semibold text-slate-700">{{ i18n.t('reo.medicalRatingLabel') }}</span>
                             <span [class.text-rose-700]="!s2.isMedicalAdmissible" [class.text-emerald-700]="s2.isMedicalAdmissible">
                               {{ s2.isMedicalAdmissible ? i18n.t('reo.medStandardConform') : (i18n.lang() === 'en' ? (s2.medicalReasonEn || s2.medicalReason) : s2.medicalReason) }}
+                            </span>
+                          </div>
+                        </div>
+                      }
+                      @if (s2.isExtraTestRequired) {
+                        <div class="mt-1 text-[11px] flex items-start gap-1 font-medium">
+                          <span class="font-bold" [class.text-emerald-600]="s2.isExtraTestAdmissible" [class.text-rose-600]="!s2.isExtraTestAdmissible">
+                            {{ s2.isExtraTestAdmissible ? '✓' : '✗' }}
+                          </span>
+                          <div>
+                            <span class="font-semibold text-slate-700">{{ i18n.t('reo.testSelectionLabel', { name: s2.extraTestName }) }}</span>
+                            <span [class.text-rose-700]="!s2.isExtraTestAdmissible" [class.text-emerald-700]="s2.isExtraTestAdmissible">
+                              {{
+                                s2.isExtraTestAdmissible
+                                  ? i18n.t('reo.extraTestSuccess')
+                                  : isExtraTestNotCompleted(selectedDossierJobId2())
+                                    ? i18n.t('reo.extraTestNotCompletedYet')
+                                    : i18n.t('reo.extraTestFailed')
+                              }}
                             </span>
                           </div>
                         </div>
@@ -697,9 +735,43 @@ export const PFOR_TEMPLATE = `
                           </div>
                         </div>
                       }
+                      @if (s3.isExtraTestRequired) {
+                        <div class="mt-1 text-[11px] flex items-start gap-1 font-medium">
+                          <span class="font-bold" [class.text-emerald-600]="s3.isExtraTestAdmissible" [class.text-rose-600]="!s3.isExtraTestAdmissible">
+                            {{ s3.isExtraTestAdmissible ? '✓' : '✗' }}
+                          </span>
+                          <div>
+                            <span class="font-semibold text-slate-700">{{ i18n.t('reo.testSelectionLabel', { name: s3.extraTestName }) }}</span>
+                            <span [class.text-rose-700]="!s3.isExtraTestAdmissible" [class.text-emerald-700]="s3.isExtraTestAdmissible">
+                              {{
+                                s3.isExtraTestAdmissible
+                                  ? i18n.t('reo.extraTestSuccess')
+                                  : isExtraTestNotCompleted(selectedDossierJobId3())
+                                    ? i18n.t('reo.extraTestNotCompletedYet')
+                                    : i18n.t('reo.extraTestFailed')
+                              }}
+                            </span>
+                          </div>
+                        </div>
+                      }
                     }
                   }
                 </div>
+              </div>
+            </div>
+          }
+
+          <!-- Panneau Expérience (affiché automatiquement lorsqu'au moins un choix au dossier requiert un test supplémentaire, hors mode réorientation MR où ScolariteExperience l'inclut déjà) -->
+          @if (hasAnyExtraTest() && !showScolariteExperiencePanel()) {
+            <div class="bg-white border border-slate-200 rounded-xl shadow-sm flex flex-col overflow-hidden shrink-0">
+              <div class="bg-slate-50 border-b border-slate-200 px-5 py-3">
+                <h3 class="text-sm font-bold uppercase tracking-wider text-slate-800 flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
+                  {{ i18n.t('scolExp.experience') }}
+                </h3>
+              </div>
+              <div class="p-4">
+                <app-extra-tests-panel marginClass="mb-0"></app-extra-tests-panel>
               </div>
             </div>
           }
@@ -782,7 +854,7 @@ export const PFOR_TEMPLATE = `
 
           <!-- Si PFOR CMR (Refus CMR / Critère minimal non rencontré) OU Âge dépassé OU Limitation médicale : Panneaux Scolarité et Expérience -->
           @if (showScolariteExperiencePanel()) {
-            <div class="p-5 bg-white border border-rose-200 rounded-xl shadow-sm flex flex-col gap-4">
+            <div class="p-5 bg-white border border-rose-200 rounded-xl shadow-sm flex flex-col gap-4 shrink-0">
               <div class="flex items-center justify-between border-b border-rose-100 pb-3">
                 <div class="flex items-center gap-2">
                   <span class="p-1 px-2 rounded bg-rose-50 border border-rose-200 text-rose-700 text-[10px] font-bold font-sans uppercase tracking-wider">

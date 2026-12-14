@@ -212,7 +212,8 @@ export function buildPforGestionDesAttentesEmail(this: any, isHtml: boolean): st
       (rawHtml.includes("Bonjour,") || rawHtml.includes("<!-- START_TASK_BODY_") || rawTxt.includes("Bonjour,"));
     const mergeTasks = (this.sharedState.includeLinkedEmail() || (this.sharedState.hasReassignedTasks() && this.showResultsPanel())) && hasTasks;
     const mergedTasksAskForDocs = mergeTasks && (hasQuebecDocsEmailNotice(rawHtml) || hasQuebecDocsEmailNotice(rawTxt));
-    const showQuebecDocs = isQuebecRecruiterOfflineMode(this) && mergedTasksAskForDocs;
+    const isQuebecOffline = isQuebecRecruiterOfflineMode(this);
+    const showQuebecDocs = isQuebecOffline && mergedTasksAskForDocs;
 
     const allEligibleJobs = this.eligiblePforJobs().filter(
       (j) => !dossierChoices.includes(j.id),
@@ -300,11 +301,19 @@ export function buildPforGestionDesAttentesEmail(this: any, isHtml: boolean): st
       }
       h += '</div>\n';
 
-      h +=
-        '<p class="mt-4">Nous vous remercions pour votre intérêt envers les Forces armées canadiennes. Veuillez nous faire part de votre décision en répondant directement à ce courriel afin de poursuivre ou de mettre à jour votre dossier.</p>\n';
+      // @temporary-portal-offline
+      if (isQuebecOffline) {
+        const thanksKey = showQuebecDocs
+          ? 'reoEmail.conclusion.thanksQuebecOfflineWithDocs'
+          : 'reoEmail.conclusion.thanksQuebecOfflineNoDocs';
+        h += getQuebecDocsEmailNotice("fr", true, this.i18n, this.i18n.tLang(thanksKey, 'fr'));
+      } else {
+        h +=
+          '<p class="mt-4">Nous vous remercions pour votre intérêt envers les Forces armées canadiennes. Veuillez nous faire part de votre décision en répondant directement à ce courriel afin de poursuivre ou de mettre à jour votre dossier.</p>\n';
 
-      if (showQuebecDocs) {
-        h += getQuebecDocsEmailNotice("fr", true, this.i18n);
+        if (showQuebecDocs) {
+          h += getQuebecDocsEmailNotice("fr", true, this.i18n);
+        }
       }
 
       h += '<p>' + this.sharedState.getHtmlSignatureFr() + '</p>\n';
@@ -374,14 +383,24 @@ export function buildPforGestionDesAttentesEmail(this: any, isHtml: boolean): st
       }
       hEn += '</div>\n';
 
-      hEn +=
-        '<p class="mt-4">We thank you for your interest in the Canadian Armed Forces. Please let us know your decision by replying directly to this email so that we can update your file.</p>\n';
+      // @temporary-portal-offline
+      if (isQuebecOffline) {
+        hEn +=
+          '<p class="mt-4">Furthermore, please note that these occupations are available as of today; however, they may no longer be available in the coming days.</p>\n';
+        const thanksKey = showQuebecDocs
+          ? 'reoEmail.conclusion.thanksQuebecOfflineWithDocs'
+          : 'reoEmail.conclusion.thanksQuebecOfflineNoDocs';
+        hEn += getQuebecDocsEmailNotice("en", true, this.i18n, this.i18n.tLang(thanksKey, 'en'));
+      } else {
+        hEn +=
+          '<p class="mt-4">We thank you for your interest in the Canadian Armed Forces. Please let us know your decision by replying directly to this email so that we can update your file.</p>\n';
 
-      hEn +=
-        '<p class="mt-4">Furthermore, please note that these occupations are available as of today; however, they may no longer be available in the coming days.</p>\n';
+        hEn +=
+          '<p class="mt-4">Furthermore, please note that these occupations are available as of today; however, they may no longer be available in the coming days.</p>\n';
 
-      if (showQuebecDocs) {
-        hEn += getQuebecDocsEmailNotice("en", true, this.i18n);
+        if (showQuebecDocs) {
+          hEn += getQuebecDocsEmailNotice("en", true, this.i18n);
+        }
       }
 
       hEn += '<p>' + this.sharedState.getHtmlSignatureEn() + '</p>\n';
@@ -459,11 +478,19 @@ export function buildPforGestionDesAttentesEmail(this: any, isHtml: boolean): st
         t += "\n";
       }
 
-      t +=
-        "Nous vous remercions pour votre intérêt envers les Forces armées canadiennes. Veuillez nous faire part de votre décision en répondant directement à ce courriel afin de poursuivre ou de mettre à jour votre dossier.\n\n";
+      // @temporary-portal-offline
+      if (isQuebecOffline) {
+        const thanksKey = showQuebecDocs
+          ? 'reoEmail.conclusion.thanksQuebecOfflineWithDocs'
+          : 'reoEmail.conclusion.thanksQuebecOfflineNoDocs';
+        t += getQuebecDocsEmailNotice("fr", false, this.i18n, this.i18n.tLang(thanksKey, 'fr'));
+      } else {
+        t +=
+          "Nous vous remercions pour votre intérêt envers les Forces armées canadiennes. Veuillez nous faire part de votre décision en répondant directement à ce courriel afin de poursuivre ou de mettre à jour votre dossier.\n\n";
 
-      if (showQuebecDocs) {
-        t += getQuebecDocsEmailNotice("fr", false, this.i18n);
+        if (showQuebecDocs) {
+          t += getQuebecDocsEmailNotice("fr", false, this.i18n);
+        }
       }
 
       t += this.sharedState.getSignatureFr() + "\n";
@@ -526,14 +553,24 @@ export function buildPforGestionDesAttentesEmail(this: any, isHtml: boolean): st
         tEn += "\n";
       }
 
-      tEn +=
-        "We thank you for your interest in the Canadian Armed Forces. Please let us know your decision by replying directly to this email so that we can update your file.\n\n";
+      // @temporary-portal-offline
+      if (isQuebecOffline) {
+        tEn +=
+          "Furthermore, please note that these occupations are available as of today; however, they may no longer be available in the coming days.\n\n";
+        const thanksKey = showQuebecDocs
+          ? 'reoEmail.conclusion.thanksQuebecOfflineWithDocs'
+          : 'reoEmail.conclusion.thanksQuebecOfflineNoDocs';
+        tEn += getQuebecDocsEmailNotice("en", false, this.i18n, this.i18n.tLang(thanksKey, 'en'));
+      } else {
+        tEn +=
+          "We thank you for your interest in the Canadian Armed Forces. Please let us know your decision by replying directly to this email so that we can update your file.\n\n";
 
-      tEn +=
-        "Furthermore, please note that these occupations are available as of today; however, they may no longer be available in the coming days.\n\n";
+        tEn +=
+          "Furthermore, please note that these occupations are available as of today; however, they may no longer be available in the coming days.\n\n";
 
-      if (showQuebecDocs) {
-        tEn += getQuebecDocsEmailNotice("en", false, this.i18n);
+        if (showQuebecDocs) {
+          tEn += getQuebecDocsEmailNotice("en", false, this.i18n);
+        }
       }
 
       tEn += this.sharedState.getSignatureEn() + "\n";

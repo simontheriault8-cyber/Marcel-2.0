@@ -114,9 +114,25 @@ export function buildPforCmrRefusalEmail(this: any, isHtml: boolean): string {
       hasTasks;
     const mergedTasksAskForDocs =
       mergeTasks && (hasQuebecDocsEmailNotice(rawHtml) || hasQuebecDocsEmailNotice(rawTxt));
+    const isQuebecOffline = isQuebecRecruiterOfflineMode(this);
     const showQuebecDocs =
-      isQuebecRecruiterOfflineMode(this) &&
+      isQuebecOffline &&
       (!this.cmrMinCriteriaNotMet() || mergedTasksAskForDocs);
+    // @temporary-portal-offline
+    const qcIntroFr = !this.cmrMinCriteriaNotMet()
+      ? showQuebecDocs
+        ? "Si vous trouvez un métier qui vous intéresse dans ce programme, si vous désirez avoir plus d’information ou si vous devez nous transmettre des documents, veuillez communiquer avec nous par courriel à l’adresse correspondant à votre région. Afin de faciliter le traitement de votre dossier, veuillez utiliser une seule adresse courriel pour l’ensemble de vos communications :"
+        : "Si vous trouvez un métier qui vous intéresse dans ce programme ou si vous désirez avoir plus d’information, veuillez communiquer avec nous par courriel à l’adresse correspondant à votre région. Afin de faciliter le traitement de votre dossier, veuillez utiliser une seule adresse courriel pour l’ensemble de vos communications :"
+      : showQuebecDocs
+        ? "Si vous désirez poursuivre votre démarche vers l’un de ces métiers, procéder à la fermeture de votre dossier ou nous transmettre des documents, veuillez nous faire part de votre décision par courriel à l’adresse correspondant à votre région. Afin de faciliter le traitement de votre dossier, veuillez utiliser une seule adresse courriel pour l’ensemble de vos communications :"
+        : "Si vous désirez poursuivre votre démarche vers l’un de ces métiers ou procéder à la fermeture de votre dossier, veuillez nous faire part de votre décision par courriel à l’adresse correspondant à votre région. Afin de faciliter le traitement de votre dossier, veuillez utiliser une seule adresse courriel pour l’ensemble de vos communications :";
+    const qcIntroEn = !this.cmrMinCriteriaNotMet()
+      ? showQuebecDocs
+        ? "If you find an occupation that interests you within this program, would like more information, or need to send us documents, please contact us by email at the address corresponding to your region. To facilitate the processing of your file, please use a single email address for all your communications:"
+        : "If you find an occupation that interests you within this program, or would like more information, please contact us by email at the address corresponding to your region. To facilitate the processing of your file, please use a single email address for all your communications:"
+      : showQuebecDocs
+        ? "If you wish to proceed with one of these occupations, request the closure of your file, or send us documents, please let us know by email at the address corresponding to your region. To facilitate the processing of your file, please use a single email address for all your communications:"
+        : "If you wish to proceed with one of these occupations or request the closure of your file, please let us know by email at the address corresponding to your region. To facilitate the processing of your file, please use a single email address for all your communications:";
     const isEn = this.i18n?.isEn ? this.i18n.isEn() : (this.i18n?.lang?.() === 'en');
 
     const renderHtmlNcmList = (
@@ -227,15 +243,16 @@ export function buildPforCmrRefusalEmail(this: any, isHtml: boolean): string {
       if (!this.cmrMinCriteriaNotMet()) {
         h +=
           `<p class="mt-4 mb-4">Il existe aussi un programme d’étude subventionné pour certains métiers de militaire du rang. Si un tel programme vous intéresse, veuillez consulter les informations que vous trouverez à ce lien : <a href="${getPaidEducationProgramsUrl(false)}" target="_blank" class="text-blue-600 hover:underline" style="color: #2563eb; text-decoration: underline;">PIESMR | Programmes d’études subventionnées | Forces armées canadiennes</a>.</p>\n`;
+      }
+      // @temporary-portal-offline
+      if (isQuebecOffline) {
+        h += getQuebecDocsEmailNotice("fr", true, this.i18n, qcIntroFr);
+      } else if (!this.cmrMinCriteriaNotMet()) {
         h +=
           "<p class=\"mt-4 mb-6\">Si vous trouvez un métier qui vous intéresse dans ce programme ou si vous désirez avoir plus d’information, veuillez répondre directement à ce courriel.</p>\n";
       } else {
         h +=
           "<p class=\"mt-4 mb-6\">Si vous désirez poursuivre votre démarche vers l’un de ces métiers ou procéder à la fermeture de votre dossier, veuillez nous faire part de votre décision en répondant directement à ce courriel.</p>\n";
-      }
-
-      if (showQuebecDocs) {
-        h += getQuebecDocsEmailNotice("fr", true, this.i18n);
       }
 
       h += '<p class="mb-4">Cordialement,</p>\n';
@@ -309,15 +326,16 @@ export function buildPforCmrRefusalEmail(this: any, isHtml: boolean): string {
       if (!this.cmrMinCriteriaNotMet()) {
         hEn +=
           `<p class="mt-4 mb-4">There is also a subsidized education program available for certain Non-Commissioned Member (NCM) occupations. If such a program interests you, please consult the information available at the following link: <a href="${getPaidEducationProgramsUrl(true)}" target="_blank" class="text-blue-600 hover:underline" style="color: #2563eb; text-decoration: underline;">NCMSTEP | Paid Education Programs | Canadian Armed Forces</a>.</p>\n`;
+      }
+      // @temporary-portal-offline
+      if (isQuebecOffline) {
+        hEn += getQuebecDocsEmailNotice("en", true, this.i18n, qcIntroEn);
+      } else if (!this.cmrMinCriteriaNotMet()) {
         hEn +=
           "<p class=\"mt-4 mb-6\">If you find an occupation that interests you within this program, or if you would like more information, please reply directly to this email.</p>\n";
       } else {
         hEn +=
           "<p class=\"mt-4 mb-6\">If you wish to proceed with one of these occupations or request the closure of your file, please let us know by replying directly to this email.</p>\n";
-      }
-
-      if (showQuebecDocs) {
-        hEn += getQuebecDocsEmailNotice("en", true, this.i18n);
       }
 
       hEn += '<p class="mb-4">Sincerely,</p>\n';
@@ -395,15 +413,18 @@ export function buildPforCmrRefusalEmail(this: any, isHtml: boolean): string {
       if (!this.cmrMinCriteriaNotMet()) {
         t +=
           `\nIl existe aussi un programme d’étude subventionné pour certains métiers de militaire du rang. Si un tel programme vous intéresse, veuillez consulter les informations que vous trouverez à ce lien : PIESMR | Programmes d’études subventionnées | Forces armées canadiennes (${getPaidEducationProgramsUrl(false)}).\n\n`;
+      } else {
+        t += "\n";
+      }
+      // @temporary-portal-offline
+      if (isQuebecOffline) {
+        t += getQuebecDocsEmailNotice("fr", false, this.i18n, qcIntroFr);
+      } else if (!this.cmrMinCriteriaNotMet()) {
         t +=
           "Si vous trouvez un métier qui vous intéresse dans ce programme ou si vous désirez avoir plus d’information, veuillez répondre directement à ce courriel.\n\n";
       } else {
         t +=
-          "\nSi vous désirez poursuivre votre démarche vers l’un de ces métiers ou procéder à la fermeture de votre dossier, veuillez nous faire part de votre décision en répondant directement à ce courriel.\n\n";
-      }
-
-      if (showQuebecDocs) {
-        t += getQuebecDocsEmailNotice("fr", false, this.i18n);
+          "Si vous désirez poursuivre votre démarche vers l’un de ces métiers ou procéder à la fermeture de votre dossier, veuillez nous faire part de votre décision en répondant directement à ce courriel.\n\n";
       }
 
       t += "Cordialement,\n\n";
@@ -463,15 +484,18 @@ export function buildPforCmrRefusalEmail(this: any, isHtml: boolean): string {
       if (!this.cmrMinCriteriaNotMet()) {
         tEn +=
           `\nThere is also a subsidized education program available for certain Non-Commissioned Member (NCM) occupations. If such a program interests you, please consult the information available at the following link: NCMSTEP | Paid Education Programs | Canadian Armed Forces (${getPaidEducationProgramsUrl(true)}).\n\n`;
+      } else {
+        tEn += "\n";
+      }
+      // @temporary-portal-offline
+      if (isQuebecOffline) {
+        tEn += getQuebecDocsEmailNotice("en", false, this.i18n, qcIntroEn);
+      } else if (!this.cmrMinCriteriaNotMet()) {
         tEn +=
           "If you find an occupation that interests you within this program, or if you would like more information, please reply directly to this email.\n\n";
       } else {
         tEn +=
-          "\nIf you wish to proceed with one of these occupations or request the closure of your file, please let us know by replying directly to this email.\n\n";
-      }
-
-      if (showQuebecDocs) {
-        tEn += getQuebecDocsEmailNotice("en", false, this.i18n);
+          "If you wish to proceed with one of these occupations or request the closure of your file, please let us know by replying directly to this email.\n\n";
       }
 
       tEn += "Sincerely,\n\n";

@@ -1,4 +1,5 @@
 import { PORTAL_CANDIDATE_URL } from "../data/app-links.data";
+import { PORTAL_OFFLINE_MODE } from "../data/portal-status.config";
 import { getDocumentRejectionInstructions, formatGroupedRejectionLabels, getTaskNotCompletedInstructions } from "../helpers/rejection-instruction.helper";
 import {
   categorizeStructuredRejections,
@@ -88,7 +89,10 @@ export function getRejectionHtmlFr(this: any): string {
     }
     html += `</ul>`;
     html += `<p>En raison du volume élevé de candidatures, nous devons prioriser le traitement des dossiers dont toutes les tâches sont complétées.</p>`;
-    html += `<p>Rendez-vous sur votre portail pour les compléter : <a href="${PORTAL_CANDIDATE_URL}">${PORTAL_CANDIDATE_URL}</a></p>`;
+    // @temporary-portal-offline
+    if (!PORTAL_OFFLINE_MODE) {
+      html += `<p>Rendez-vous sur votre portail pour les compléter : <a href="${PORTAL_CANDIDATE_URL}">${PORTAL_CANDIDATE_URL}</a></p>`;
+    }
   }
 
   if (confirmationTasks.size > 0) {
@@ -206,7 +210,10 @@ export function getRejectionHtmlEn(this: any): string {
     }
     html += `</ul>`;
     html += `<p>Due to the high volume of applications, we must prioritize the processing of files where all tasks are complete.</p>`;
-    html += `<p>Please log in to your portal to complete them: <a href="${PORTAL_CANDIDATE_URL}">${PORTAL_CANDIDATE_URL}</a></p>`;
+    // @temporary-portal-offline
+    if (!PORTAL_OFFLINE_MODE) {
+      html += `<p>Please log in to your portal to complete them: <a href="${PORTAL_CANDIDATE_URL}">${PORTAL_CANDIDATE_URL}</a></p>`;
+    }
   }
 
   if (confirmationTasks.size > 0) {

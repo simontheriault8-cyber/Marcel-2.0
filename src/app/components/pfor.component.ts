@@ -19,11 +19,12 @@ import { buildPforBilingualEmail } from "./pfor/pfor-reo-email.generator";
 import { checkReoJobMedicalEligibility } from "./reorientation/reorientation-admissibility.helper";
 import { TranslationService } from "../i18n";
 import { PFOR_TEMPLATE } from "./pfor/pfor.template";
+import { ExtraTestsPanelComponent } from "./shared/extra-tests-panel.component";
 
 @Component({
   selector: "app-pfor",
   standalone: true,
-  imports: [CommonModule, FormsModule, ScolariteExperienceComponent],
+  imports: [CommonModule, FormsModule, ScolariteExperienceComponent, ExtraTestsPanelComponent],
   host: { "(document:click)": "onDocumentClick($event)" },
   template: PFOR_TEMPLATE,
   styles: [],
@@ -264,6 +265,9 @@ export class PforComponent {
       if (s && !s.isMedicalAdmissible && s.medicalReason) {
         reasons.push(s.medicalReason);
       }
+      if (s && s.isExtraTestRequired && !s.isExtraTestAdmissible && s.extraTestReasonFr) {
+        reasons.push(s.extraTestReasonFr);
+      }
     } else {
       const s = this.evaluateJobAdmissibility(id);
       if (s) {
@@ -285,6 +289,9 @@ export class PforComponent {
         }
         if (!s.isMedicalAdmissible) {
           reasons.push(s.medicalReason);
+        }
+        if (s.isExtraTestRequired && !s.isExtraTestAdmissible && s.extraTestReasonFr) {
+          reasons.push(s.extraTestReasonFr);
         }
       }
     }
@@ -314,6 +321,9 @@ export class PforComponent {
       if (s && !s.isMedicalAdmissible && s.medicalReasonEn) {
         reasons.push(s.medicalReasonEn);
       }
+      if (s && s.isExtraTestRequired && !s.isExtraTestAdmissible && s.extraTestReasonEn) {
+        reasons.push(s.extraTestReasonEn);
+      }
     } else {
       const s = this.evaluateJobAdmissibility(id);
       if (s) {
@@ -335,6 +345,9 @@ export class PforComponent {
         }
         if (!s.isMedicalAdmissible) {
           reasons.push(s.medicalReasonEn);
+        }
+        if (s.isExtraTestRequired && !s.isExtraTestAdmissible && s.extraTestReasonEn) {
+          reasons.push(s.extraTestReasonEn);
         }
       }
     }
@@ -390,6 +403,21 @@ export class PforComponent {
 
   isJobMedicalAdmissible(jobId: string): boolean {
     return this.checkJobMedicalEligibility(jobId).eligible;
+  }
+
+  // Extra Selection Tests (ECE, ESOM, CEOPM, CSPN)
+  hasAnyExtraTest = this.reorientationCriteria.hasAnyExtraTest;
+
+  isExtraTestNotCompleted(jobId: string): boolean {
+    return this.reorientationCriteria.isExtraTestNotCompleted(jobId);
+  }
+
+  checkJobExtraTestEligibility(jobId: string) {
+    return this.reorientationCriteria.checkJobExtraTestEligibility(jobId);
+  }
+
+  isJobExtraTestAdmissible(jobId: string): boolean {
+    return this.reorientationCriteria.isJobExtraTestAdmissible(jobId);
   }
 
   // Status feedback
@@ -624,6 +652,7 @@ export class PforComponent {
     const result: JobEntry[] = [];
     for (const jId of candidateJobIds) {
       if (!this.isJobMedicalAdmissible(jId)) continue;
+      if (!this.isJobExtraTestAdmissible(jId)) continue;
       if (this.citizenship() === "PR > 3 years" && !this.jobService.isJobRp(jId)) continue;
       if (!this.cmrNotYetEvaluated()) {
         if (!this.jobService.hasPforProgram(jId, this.currentSipPhase())) continue;
@@ -747,6 +776,10 @@ export class PforComponent {
       if (s && !s.isMedicalAdmissible) {
         reasonsFr.push("Limitation médicale");
         reasonsEn.push("Medical limitation");
+      }
+      if (s && s.isExtraTestRequired && !s.isExtraTestAdmissible && (s.extraTestReasonFr || s.extraTestReasonEn)) {
+        reasonsFr.push(`Test ${s.extraTestName}`);
+        reasonsEn.push(`${s.extraTestName} test`);
       }
 
       isEligible = reasonsFr.length === 0;
@@ -1007,20 +1040,23 @@ export class PforComponent {
       }
     }
 
+    const extraTestCheck = this.checkJobExtraTestEligibility(jobId);
+
     return {
       isJobClosed,
       isAgeAdmissible,
       isCitizenshipAdmissible,
       isEducationAdmissible,
       isMedicalAdmissible,
-      isExtraTestRequired: false,
-      isExtraTestAdmissible: true,
+      isExtraTestRequired: extraTestCheck.isExtraTestRequired,
+      isExtraTestAdmissible: extraTestCheck.eligible,
+      extraTestName: extraTestCheck.testName,
       educationReason,
       educationReasonEn,
       medicalReason,
       medicalReasonEn,
-      extraTestReasonFr: "",
-      extraTestReasonEn: "",
+      extraTestReasonFr: extraTestCheck.reasonFr,
+      extraTestReasonEn: extraTestCheck.reasonEn,
       durationYears,
       ageReason,
       ageReasonEn,

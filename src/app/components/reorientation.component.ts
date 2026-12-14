@@ -30,14 +30,14 @@ import { getReoMissingProofs, generateReoNoteText, generateReoNoteRegistry } fro
 import { buildReoBilingualEmail } from "./reorientation/reorientation-email.generator";
 import { isReoPforToEdoProgramChangeOnly } from "./reorientation/reorientation-pfor-to-edo.helper";
 import { ReorientationRulesService } from "../../services/reorientation/reorientation-rules.service";
-import { evaluateExtraTestEligibility } from "../../services/reorientation/job-eligibility-evaluator";
 import { TranslationService } from "../i18n";
 import { REORIENTATION_TEMPLATE } from "./reorientation/reorientation.template";
+import { ExtraTestsPanelComponent } from "./shared/extra-tests-panel.component";
 
 @Component({
   selector: "app-reorientation",
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, ExtraTestsPanelComponent],
   host: { "(document:click)": "onDocumentClick($event)" },
   template: REORIENTATION_TEMPLATE,
 })
@@ -542,126 +542,18 @@ export class ReorientationComponent {
   testCspn00183Passed = this.sharedState.testCspn00183Passed;
   testCspn00184Passed = this.sharedState.testCspn00184Passed;
 
-  dossierJobIds = computed(() => {
-    const ids: string[] = [];
-    const id1 = this.selectedDossierJobId1();
-    const id2 = this.selectedDossierJobId2();
-    const id3 = this.selectedDossierJobId3();
-    if (id1 && id1 !== "00003") ids.push(id1);
-    if (id2 && id2 !== "00003") ids.push(id2);
-    if (id3 && id3 !== "00003") ids.push(id3);
-    return ids;
-  });
-
-  hasEceJob = computed(() => this.dossierJobIds().includes("00203"));
-  hasEsomJob = computed(() => this.dossierJobIds().includes("00207"));
-  hasCeopmJob = computed(() => this.dossierJobIds().includes("00214"));
-  hasCspnJob = computed(() =>
-    this.dossierJobIds().some((id) => id === "00182" || id === "00183" || id === "00184")
-  );
-  hasAnyExtraTest = computed(() =>
-    this.hasEceJob() || this.hasEsomJob() || this.hasCeopmJob() || this.hasCspnJob()
-  );
-
-  onEceMainToggle(checked: boolean) {
-    this.testEcePassed.set(checked);
-    if (checked) {
-      this.testEceNotCompleted.set(false);
-    }
-  }
-
-  onEceNotCompletedToggle(checked: boolean) {
-    this.testEceNotCompleted.set(checked);
-    if (checked) {
-      this.testEcePassed.set(false);
-    }
-  }
-
-  onEsomMainToggle(checked: boolean) {
-    this.testEsomPassed.set(checked);
-    if (checked) {
-      this.testEsomNotCompleted.set(false);
-    }
-  }
-
-  onEsomNotCompletedToggle(checked: boolean) {
-    this.testEsomNotCompleted.set(checked);
-    if (checked) {
-      this.testEsomPassed.set(false);
-    }
-  }
-
-  onCeopmMainToggle(checked: boolean) {
-    this.testCeopmPassed.set(checked);
-    if (checked) {
-      this.testCeopmNotCompleted.set(false);
-    }
-  }
-
-  onCeopmNotCompletedToggle(checked: boolean) {
-    this.testCeopmNotCompleted.set(checked);
-    if (checked) {
-      this.testCeopmPassed.set(false);
-    }
-  }
+  hasAnyExtraTest = this.reorientationCriteria.hasAnyExtraTest;
 
   isExtraTestNotCompleted(jobId: string): boolean {
-    if (jobId === '00203') return this.testEceNotCompleted();
-    if (jobId === '00207') return this.testEsomNotCompleted();
-    if (jobId === '00214') return this.testCeopmNotCompleted();
-    if (jobId === '00182' || jobId === '00183' || jobId === '00184') return this.testCspnNotCompleted();
-    return false;
+    return this.reorientationCriteria.isExtraTestNotCompleted(jobId);
   }
 
-  onCspnMainToggle(checked: boolean) {
-    this.testCspnPassed.set(checked);
-    if (checked) {
-      this.testCspnNotCompleted.set(false);
-    } else {
-      this.testCspn00182Passed.set(false);
-      this.testCspn00183Passed.set(false);
-      this.testCspn00184Passed.set(false);
-    }
-  }
-
-  onCspnNotCompletedToggle(checked: boolean) {
-    this.testCspnNotCompleted.set(checked);
-    if (checked) {
-      this.testCspnPassed.set(false);
-      this.testCspn00182Passed.set(false);
-      this.testCspn00183Passed.set(false);
-      this.testCspn00184Passed.set(false);
-    }
-  }
-
-  checkJobExtraTestEligibility(jobId: string): {
-    isExtraTestRequired: boolean;
-    testName: string;
-    eligible: boolean;
-    reasonFr: string;
-    reasonEn: string;
-  } {
-    return evaluateExtraTestEligibility(jobId, {
-      hasEceJob: this.hasEceJob(),
-      hasEsomJob: this.hasEsomJob(),
-      hasCeopmJob: this.hasCeopmJob(),
-      hasCspnJob: this.hasCspnJob(),
-      testEcePassed: this.testEcePassed(),
-      testEceNotCompleted: this.testEceNotCompleted(),
-      testEsomPassed: this.testEsomPassed(),
-      testEsomNotCompleted: this.testEsomNotCompleted(),
-      testCeopmPassed: this.testCeopmPassed(),
-      testCeopmNotCompleted: this.testCeopmNotCompleted(),
-      testCspnNotCompleted: this.testCspnNotCompleted(),
-      testCspnPassed: this.testCspnPassed(),
-      testCspn00182Passed: this.testCspn00182Passed(),
-      testCspn00183Passed: this.testCspn00183Passed(),
-      testCspn00184Passed: this.testCspn00184Passed(),
-    });
+  checkJobExtraTestEligibility(jobId: string) {
+    return this.reorientationCriteria.checkJobExtraTestEligibility(jobId);
   }
 
   isJobExtraTestAdmissible(jobId: string): boolean {
-    return this.checkJobExtraTestEligibility(jobId).eligible;
+    return this.reorientationCriteria.isJobExtraTestAdmissible(jobId);
   }
 
   allJobsList = computed(() => this.jobService.getAllJobs());

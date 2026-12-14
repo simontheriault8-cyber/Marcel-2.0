@@ -211,12 +211,24 @@ export const EMAILS_REORIENTATION_FR: TranslationDictionary = {
     ") afin d'y déposer les relevés de notes de votre pays d'origine (dans leur langue d'origine s'ils sont en français ou en anglais, ou accompagnés d'une traduction officielle au besoin) ;",
   'reoEmail.nextSteps.itemReply':
     'Répondre directement à ce courriel avec votre choix de réorientation ou vos nouveaux choix de métiers pour mettre à jour votre dossier.',
+  // @temporary-portal-offline
+  'reoEmail.nextSteps.quebecOfflineMergedWithDocs':
+    'En raison du volume élevé de candidatures, nous devons prioriser le traitement des dossiers dont toutes les tâches sont complétées. Nous vous invitons donc à nous faire parvenir votre choix de réorientation ou vos nouveaux choix de métiers, ainsi que tous les documents requis, par courriel à l’adresse correspondant à votre région. Afin de faciliter le traitement de votre dossier, veuillez utiliser une seule adresse courriel pour l’ensemble de vos communications :',
+  // @temporary-portal-offline
+  'reoEmail.nextSteps.quebecOfflineMergedNoDocs':
+    'En raison du volume élevé de candidatures, nous devons prioriser le traitement des dossiers dont toutes les tâches sont complétées. Nous vous invitons donc à nous faire parvenir votre choix de réorientation ou vos nouveaux choix de métiers par courriel à l’adresse correspondant à votre région. Afin de faciliter le traitement de votre dossier, veuillez utiliser une seule adresse courriel pour l’ensemble de vos communications :',
   'reoEmail.conclusion.prPrefix':
     "De plus, si ce n'est pas déjà fait, veuillez retourner sur votre portail (",
   'reoEmail.conclusion.prSuffix':
     ") afin d'y déposer les relevés de notes de votre pays d'origine. Ceux-ci doivent être rédigés en français ou en anglais, ou être accompagnés d'une traduction officielle au besoin.",
   'reoEmail.conclusion.thanks':
     'Nous vous remercions pour votre intérêt envers les Forces armées canadiennes. Veuillez nous faire part de votre décision en répondant directement à ce courriel afin de poursuivre ou de mettre à jour votre dossier.',
+  // @temporary-portal-offline
+  'reoEmail.conclusion.thanksQuebecOfflineWithDocs':
+    'Nous vous remercions pour votre intérêt envers les Forces armées canadiennes. Veuillez nous faire part de votre décision et nous faire parvenir tous les documents requis par courriel à l’adresse correspondant à votre région afin de poursuivre ou de mettre à jour votre dossier. Afin de faciliter le traitement de votre dossier, veuillez utiliser une seule adresse courriel pour l’ensemble de vos communications :',
+  // @temporary-portal-offline
+  'reoEmail.conclusion.thanksQuebecOfflineNoDocs':
+    'Nous vous remercions pour votre intérêt envers les Forces armées canadiennes. Veuillez nous faire part de votre décision par courriel à l’adresse correspondant à votre région afin de poursuivre ou de mettre à jour votre dossier. Afin de faciliter le traitement de votre dossier, veuillez utiliser une seule adresse courriel pour l’ensemble de vos communications :',
   'reoEmail.highlyCompetitiveNote.html':
     '<strong>* Très Contingenté :</strong> Ces métiers reçoivent une très grande quantité de candidatures à chaque année, et nous préférons que vous soyez préparés à un potentiel refus dû à la compétitivité de ces métiers.',
   'reoEmail.highlyCompetitiveNote.plain':
@@ -434,12 +446,24 @@ export const EMAILS_REORIENTATION_EN: TranslationDictionary = {
     ') to upload the transcripts from your country of origin (in their original language if in English or French, or accompanied by an official translation if needed);',
   'reoEmail.nextSteps.itemReply':
     'Reply directly to this email with your reorientation choice or your new occupation choices to update your file.',
+  // @temporary-portal-offline
+  'reoEmail.nextSteps.quebecOfflineMergedWithDocs':
+    'Due to the high volume of applications, we must prioritize files where all tasks are completed. We therefore invite you to send us your reorientation choice or your new occupation choices, along with all required documents, by email to the address corresponding to your region. To facilitate the processing of your file, please use a single email address for all your communications:',
+  // @temporary-portal-offline
+  'reoEmail.nextSteps.quebecOfflineMergedNoDocs':
+    'Due to the high volume of applications, we must prioritize files where all tasks are completed. We therefore invite you to send us your reorientation choice or your new occupation choices by email to the address corresponding to your region. To facilitate the processing of your file, please use a single email address for all your communications:',
   'reoEmail.conclusion.prPrefix':
     'Additionally, if you have not already done so, please return to your portal (',
   'reoEmail.conclusion.prSuffix':
     ') to upload your transcripts from your country of origin. These must be in English or French, or accompanied by an official translation if necessary.',
   'reoEmail.conclusion.thanks':
     'Thank you for your interest in the Canadian Armed Forces. Please inform us of your decision by replying directly to this email in order to continue or update your file.',
+  // @temporary-portal-offline
+  'reoEmail.conclusion.thanksQuebecOfflineWithDocs':
+    'Thank you for your interest in the Canadian Armed Forces. Please inform us of your decision and send us all required documents by email to the address corresponding to your region in order to continue or update your file. To facilitate the processing of your file, please use a single email address for all your communications:',
+  // @temporary-portal-offline
+  'reoEmail.conclusion.thanksQuebecOfflineNoDocs':
+    'Thank you for your interest in the Canadian Armed Forces. Please inform us of your decision by email to the address corresponding to your region in order to continue or update your file. To facilitate the processing of your file, please use a single email address for all your communications:',
   'reoEmail.highlyCompetitiveNote.html':
     '<strong>* Highly Competitive:</strong> These occupations receive a very large number of applications each year, and we prefer that you be prepared for a potential refusal due to the competitiveness of these occupations.',
   'reoEmail.highlyCompetitiveNote.plain':

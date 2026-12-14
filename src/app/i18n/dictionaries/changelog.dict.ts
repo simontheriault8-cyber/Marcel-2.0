@@ -37,6 +37,18 @@ export const CHANGELOG_FR: TranslationDictionary = {
   'changelog.resetFilters': 'Réinitialiser les filtres',
 
   // Changelog Entries (newest first)
+  'changelog.entry.2026_12_14_quebec_offline_merged_regional_email.title': 'Fusion du paragraphe des prochaines étapes avec les courriels régionaux (AOR Québec)',
+  'changelog.entry.2026_12_14_quebec_offline_merged_regional_email.summary': "En mode portail hors ligne dans l'AOR de Québec (volet Recruteur), fusion temporaire du paragraphe des prochaines étapes et de la conclusion des courriels de réorientation et PFOR avec la liste des adresses courriel régionales, en remplaçant l'invitation à répondre directement au courriel par l'envoi à l'adresse courriel de la région, en français et en anglais.",
+
+  'changelog.entry.2026_12_14_remove_portal_link_sentences.title': 'Retrait temporaire des phrases avec le lien du portail dans les courriels',
+  'changelog.entry.2026_12_14_remove_portal_link_sentences.summary': "Pendant que le portail du postulant est hors ligne, retrait temporaire dans l'ensemble des courriels (tâches, réorientation, dossiers conformes, rappels, premier contact et évaluation médicale) des phrases invitant les postulants à se rendre sur leur portail avec le lien de connexion, en français et en anglais.",
+
+  'changelog.entry.2026_12_14_pfor_experience_panel_visibility_fix.title': "Correction de l'affichage du panneau Expérience en réorientation PFOR",
+  'changelog.entry.2026_12_14_pfor_experience_panel_visibility_fix.summary': "Correction d'un problème d'affichage empêchant l'apparition du panneau Expérience et des pastilles de tests supplémentaires (ECE, ESOM, CEOPM et CSPN) dans l'onglet de réorientation PFOR et en mode Postulant PFOR lorsque des métiers concernés sont sélectionnés au dossier.",
+
+  'changelog.entry.2026_12_14_pfor_extra_tests_experience_panel.title': 'Affichage du panneau Expérience et des tests supplémentaires en réorientation PFOR',
+  'changelog.entry.2026_12_14_pfor_extra_tests_experience_panel.summary': "Dans l'onglet de réorientation PFOR, ajout automatique du panneau Expérience avec les pastilles des tests supplémentaires correspondants (ECE, ESOM, CEOPM et CSPN) dès qu'un métier concerné est sélectionné dans les choix de métiers actuels au dossier, avec intégration complète dans l'évaluation d'admissibilité, les notes et les courriels.",
+
   'changelog.entry.2026_12_14_citizenship_missing_from_file_reasons.title': "Ajout du motif « Inexistant au dossier » pour les preuves de citoyenneté et de résidence permanente",
   'changelog.entry.2026_12_14_citizenship_missing_from_file_reasons.summary': "Ajout du motif de rejet « Inexistant au dossier » pour les documents Certificat de naissance, Certificat de citoyenneté et Carte de résident permanent, avec instructions aux postulants et notes de registre en français et en anglais.",
 
@@ -162,6 +174,18 @@ export const CHANGELOG_EN: TranslationDictionary = {
   'changelog.resetFilters': 'Reset filters',
 
   // Changelog Entries (newest first)
+  'changelog.entry.2026_12_14_quebec_offline_merged_regional_email.title': 'Merged next steps paragraph with regional emails (Quebec AOR)',
+  'changelog.entry.2026_12_14_quebec_offline_merged_regional_email.summary': 'While the applicant portal is offline in the Quebec AOR (Recruiter stream), temporarily merged the next steps and conclusion paragraphs in reorientation and ROTP emails with the list of regional email addresses, instructing applicants to write to their regional email address instead of replying directly to the email, in both French and English.',
+
+  'changelog.entry.2026_12_14_remove_portal_link_sentences.title': 'Temporary removal of portal link sentences across all emails',
+  'changelog.entry.2026_12_14_remove_portal_link_sentences.summary': 'While the applicant portal is offline, temporarily removed sentences directing applicants to visit or log in to their portal along with the login link across all emails (task rejections, reorientation, compliant files, reminders, first contact, and medical evaluation), in both French and English.',
+
+  'changelog.entry.2026_12_14_pfor_experience_panel_visibility_fix.title': 'Fixed Experience panel visibility in ROTP reorientation',
+  'changelog.entry.2026_12_14_pfor_experience_panel_visibility_fix.summary': 'Fixed a layout issue that prevented the Experience panel and additional selection test cards (ECE, ESOM, CEOPM, and CSPN) from appearing in the ROTP reorientation tab and ROTP applicant mode when matching occupations are selected on file.',
+
+  'changelog.entry.2026_12_14_pfor_extra_tests_experience_panel.title': 'Display of the Experience panel and additional selection tests in ROTP reorientation',
+  'changelog.entry.2026_12_14_pfor_extra_tests_experience_panel.summary': 'In the ROTP reorientation tab, added automatic display of the Experience panel with the matching additional selection test cards (ECE, ESOM, CEOPM, and CSPN) whenever a corresponding occupation is selected in the current file choices, fully integrated into eligibility checks, notes, and emails.',
+
   'changelog.entry.2026_12_14_citizenship_missing_from_file_reasons.title': 'Added “Missing from file” reason for citizenship and permanent residence documents',
   'changelog.entry.2026_12_14_citizenship_missing_from_file_reasons.summary': 'Added the “Missing from file” rejection reason for the Birth Certificate, Citizenship Certificate, and Permanent Resident Card documents, including applicant instructions and registry notes in both French and English.',
 
