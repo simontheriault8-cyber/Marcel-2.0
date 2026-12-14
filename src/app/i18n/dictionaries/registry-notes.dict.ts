@@ -483,8 +483,8 @@ export const REJECTION_REASONS_LOG_NOTES: Record<string, RejectionReasonLogNote>
     en: 'Front/back missing on proof of citizenship'
   },
   'cit_inexist': {
-    fr: 'Aucune preuve de citoyenneté au dossier',
-    en: 'No proof of citizenship on file'
+    fr: 'Aucun certificat de citoyenneté au dossier',
+    en: 'No citizenship certificate on file'
   },
   'cit_maj': {
     fr: 'Mise à jour de la preuve de citoyenneté',
@@ -1070,6 +1070,10 @@ export const REJECTION_REASONS_LOG_NOTES: Record<string, RejectionReasonLogNote>
   'pr_incomplet': {
     fr: 'Carte de résident permanent incomplète',
     en: 'Permanent Resident card incomplete'
+  },
+  'pr_inexist': {
+    fr: 'Aucune carte de résident permanent au dossier',
+    en: 'No permanent resident card on file'
   },
   'pr_maj': {
     fr: 'Mise à jour de la carte de résident permanent',

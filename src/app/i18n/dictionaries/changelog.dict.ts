@@ -37,6 +37,9 @@ export const CHANGELOG_FR: TranslationDictionary = {
   'changelog.resetFilters': 'Réinitialiser les filtres',
 
   // Changelog Entries (newest first)
+  'changelog.entry.2026_12_14_citizenship_missing_from_file_reasons.title': "Ajout du motif « Inexistant au dossier » pour les preuves de citoyenneté et de résidence permanente",
+  'changelog.entry.2026_12_14_citizenship_missing_from_file_reasons.summary': "Ajout du motif de rejet « Inexistant au dossier » pour les documents Certificat de naissance, Certificat de citoyenneté et Carte de résident permanent, avec instructions aux postulants et notes de registre en français et en anglais.",
+
   'changelog.entry.2026_12_14_pr_ineligible_email_update.title': "Mise à jour du courriel d'inadmissibilité pour les résidents permanents",
   'changelog.entry.2026_12_14_pr_ineligible_email_update.summary': "Actualisation du courriel d'inadmissibilité des résidents permanents (< 3 ans) dans la banque de courriels et dans les onglets de réorientation afin de préciser la capture d'écran et la durée totale requises du calculateur IRCC ainsi que la prise en compte du temps passé au Canada avant la résidence permanente (0,5 jour par jour jusqu'à 365 jours avec pièces justificatives), en français et en anglais.",
 
@@ -159,6 +162,9 @@ export const CHANGELOG_EN: TranslationDictionary = {
   'changelog.resetFilters': 'Reset filters',
 
   // Changelog Entries (newest first)
+  'changelog.entry.2026_12_14_citizenship_missing_from_file_reasons.title': 'Added “Missing from file” reason for citizenship and permanent residence documents',
+  'changelog.entry.2026_12_14_citizenship_missing_from_file_reasons.summary': 'Added the “Missing from file” rejection reason for the Birth Certificate, Citizenship Certificate, and Permanent Resident Card documents, including applicant instructions and registry notes in both French and English.',
+
   'changelog.entry.2026_12_14_pr_ineligible_email_update.title': 'Updated Permanent Resident ineligibility email',
   'changelog.entry.2026_12_14_pr_ineligible_email_update.summary': 'Updated the Permanent Resident (< 3 years) ineligibility email in both the email bank and reorientation tabs to specify the required IRCC calculator screenshot and total duration, as well as how pre-permanent-residence time in Canada is counted (0.5 days per day up to 365 days with supporting documents), in both French and English.',
 

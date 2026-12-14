@@ -80,6 +80,15 @@ export const TASKS_CITOYENNETE: Task[] = [
               logNoteEn: "Birth certificate is a black and white photocopy",
             },
             {
+              id: "naiss_inexist",
+              labelFr: EMAILS_REJECTIONS_FR["naissInexist.label"],
+              labelEn: EMAILS_REJECTIONS_EN["naissInexist.label"],
+              instructionFr: EMAILS_REJECTIONS_FR["naissInexist.instruction"],
+              instructionEn: EMAILS_REJECTIONS_EN["naissInexist.instruction"],
+              logNoteFr: "Aucun certificat de naissance au dossier",
+              logNoteEn: "No birth certificate on file",
+            },
+            {
               id: "naiss_maj",
               labelFr: "Mise à jour du document",
               labelEn: "Document update",
@@ -156,6 +165,15 @@ export const TASKS_CITOYENNETE: Task[] = [
               instructionEn: EMAILS_REJECTIONS_EN["citPhotocopie.instruction"],
               logNoteFr: "Certificat de citoyenneté est une photocopie en noir et blanc",
               logNoteEn: "Citizenship certificate is a black and white photocopy",
+            },
+            {
+              id: "cit_inexist",
+              labelFr: EMAILS_REJECTIONS_FR["citInexist.label"],
+              labelEn: EMAILS_REJECTIONS_EN["citInexist.label"],
+              instructionFr: EMAILS_REJECTIONS_FR["citInexist.instruction"],
+              instructionEn: EMAILS_REJECTIONS_EN["citInexist.instruction"],
+              logNoteFr: "Aucun certificat de citoyenneté au dossier",
+              logNoteEn: "No citizenship certificate on file",
             },
             {
               id: "cit_maj",
@@ -272,6 +290,15 @@ export const TASKS_CITOYENNETE: Task[] = [
               instructionEn:
                 "The document is incomplete in the photo, or it is not fully visible. Please upload a photo of the document, ensuring the image is sharp, without glare, and all information is clearly visible.",
               logNoteFr: "Carte de résident permanent incomplète",
+            },
+            {
+              id: "pr_inexist",
+              labelFr: EMAILS_REJECTIONS_FR["prInexist.label"],
+              labelEn: EMAILS_REJECTIONS_EN["prInexist.label"],
+              instructionFr: EMAILS_REJECTIONS_FR["prInexist.instruction"],
+              instructionEn: EMAILS_REJECTIONS_EN["prInexist.instruction"],
+              logNoteFr: "Aucune carte de résident permanent au dossier",
+              logNoteEn: "No permanent resident card on file",
             },
             {
               id: "pr_maj",

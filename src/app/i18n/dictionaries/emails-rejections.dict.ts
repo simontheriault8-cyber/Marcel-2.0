@@ -59,6 +59,15 @@ export const EMAILS_REJECTIONS_FR: TranslationDictionary = {
     "Le document fourni n'est pas une preuve du statut de citoyenneté. Vous devez fournir soit un certificat de naissance d'une province canadienne, soit un certificat de citoyenneté canadienne, soit une carte de citoyenneté canadienne ou une carte de résident permanent.",
   'idInvalideAutre.instruction':
     "Ce document n'est pas une pièce d'identité valide pour la demande d'emploi avec les Forces armées canadiennes. Veuillez téléverser une pièce d'identité avec photo émise par le gouvernement canadien (ex. : permis de conduire d'une province canadienne, carte d'assurance maladie sauf celle de l'Ontario, passeport canadien, etc.).",
+  'naissInexist.label': 'Inexistant au dossier',
+  'naissInexist.instruction':
+    "Votre certificat de naissance ne se trouve pas à votre dossier. Veuillez prendre une photo de votre certificat de naissance et la téléverser sur votre portail en ligne. Assurez-vous que l'image est nette, sans reflet et que toutes les informations sont clairement visibles.",
+  'citInexist.label': 'Inexistant au dossier',
+  'citInexist.instruction':
+    "Votre certificat de citoyenneté ne se trouve pas à votre dossier. Veuillez prendre une photo de votre certificat de citoyenneté et la téléverser sur votre portail en ligne. Assurez-vous que l'image est nette, sans reflet et que toutes les informations sont clairement visibles.",
+  'prInexist.label': 'Inexistant au dossier',
+  'prInexist.instruction':
+    "Votre carte de résident permanent ne se trouve pas à votre dossier. Veuillez prendre une photo du recto et du verso de votre carte de résident permanent et la téléverser sur votre portail en ligne. Assurez-vous que l'image est nette, sans reflet et que toutes les informations sont clairement visibles.",
 };
 
 export const EMAILS_REJECTIONS_EN: TranslationDictionary = {
@@ -120,4 +129,13 @@ export const EMAILS_REJECTIONS_EN: TranslationDictionary = {
     'The document provided is not proof of citizenship status. You must provide either a birth certificate from a Canadian province, a Canadian citizenship certificate, a Canadian citizenship card, or a permanent resident card.',
   'idInvalideAutre.instruction':
     "This document is not a valid piece of identification for an employment application with the Canadian Armed Forces. Please upload a Canadian government-issued photo ID (e.g., driver's licence from a Canadian province, health insurance card except Ontario's, Canadian passport, etc.).",
+  'naissInexist.label': 'Missing from file',
+  'naissInexist.instruction':
+    'Your birth certificate is missing from your file. Please take a photo of your birth certificate and upload it to your online portal. Ensure the image is sharp, without glare, and all information is clearly visible.',
+  'citInexist.label': 'Missing from file',
+  'citInexist.instruction':
+    'Your citizenship certificate is missing from your file. Please take a photo of your citizenship certificate and upload it to your online portal. Ensure the image is sharp, without glare, and all information is clearly visible.',
+  'prInexist.label': 'Missing from file',
+  'prInexist.instruction':
+    'Your permanent resident card is missing from your file. Please take a photo of the front and back of your permanent resident card and upload it to your online portal. Ensure the image is sharp, without glare, and all information is clearly visible.',
 };

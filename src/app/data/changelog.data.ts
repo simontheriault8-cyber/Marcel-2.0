@@ -6,6 +6,14 @@ import { ChangelogEntry } from '../models/changelog.models';
  */
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: '2026_12_14_citizenship_missing_from_file_reasons',
+    date: '2026-12-14',
+    category: 'added',
+    scope: 'recruiter',
+    titleKey: 'changelog.entry.2026_12_14_citizenship_missing_from_file_reasons.title',
+    summaryKey: 'changelog.entry.2026_12_14_citizenship_missing_from_file_reasons.summary',
+  },
+  {
     id: '2026_12_14_pr_ineligible_email_update',
     date: '2026-12-14',
     category: 'changed',
