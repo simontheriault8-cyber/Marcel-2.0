@@ -259,6 +259,9 @@ export class PforComponent {
       if (s && !s.isAgeAdmissible) {
         reasons.push(s.ageReason);
       }
+      if (s && !s.isCitizenshipAdmissible) {
+        reasons.push("Pour diverses raisons, ce métier n'est pas accessible aux résidents permanents.");
+      }
       if (s && !s.isEducationAdmissible && s.educationReason) {
         reasons.push(s.educationReason);
       }
@@ -314,6 +317,9 @@ export class PforComponent {
       const s = this.evaluateJobAdmissibility(id);
       if (s && !s.isAgeAdmissible) {
         reasons.push(s.ageReasonEn);
+      }
+      if (s && !s.isCitizenshipAdmissible) {
+        reasons.push("For various reasons, this occupation is not open to permanent residents.");
       }
       if (s && !s.isEducationAdmissible && s.educationReasonEn) {
         reasons.push(s.educationReasonEn);
@@ -755,7 +761,8 @@ export class PforComponent {
               const admFr = this.getCmrAdmittedDomainsFr();
               reasonsFr.push(`Requiert admission au CMR en ${reqFr} (actuellement admis en : ${admFr || "aucun"}).`);
               reasonsEn.push(`Requires admission to RMC in ${this.getCmrJobRequiredDomainsEn(id)}.`);
-            } else if (!hasPfor || isPforClosed) {
+            }
+            if (!hasPfor || isPforClosed) {
               reasonsFr.push("Il n'y a plus de postes disponibles pour ce métier dans le cadre du Programme de formation des officiers de la force régulière (PFOR).");
               reasonsEn.push("There are no longer positions available for this occupation under the Regular Officer Training Plan (ROTP).");
             }

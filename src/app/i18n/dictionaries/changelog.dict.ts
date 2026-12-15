@@ -37,6 +37,9 @@ export const CHANGELOG_FR: TranslationDictionary = {
   'changelog.resetFilters': 'Réinitialiser les filtres',
 
   // Changelog Entries (newest first)
+  'changelog.entry.2026_12_15_pfor_attentes_truthful_note.title': 'Correction de la note au registre en gestion des attentes PFOR',
+  'changelog.entry.2026_12_15_pfor_attentes_truthful_note.summary': "Lorsqu'au moins un métier au dossier est en gestion des attentes (PFOR), la note au registre reflète désormais fidèlement la situation réelle de chaque métier au dossier, tout comme le courriel (places disponibles comblées ou traitement fermé pour les métiers en gestion des attentes, ainsi que les motifs d'inadmissibilité réels comme le domaine d'admission au CMR, l'âge, la citoyenneté, les limitations médicales ou les tests supplémentaires pour chaque métier), en français et en anglais.",
+
   'changelog.entry.2026_12_15_postulant_papier_email.title': "Ajout du courriel « Postulant papier » (SEAF / QDrogue) pour l'AOR de Québec",
   'changelog.entry.2026_12_15_postulant_papier_email.summary': "Dans le cadre de la panne temporaire du portail pour l'AOR de Québec, ajout d'un nouveau modèle « Postulant papier (SEAF / QDrogue) » dans la banque de courriels des volets Recruteur et Gestionnaire de dossier, avec une case à cocher dans l'en-tête du panneau pour inclure ou exclure le questionnaire sur la consommation de drogues (QDrogue) et ajuster automatiquement la note au registre, en français et en anglais.",
 
@@ -180,6 +183,9 @@ export const CHANGELOG_EN: TranslationDictionary = {
   'changelog.resetFilters': 'Reset filters',
 
   // Changelog Entries (newest first)
+  'changelog.entry.2026_12_15_pfor_attentes_truthful_note.title': 'Fixed ROTP expectations management registry note accuracy',
+  'changelog.entry.2026_12_15_pfor_attentes_truthful_note.summary': 'When at least one occupation on file is in expectations management (ROTP), the registry note now accurately reflects the actual status of each occupation on file just like the email (available positions filled or processing closed for expectations management trades, along with actual ineligibility reasons such as RMC admission stream, age, citizenship, medical limitations, or additional selection tests for each trade), in both French and English.',
+
   'changelog.entry.2026_12_15_postulant_papier_email.title': 'Added “Paper Applicant” email (SEAF / Drug Questionnaire) for the Quebec AOR',
   'changelog.entry.2026_12_15_postulant_papier_email.summary': 'During the temporary portal outage for the Quebec AOR, added a new “Paper Applicant (SEAF / Drug Questionnaire)” template to the email bank in both the Recruiter and File Manager streams, featuring a header checkbox to conditionally include the Drug Use Questionnaire (QDrogue) and automatically update the registry note, in both French and English.',
 

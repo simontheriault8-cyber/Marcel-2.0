@@ -11,6 +11,86 @@ import {
 } from "../../helpers/portal-offline-email.helper";
 import { generatePforNotYetEvaluatedNote } from "./pfor-not-yet-evaluated.generator";
 
+function stripTrailingPeriod(text: string): string {
+  return (text || "").replace(/\.+$/, "").trim();
+}
+
+function resolveRegNote(ctx: any, key: string, fallbackFr: string, fallbackEn: string, isEn: boolean): string {
+  if (ctx.i18n?.tLang) {
+    return ctx.i18n.tLang(key, isEn ? "en" : "fr");
+  }
+  if (ctx.i18n?.t) {
+    return ctx.i18n.t(key);
+  }
+  return isEn ? fallbackEn : fallbackFr;
+}
+
+function buildAttentesDossierJobParts(ctx: any, dossierIds: string[], isEn: boolean): string[] {
+  const parts: string[] = [];
+  for (const id of dossierIds) {
+    if (id === "00003") {
+      const noTrade = resolveRegNote(ctx, "regNotes.noTradeLabel", "Sans métier", "No trade", isEn);
+      parts.push(`(00003 : ${noTrade})`);
+      continue;
+    }
+
+    const reasons: string[] = [];
+    const inAttentes = ctx.jobService.isJobInGestionDesAttentes(id);
+    const s = ctx.evaluateJobAdmissibility(id);
+
+    if (inAttentes) {
+      const sit = ctx.getJobAttentesSituation(id);
+      reasons.push(
+        sit === 1
+          ? resolveRegNote(ctx, "regNotes.pforAttentesPositionsFilled", "Places disponibles comblées (Intake fermé)", "Available positions filled (Intake closed)", isEn)
+          : resolveRegNote(ctx, "regNotes.pforAttentesRemainingFilled", "Positions restantes comblées (Traitement fermé)", "Remaining positions filled (Processing closed)", isEn)
+      );
+    } else if (s && s.isJobClosed) {
+      const offersTradeInSelectedTrack =
+        ctx.pforType() === "cmr"
+          ? !!CMR_JOB_DOMAINS[id]
+          : ctx.jobService.hasPforProgram(id, ctx.currentSipPhase()) || ctx.jobService.isPforCivilJob(id);
+      if (offersTradeInSelectedTrack) {
+        const pforStatus = ctx.jobService.getJobPforStatus(id);
+        if (pforStatus && pforStatus.traitement === "f") {
+          reasons.push(resolveRegNote(ctx, "regNotes.pforClosedProcessing", "Fermé PFOR (Traitement fermé)", "ROTP closed (Processing closed)", isEn));
+        } else if (pforStatus && pforStatus.admission === "f") {
+          reasons.push(resolveRegNote(ctx, "regNotes.pforClosedIntake", "Fermé PFOR (Intake fermé)", "ROTP closed (Intake closed)", isEn));
+        } else {
+          reasons.push(resolveRegNote(ctx, "regNotes.pforClosedNoPositions", "Aucun poste disponible (PFOR fermé)", "No positions available (ROTP closed)", isEn));
+        }
+      }
+    }
+
+    if (s) {
+      if (!s.isAgeAdmissible) {
+        const ageTxt = stripTrailingPeriod(isEn ? s.ageReasonEn : s.ageReason);
+        if (ageTxt) reasons.push(ageTxt);
+      }
+      if (!s.isCitizenshipAdmissible) {
+        reasons.push(resolveRegNote(ctx, "regNotes.notOpenToPr", "Non accessible aux résidents permanents", "Not open to permanent residents", isEn));
+      }
+      if (!s.isEducationAdmissible) {
+        const eduTxt = stripTrailingPeriod(isEn ? s.educationReasonEn : s.educationReason);
+        if (eduTxt) reasons.push(eduTxt);
+      }
+      if (!s.isMedicalAdmissible) {
+        reasons.push(resolveRegNote(ctx, "regNotes.medicalLimitation", "Limitation médicale", "Medical limitation", isEn));
+      }
+      if (s.isExtraTestRequired && !s.isExtraTestAdmissible && (s.extraTestReasonFr || s.extraTestReasonEn)) {
+        reasons.push(`Test ${s.extraTestName}`);
+      }
+    }
+
+    if (reasons.length === 0) {
+      reasons.push(resolveRegNote(ctx, "regNotes.eligibleLabel", "Admissible", "Eligible", isEn));
+    }
+
+    parts.push(`(${id} : ${reasons.join(", ")})`);
+  }
+  return parts;
+}
+
 export function generatePforNoteRegistry(this: any): string {
     const isEn = this.i18n ? this.i18n.isEn() : false;
 
@@ -41,28 +121,23 @@ export function generatePforNoteRegistry(this: any): string {
       if (this.isCandidateTooOld()) {
         admissionPart = isEn ? "ROTP - Age limit exceeded" : "PFOR - Âge limite dépassé";
       } else if (this.pforType() === "cmr") {
-        const cmrDomains = isEn ? this.getCmrAdmittedDomainsAttentesEn() : this.getCmrAdmittedDomainsNoteFr();
-        if (cmrDomains) {
-          admissionPart = isEn ? `Admitted RMC (${cmrDomains})` : `Admis CMR (${cmrDomains})`;
+        if (this.cmrRefused()) {
+          admissionPart = isEn ? "RMC admission refusal" : "Refus d'admission CMR";
+        } else if (this.cmrMinCriteriaNotMet()) {
+          admissionPart = isEn ? "ROTP minimum criteria not met (Missing high school diploma)" : "Critère minimal PFOR non rencontré (DES manquant)";
         } else {
-          admissionPart = isEn ? "ROTP RMC" : "PFOR CMR";
+          const cmrDomains = isEn ? this.getCmrAdmittedDomainsAttentesEn() : this.getCmrAdmittedDomainsNoteFr();
+          if (cmrDomains) {
+            admissionPart = isEn ? `Admitted RMC (${cmrDomains})` : `Admis CMR (${cmrDomains})`;
+          } else {
+            admissionPart = isEn ? "ROTP RMC" : "PFOR CMR";
+          }
         }
       } else {
         admissionPart = isEn ? "Civil ROTP" : "PFOR Civil";
       }
 
-      const jobParts: string[] = [];
-      for (const id of dossierIds) {
-        if (id === "00003") {
-          jobParts.push(isEn ? "00003 - No trade" : "00003 - Sans métier");
-        } else {
-          const sit = this.getJobAttentesSituation(id);
-          const sitLabel = isEn
-            ? (sit === 1 ? "Intake closed" : "Processing closed")
-            : (sit === 1 ? "Intake fermé" : "Traitement fermé");
-          jobParts.push(`${id} - ${sitLabel}`);
-        }
-      }
+      const jobParts = buildAttentesDossierJobParts(this, dossierIds, isEn);
       const jobsFormatted =
         jobParts.length > 0 ? jobParts.join(", ") : (isEn ? "no trade selected" : "aucun métier sélectionné");
 

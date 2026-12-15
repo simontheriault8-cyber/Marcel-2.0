@@ -6,6 +6,14 @@ import { ChangelogEntry } from '../models/changelog.models';
  */
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: '2026_12_15_pfor_attentes_truthful_note',
+    date: '2026-12-15',
+    category: 'fixed',
+    scope: 'recruiter',
+    titleKey: 'changelog.entry.2026_12_15_pfor_attentes_truthful_note.title',
+    summaryKey: 'changelog.entry.2026_12_15_pfor_attentes_truthful_note.summary',
+  },
+  {
     id: '2026_12_15_postulant_papier_email',
     date: '2026-12-15',
     category: 'added',

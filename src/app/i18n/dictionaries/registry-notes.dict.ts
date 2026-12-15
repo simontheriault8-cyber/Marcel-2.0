@@ -111,6 +111,15 @@ export const REGISTRY_NOTES_FR: TranslationDictionary = {
   'regNotes.possibleWaiver': 'Dispense possible',
   'regNotes.postulantPapierSeaf': 'Étape 1 (en cours) - Postulant papier, courriel SEAF envoyé.',
   'regNotes.postulantPapierSeafQdrogue': 'Étape 1 (en cours) - Postulant papier, courriel SEAF et QDrogue envoyé.',
+  'regNotes.pforAttentesPositionsFilled': 'Places disponibles comblées (Intake fermé)',
+  'regNotes.pforAttentesRemainingFilled': 'Positions restantes comblées (Traitement fermé)',
+  'regNotes.pforClosedProcessing': 'Fermé PFOR (Traitement fermé)',
+  'regNotes.pforClosedIntake': 'Fermé PFOR (Intake fermé)',
+  'regNotes.pforClosedNoPositions': 'Aucun poste disponible (PFOR fermé)',
+  'regNotes.notOpenToPr': 'Non accessible aux résidents permanents',
+  'regNotes.medicalLimitation': 'Limitation médicale',
+  'regNotes.eligibleLabel': 'Admissible',
+  'regNotes.noTradeLabel': 'Sans métier',
 };
 
 export const REGISTRY_NOTES_EN: TranslationDictionary = {
@@ -224,6 +233,15 @@ export const REGISTRY_NOTES_EN: TranslationDictionary = {
   'regNotes.possibleWaiver': 'Possible waiver',
   'regNotes.postulantPapierSeaf': 'Step 1 (In progress) - Paper applicant, SEAF email sent.',
   'regNotes.postulantPapierSeafQdrogue': 'Step 1 (In progress) - Paper applicant, SEAF and Drug Questionnaire email sent.',
+  'regNotes.pforAttentesPositionsFilled': 'Available positions filled (Intake closed)',
+  'regNotes.pforAttentesRemainingFilled': 'Remaining positions filled (Processing closed)',
+  'regNotes.pforClosedProcessing': 'ROTP closed (Processing closed)',
+  'regNotes.pforClosedIntake': 'ROTP closed (Intake closed)',
+  'regNotes.pforClosedNoPositions': 'No positions available (ROTP closed)',
+  'regNotes.notOpenToPr': 'Not open to permanent residents',
+  'regNotes.medicalLimitation': 'Medical limitation',
+  'regNotes.eligibleLabel': 'Eligible',
+  'regNotes.noTradeLabel': 'No trade',
 };
 
 /**
