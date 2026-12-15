@@ -37,6 +37,9 @@ export const CHANGELOG_FR: TranslationDictionary = {
   'changelog.resetFilters': 'Réinitialiser les filtres',
 
   // Changelog Entries (newest first)
+  'changelog.entry.2026_12_15_pfor_compliant_note_task_4_5.title': 'Ajout de « tâche 4.5 attribuée » dans la note PFOR conforme',
+  'changelog.entry.2026_12_15_pfor_compliant_note_task_4_5.summary': 'Pour un dossier PFOR tout conforme, ajout de la mention « tâche 4.5 attribuée » juste avant le Tag CCM dans la note générée, en français et en anglais.',
+
   'changelog.entry.2026_12_14_quebec_offline_merged_regional_email.title': 'Fusion du paragraphe des prochaines étapes avec les courriels régionaux (AOR Québec)',
   'changelog.entry.2026_12_14_quebec_offline_merged_regional_email.summary': "En mode portail hors ligne dans l'AOR de Québec (volet Recruteur), fusion temporaire du paragraphe des prochaines étapes et de la conclusion des courriels de réorientation et PFOR avec la liste des adresses courriel régionales, en remplaçant l'invitation à répondre directement au courriel par l'envoi à l'adresse courriel de la région, en français et en anglais.",
 
@@ -174,6 +177,9 @@ export const CHANGELOG_EN: TranslationDictionary = {
   'changelog.resetFilters': 'Reset filters',
 
   // Changelog Entries (newest first)
+  'changelog.entry.2026_12_15_pfor_compliant_note_task_4_5.title': 'Added “task 4.5 assigned” to the compliant ROTP note',
+  'changelog.entry.2026_12_15_pfor_compliant_note_task_4_5.summary': 'For a fully compliant ROTP file, added the mention “task 4.5 assigned” right before the MCC Tag in the generated registry note, in both French and English.',
+
   'changelog.entry.2026_12_14_quebec_offline_merged_regional_email.title': 'Merged next steps paragraph with regional emails (Quebec AOR)',
   'changelog.entry.2026_12_14_quebec_offline_merged_regional_email.summary': 'While the applicant portal is offline in the Quebec AOR (Recruiter stream), temporarily merged the next steps and conclusion paragraphs in reorientation and ROTP emails with the list of regional email addresses, instructing applicants to write to their regional email address instead of replying directly to the email, in both French and English.',
 

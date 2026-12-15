@@ -6,6 +6,14 @@ import { ChangelogEntry } from '../models/changelog.models';
  */
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: '2026_12_15_pfor_compliant_note_task_4_5',
+    date: '2026-12-15',
+    category: 'changed',
+    scope: 'recruiter',
+    titleKey: 'changelog.entry.2026_12_15_pfor_compliant_note_task_4_5.title',
+    summaryKey: 'changelog.entry.2026_12_15_pfor_compliant_note_task_4_5.summary',
+  },
+  {
     id: '2026_12_14_quebec_offline_merged_regional_email',
     date: '2026-12-14',
     category: 'changed',
