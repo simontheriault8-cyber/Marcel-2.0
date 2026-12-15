@@ -37,6 +37,9 @@ export const CHANGELOG_FR: TranslationDictionary = {
   'changelog.resetFilters': 'Réinitialiser les filtres',
 
   // Changelog Entries (newest first)
+  'changelog.entry.2026_12_15_postulant_papier_email.title': "Ajout du courriel « Postulant papier » (SEAF / QDrogue) pour l'AOR de Québec",
+  'changelog.entry.2026_12_15_postulant_papier_email.summary': "Dans le cadre de la panne temporaire du portail pour l'AOR de Québec, ajout d'un nouveau modèle « Postulant papier (SEAF / QDrogue) » dans la banque de courriels des volets Recruteur et Gestionnaire de dossier, avec une case à cocher dans l'en-tête du panneau pour inclure ou exclure le questionnaire sur la consommation de drogues (QDrogue) et ajuster automatiquement la note au registre, en français et en anglais.",
+
   'changelog.entry.2026_12_15_pfor_compliant_note_task_4_5.title': 'Ajout de « tâche 4.5 attribuée » dans la note PFOR conforme',
   'changelog.entry.2026_12_15_pfor_compliant_note_task_4_5.summary': 'Pour un dossier PFOR tout conforme, ajout de la mention « tâche 4.5 attribuée » juste avant le Tag CCM dans la note générée, en français et en anglais.',
 
@@ -177,6 +180,9 @@ export const CHANGELOG_EN: TranslationDictionary = {
   'changelog.resetFilters': 'Reset filters',
 
   // Changelog Entries (newest first)
+  'changelog.entry.2026_12_15_postulant_papier_email.title': 'Added “Paper Applicant” email (SEAF / Drug Questionnaire) for the Quebec AOR',
+  'changelog.entry.2026_12_15_postulant_papier_email.summary': 'During the temporary portal outage for the Quebec AOR, added a new “Paper Applicant (SEAF / Drug Questionnaire)” template to the email bank in both the Recruiter and File Manager streams, featuring a header checkbox to conditionally include the Drug Use Questionnaire (QDrogue) and automatically update the registry note, in both French and English.',
+
   'changelog.entry.2026_12_15_pfor_compliant_note_task_4_5.title': 'Added “task 4.5 assigned” to the compliant ROTP note',
   'changelog.entry.2026_12_15_pfor_compliant_note_task_4_5.summary': 'For a fully compliant ROTP file, added the mention “task 4.5 assigned” right before the MCC Tag in the generated registry note, in both French and English.',
 

@@ -60,7 +60,9 @@ import * as VerifNotesGen from "./app/generators/verification-notes.generator";
 import * as CompliantEmailGen from "./app/generators/compliant-dossier-email.generator";
 import * as OffreEnrolementGen from "./app/generators/offre-enrolement.generator";
 import * as GdEmailBankGen from "./app/generators/gd-email-bank-ceremonie.generator";
+import * as PostulantPapierGen from "./app/generators/postulant-papier-email.generator";
 import * as TaskRejectionsGen from "./app/generators/task-rejections-combined.generator";
+import { PORTAL_OFFLINE_MODE } from "./app/data/portal-status.config";
 import { APP_COMPONENT_TEMPLATE } from "./app/templates/app.template";
 import * as TaskComplianceHelper from "./app/helpers/task-compliance-state.helper";
 import * as GdOffreActionsHelper from "./app/helpers/gd-offre-actions.helper";
@@ -87,6 +89,8 @@ export class AppComponent implements OnInit {
   public versionCheck = inject(VersionCheckService);
   public aorService = inject(AorService);
   public quebecDetachmentService = inject(QuebecDetachmentService);
+  // @temporary-portal-offline
+  readonly portalOfflineMode = PORTAL_OFFLINE_MODE;
 
   // Dossier Jobs Panel Dropdown States
   dossierDropdownOpen1 = signal<boolean>(false);
@@ -1015,9 +1019,14 @@ export class AppComponent implements OnInit {
     reason: RejectionReason,) { return TaskComplianceHelper.shouldShowReason.call(this, task, doc, reason); }
   // Email Bank & Reminder State
   selectedEmailBankTemplate = signal<string>("");
+  postulantPapierIncludeQdrogue = signal<boolean>(false);
   isEmailBankDropdownOpen = signal<boolean>(false);
 
   forceGeneralReminder = computed(() => this.selectedEmailBankTemplate() === "general_reminder");
+
+  togglePostulantPapierQdrogue() {
+    this.postulantPapierIncludeQdrogue.update((v) => !v);
+  }
 
   toggleEmailBankDropdown(event?: Event) {
     if (event) {
@@ -1031,6 +1040,9 @@ export class AppComponent implements OnInit {
       this.selectedEmailBankTemplate.set("");
     } else {
       this.selectedEmailBankTemplate.set(templateId);
+    }
+    if (this.selectedEmailBankTemplate() !== 'postulant_papier') {
+      this.postulantPapierIncludeQdrogue.set(false);
     }
     this.inapteMedicalAttemptedExport.set(false);
     this.isEmailBankDropdownOpen.set(false);
@@ -1462,6 +1474,8 @@ export class AppComponent implements OnInit {
   getDemandeSdpmConjointMilitaireEmailHtml() { return GdEmailBankGen.getDemandeSdpmConjointMilitaireEmailHtml.call(this); }
   getTestEsomConfirmationEmailPlain() { return GdEmailBankGen.getTestEsomConfirmationEmailPlain.call(this); }
   getTestEsomConfirmationEmailHtml() { return GdEmailBankGen.getTestEsomConfirmationEmailHtml.call(this); }
+  getPostulantPapierEmailPlain() { return PostulantPapierGen.getPostulantPapierEmailPlain.call(this); }
+  getPostulantPapierEmailHtml() { return PostulantPapierGen.getPostulantPapierEmailHtml.call(this); }
 
   // Check if current selection triggers a specific Email Scenario
   activeEmailScenario = computed<EmailScenario | null>(() => GdOffreActionsHelper.computeActiveEmailScenario.call(this));

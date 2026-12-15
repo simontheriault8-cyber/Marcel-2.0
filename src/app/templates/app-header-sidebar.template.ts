@@ -1111,6 +1111,24 @@ export const APP_HEADER_SIDEBAR_TEMPLATE = `
                           </svg>
                         }
                       </button>
+
+                      <!-- @temporary-portal-offline -->
+                      @if (portalOfflineMode && aorService.selectedAor() === 'quebec') {
+                        <button
+                          (click)="selectEmailBankTemplate('postulant_papier')"
+                          class="w-full text-left px-3 py-2 hover:bg-indigo-50 flex items-center justify-between gap-2 transition cursor-pointer border-t border-slate-100 mt-0.5 pt-2"
+                          [class.bg-indigo-50/80]="selectedEmailBankTemplate() === 'postulant_papier'"
+                          [class.font-bold]="selectedEmailBankTemplate() === 'postulant_papier'"
+                          [class.text-indigo-900]="selectedEmailBankTemplate() === 'postulant_papier'"
+                        >
+                          <span class="truncate">{{ i18n.t('emailBank.postulantPapier') }}</span>
+                          @if (selectedEmailBankTemplate() === 'postulant_papier') {
+                            <svg class="h-4 w-4 text-indigo-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                            </svg>
+                          }
+                        </button>
+                      }
                     } @else {
                       <button
                         (click)="selectEmailBankTemplate('tentative_offre_gd')"
@@ -1246,6 +1264,24 @@ export const APP_HEADER_SIDEBAR_TEMPLATE = `
                           </svg>
                         }
                       </button>
+
+                      <!-- @temporary-portal-offline -->
+                      @if (portalOfflineMode && aorService.selectedAor() === 'quebec') {
+                        <button
+                          (click)="selectEmailBankTemplate('postulant_papier')"
+                          class="w-full text-left px-3 py-2 hover:bg-indigo-50 flex items-center justify-between gap-2 transition cursor-pointer border-t border-slate-100 mt-0.5 pt-2"
+                          [class.bg-indigo-50/80]="selectedEmailBankTemplate() === 'postulant_papier'"
+                          [class.font-bold]="selectedEmailBankTemplate() === 'postulant_papier'"
+                          [class.text-indigo-900]="selectedEmailBankTemplate() === 'postulant_papier'"
+                        >
+                          <span class="truncate">{{ i18n.t('emailBank.postulantPapier') }}</span>
+                          @if (selectedEmailBankTemplate() === 'postulant_papier') {
+                            <svg class="h-4 w-4 text-indigo-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                            </svg>
+                          }
+                        </button>
+                      }
                     }
                   </div>
                 }

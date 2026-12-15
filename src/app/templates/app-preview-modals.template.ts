@@ -732,6 +732,23 @@ export const APP_PREVIEW_MODALS_TEMPLATE = `
               </h2>
 
               <div class="flex items-center gap-3">
+                <!-- @temporary-portal-offline -->
+                @if (portalOfflineMode && aorService.selectedAor() === 'quebec' && selectedEmailBankTemplate() === 'postulant_papier') {
+                  <label
+                    class="flex items-center gap-2 bg-indigo-50/80 hover:bg-indigo-100/80 border border-indigo-200 px-3 py-1.5 rounded-xl shadow-2xs cursor-pointer select-none transition-colors"
+                  >
+                    <input
+                      type="checkbox"
+                      [checked]="postulantPapierIncludeQdrogue()"
+                      (change)="togglePostulantPapierQdrogue()"
+                      class="h-3.5 w-3.5 rounded border-indigo-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer accent-indigo-600"
+                    />
+                    <span class="text-xs font-bold text-indigo-900 whitespace-nowrap">
+                      {{ i18n.t('preview.includeQdrogue') }}
+                    </span>
+                  </label>
+                }
+
                 <button
                   (click)="copyNote()"
                   class="text-xs bg-white hover:bg-slate-50 text-slate-700 px-3 py-1.5 rounded-md shadow-sm border border-slate-300 font-semibold transition-all active:scale-95 flex items-center gap-1.5"
@@ -1220,6 +1237,23 @@ export const APP_PREVIEW_MODALS_TEMPLATE = `
               </h2>
 
               <div class="flex items-center gap-3">
+                <!-- @temporary-portal-offline -->
+                @if (portalOfflineMode && aorService.selectedAor() === 'quebec' && selectedEmailBankTemplate() === 'postulant_papier') {
+                  <label
+                    class="flex items-center gap-2 bg-indigo-50/80 hover:bg-indigo-100/80 border border-indigo-200 px-3 py-1.5 rounded-xl shadow-2xs cursor-pointer select-none transition-colors"
+                  >
+                    <input
+                      type="checkbox"
+                      [checked]="postulantPapierIncludeQdrogue()"
+                      (change)="togglePostulantPapierQdrogue()"
+                      class="h-3.5 w-3.5 rounded border-indigo-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer accent-indigo-600"
+                    />
+                    <span class="text-xs font-bold text-indigo-900 whitespace-nowrap">
+                      {{ i18n.t('preview.includeQdrogue') }}
+                    </span>
+                  </label>
+                }
+
                 @if (selectedEmailBankTemplate() === 'test_esom_confirmation') {
                   <div class="flex items-center gap-2 bg-indigo-50/70 border border-indigo-200 px-3 py-1 rounded-xl shadow-2xs">
                     <label class="text-xs font-bold text-indigo-900 flex items-center gap-1.5 whitespace-nowrap">

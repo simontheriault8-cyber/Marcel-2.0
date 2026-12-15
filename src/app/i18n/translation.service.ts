@@ -14,6 +14,7 @@ import { EMAILS_REORIENTATION_FR, EMAILS_REORIENTATION_EN } from './dictionaries
 import { EMAILS_REJECTIONS_FR, EMAILS_REJECTIONS_EN } from './dictionaries/emails-rejections.dict';
 import { EMAILS_COMPLIANT_FR, EMAILS_COMPLIANT_EN } from './dictionaries/emails-compliant.dict';
 import { FOLLOW_UP_NOTE_FR, FOLLOW_UP_NOTE_EN } from './dictionaries/follow-up-note.dict';
+import { EMAILS_POSTULANT_PAPIER_FR, EMAILS_POSTULANT_PAPIER_EN } from './dictionaries/emails-postulant-papier.dict';
 import { CHANGELOG_FR, CHANGELOG_EN } from './dictionaries/changelog.dict';
 
 const STORAGE_KEY = 'marcel_app_lang';
@@ -56,6 +57,7 @@ export class TranslationService {
       ...EMAILS_REJECTIONS_FR,
       ...EMAILS_COMPLIANT_FR,
       ...FOLLOW_UP_NOTE_FR,
+      ...EMAILS_POSTULANT_PAPIER_FR,
       ...CHANGELOG_FR,
     },
     en: {
@@ -73,6 +75,7 @@ export class TranslationService {
       ...EMAILS_REJECTIONS_EN,
       ...EMAILS_COMPLIANT_EN,
       ...FOLLOW_UP_NOTE_EN,
+      ...EMAILS_POSTULANT_PAPIER_EN,
       ...CHANGELOG_EN,
     },
   };

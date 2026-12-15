@@ -162,6 +162,10 @@ export function resolveStandaloneCombinedEmail(
   if (tpl === "inapte_medical_omr") {
     return isPlain ? getInapteMedicalEmailPlain.call(context) : getInapteMedicalEmailHtml.call(context);
   }
+  // @temporary-portal-offline
+  if (tpl === "postulant_papier") {
+    return isPlain ? context.getPostulantPapierEmailPlain() : context.getPostulantPapierEmailHtml();
+  }
 
   const scenario = context.activeEmailScenario();
   if (scenario && (

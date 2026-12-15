@@ -57,6 +57,7 @@ export interface RoleSnapshot {
   collapsedGroups: Set<string>;
   forceGeneralReminder: boolean;
   selectedEmailBankTemplate?: string;
+  postulantPapierIncludeQdrogue?: boolean;
   triageMedicalRequis?: boolean;
   selectedDossierJobId1: string;
   selectedDossierJobId2: string;

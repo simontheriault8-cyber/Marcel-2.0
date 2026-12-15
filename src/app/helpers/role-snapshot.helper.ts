@@ -15,6 +15,7 @@ export function createSnapshot(this: any): RoleSnapshot {
       collapsedGroups: new Set(this.collapsedGroups()),
       forceGeneralReminder: this.forceGeneralReminder(),
       selectedEmailBankTemplate: this.selectedEmailBankTemplate(),
+      postulantPapierIncludeQdrogue: this.postulantPapierIncludeQdrogue(),
       triageMedicalRequis: this.triageMedicalRequis(),
       selectedDossierJobId1: this.sharedState.selectedDossierJobId1(),
       selectedDossierJobId2: this.sharedState.selectedDossierJobId2(),
@@ -128,6 +129,7 @@ export function applySnapshot(this: any, snapshot: RoleSnapshot) {
     this.compliantDocKeys.set(new Set(snapshot.compliantDocKeys));
     this.collapsedGroups.set(new Set(snapshot.collapsedGroups));
     this.selectedEmailBankTemplate.set(snapshot.selectedEmailBankTemplate || (snapshot.forceGeneralReminder ? 'general_reminder' : ''));
+    this.postulantPapierIncludeQdrogue.set(snapshot.postulantPapierIncludeQdrogue || false);
     this.triageMedicalRequis.set(snapshot.triageMedicalRequis || false);
 
     if (snapshot.evaluationMedicaleType) {
@@ -255,6 +257,7 @@ export function createFreshSnapshot(this: any, role: 'recruiter' | 'gestionnaire
       collapsedGroups: new Set(),
       forceGeneralReminder: false,
       selectedEmailBankTemplate: '',
+      postulantPapierIncludeQdrogue: false,
       triageMedicalRequis: false,
       inapteMedicalGender: '',
       inapteMedicalName: '',

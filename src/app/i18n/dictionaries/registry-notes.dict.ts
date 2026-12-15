@@ -109,6 +109,8 @@ export const REGISTRY_NOTES_FR: TranslationDictionary = {
   'regNotes.pforClosedAtAdmissionSingle': "le métier {jobs} est fermé à l'admission",
   'regNotes.pforClosedAtAdmissionPlural': "les métiers {jobs} sont fermés à l'admission",
   'regNotes.possibleWaiver': 'Dispense possible',
+  'regNotes.postulantPapierSeaf': 'Étape 1 (en cours) - Postulant papier, courriel SEAF envoyé.',
+  'regNotes.postulantPapierSeafQdrogue': 'Étape 1 (en cours) - Postulant papier, courriel SEAF et QDrogue envoyé.',
 };
 
 export const REGISTRY_NOTES_EN: TranslationDictionary = {
@@ -220,6 +222,8 @@ export const REGISTRY_NOTES_EN: TranslationDictionary = {
   'regNotes.pforClosedAtAdmissionSingle': 'trade {jobs} is closed for admission',
   'regNotes.pforClosedAtAdmissionPlural': 'trades {jobs} are closed for admission',
   'regNotes.possibleWaiver': 'Possible waiver',
+  'regNotes.postulantPapierSeaf': 'Step 1 (In progress) - Paper applicant, SEAF email sent.',
+  'regNotes.postulantPapierSeafQdrogue': 'Step 1 (In progress) - Paper applicant, SEAF and Drug Questionnaire email sent.',
 };
 
 /**

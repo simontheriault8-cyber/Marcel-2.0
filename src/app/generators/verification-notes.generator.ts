@@ -570,6 +570,25 @@ export function computeGeneratedNote(this: any): string {
     );
   }
 
+  // @temporary-portal-offline — Postulant papier (AOR Québec - Recruteur et GD)
+  if (this.selectedEmailBankTemplate() === 'postulant_papier') {
+    const includeQdrogue = typeof this.postulantPapierIncludeQdrogue === 'function' ? this.postulantPapierIncludeQdrogue() : false;
+    const noteKey = includeQdrogue ? 'regNotes.postulantPapierSeafQdrogue' : 'regNotes.postulantPapierSeaf';
+    let note = this.i18n
+      ? this.i18n.t(noteKey)
+      : (isEn
+        ? (includeQdrogue
+          ? "Step 1 (In progress) - Paper applicant, SEAF and Drug Questionnaire email sent."
+          : "Step 1 (In progress) - Paper applicant, SEAF email sent.")
+        : (includeQdrogue
+          ? "Étape 1 (en cours) - Postulant papier, courriel SEAF et QDrogue envoyé."
+          : "Étape 1 (en cours) - Postulant papier, courriel SEAF envoyé."));
+    if (this.triageMedicalRequis()) {
+      note += "\n\n" + (this.i18n ? this.i18n.t('regNotes.medTriageRequired') : (isEn ? "MEDICAL - TRIAGE BY MED CHU REQUIRED" : "MÉDICAL - TRIAGE PAR MED CHU REQUIS"));
+    }
+    return note;
+  }
+
   // 3.55 Vérification dépôt des relevés de notes portail CMR (Volet Recruteur)
   if (this.selectedEmailBankTemplate() === 'verification_depot_releves_cmr') {
     let note = this.i18n

@@ -197,6 +197,7 @@ export const UI_TASKS_GD_FR: TranslationDictionary = {
   'emailBank.demandeSdpmConjointMil': 'Demande SDPM pour conjoint militaire',
   'emailBank.testEsomConfirmation': 'TEST ESOM / Confirmation',
   'emailBank.inapteMedicalOmr': 'Inaptitude médicale (OMR)',
+  'emailBank.postulantPapier': 'Postulant papier (SEAF / QDrogue)',
 
   // Task Details Workspace (Right Side)
   'taskWorkspace.title': 'Documents et motifs de refus',
@@ -251,6 +252,7 @@ export const UI_TASKS_GD_FR: TranslationDictionary = {
   'preview.copyNote': 'Copier Note',
   'preview.copiedOpeningOutlook': "Copié ! Ouverture d'Outlook...",
   'preview.exportToOutlook': 'Exporter vers Outlook',
+  'preview.includeQdrogue': 'Inclure QDrogue',
   'preview.checkGdOptionsPrompt': "Cochez une ou plusieurs options dans le panneau « Construction de courriels » (Partie 1, Partie 2, Partie 1 et 2, Offre d'emploi, etc.) pour générer le courriel au postulant ainsi que la note au registre.",
   'preview.gdInstructionsTitle': 'Instructions pour le gestionnaire de dossier (GD)',
   'preview.navTanInstruction1': 'Mettre en attache le message d’autorisation les opérations (Ops CRFC)',
@@ -466,6 +468,7 @@ export const UI_TASKS_GD_EN: TranslationDictionary = {
   'emailBank.demandeSdpmConjointMil': 'MSPD Request for Military Spouse',
   'emailBank.testEsomConfirmation': 'MOST TEST / Confirmation',
   'emailBank.inapteMedicalOmr': 'Medical Ineligibility (RMO)',
+  'emailBank.postulantPapier': 'Paper Applicant (SEAF / Drug Questionnaire)',
 
   // Task Details Workspace (Right Side)
   'taskWorkspace.title': 'Documents and Rejection Reasons',
@@ -523,6 +526,7 @@ export const UI_TASKS_GD_EN: TranslationDictionary = {
   'preview.copyNote': 'Copy Note',
   'preview.copiedOpeningOutlook': 'Copied! Opening Outlook...',
   'preview.exportToOutlook': 'Export to Outlook',
+  'preview.includeQdrogue': 'Include Drug Q',
   'preview.checkGdOptionsPrompt': 'Check one or more options in the "Email & Note Builder" panel (Part 1, Part 2, Parts 1 & 2, Job Offer, etc.) to generate the applicant email and registry note.',
   'preview.gdInstructionsTitle': 'Instructions for the File Manager (FM)',
   'preview.navTanInstruction1': 'Attach the operations authorization message (CFRC Ops)',

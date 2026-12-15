@@ -450,6 +450,7 @@ export function restartApp(this: any, triggerShared: boolean = true) {
     this.compliantDocKeys.set(new Set());
     this.collapsedGroups.set(new Set());
     this.selectedEmailBankTemplate.set('');
+    this.postulantPapierIncludeQdrogue.set(false);
     this.triageMedicalRequis.set(false);
     this.allTasks.set(
       this.dataService.getTasks(
