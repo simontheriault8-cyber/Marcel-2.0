@@ -32,6 +32,8 @@ import { RoleSelectionComponent } from "./app/components/role-selection.componen
 import { GdDetachmentSelectionComponent } from "./app/components/gd-detachment-selection.component";
 import { FollowUpNoteBuilderComponent } from "./app/components/shared/follow-up-note-builder.component";
 import { UpdateBannerComponent } from "./app/components/shared/update-banner.component";
+import { RecruiterPreviewPanelComponent } from "./app/components/preview/recruiter-preview-panel.component";
+import { GdPreviewPanelComponent } from "./app/components/preview/gd-preview-panel.component";
 import { FollowUpNoteValues } from "./app/models/follow-up-note.models";
 import { createDefaultFollowUpNoteValues } from "./app/data/follow-up-note.data";
 import { AdminAuthService } from "./services/admin-auth.service";
@@ -71,7 +73,7 @@ import { TranslationService } from "./app/i18n";
 @Component({
   selector: "app-root",
   standalone: true,
-  imports: [CommonModule, JobSearchModalComponent, CalendarPickerComponent, CourseSeriesPickerComponent, UnitPickerComponent, TutoMarcelComponent, AdminPortalComponent, ChangelogComponent, AorSelectionComponent, RoleSelectionComponent, GdDetachmentSelectionComponent, FollowUpNoteBuilderComponent, UpdateBannerComponent, FormsModule],
+  imports: [CommonModule, JobSearchModalComponent, CalendarPickerComponent, CourseSeriesPickerComponent, UnitPickerComponent, TutoMarcelComponent, AdminPortalComponent, ChangelogComponent, AorSelectionComponent, RoleSelectionComponent, GdDetachmentSelectionComponent, FollowUpNoteBuilderComponent, UpdateBannerComponent, RecruiterPreviewPanelComponent, GdPreviewPanelComponent, FormsModule],
   template: APP_COMPONENT_TEMPLATE,
   host: { '(document:click)': 'onDocumentClick($event)' },
   styles: [],
@@ -1020,6 +1022,7 @@ export class AppComponent implements OnInit {
   // Email Bank & Reminder State
   selectedEmailBankTemplate = signal<string>("");
   postulantPapierIncludeQdrogue = signal<boolean>(false);
+  postulantPapierMatricule = signal<string>("");
   isEmailBankDropdownOpen = signal<boolean>(false);
 
   forceGeneralReminder = computed(() => this.selectedEmailBankTemplate() === "general_reminder");
@@ -1043,6 +1046,7 @@ export class AppComponent implements OnInit {
     }
     if (this.selectedEmailBankTemplate() !== 'postulant_papier') {
       this.postulantPapierIncludeQdrogue.set(false);
+      this.postulantPapierMatricule.set("");
     }
     this.inapteMedicalAttemptedExport.set(false);
     this.isEmailBankDropdownOpen.set(false);

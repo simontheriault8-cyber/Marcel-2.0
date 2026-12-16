@@ -58,6 +58,7 @@ export interface RoleSnapshot {
   forceGeneralReminder: boolean;
   selectedEmailBankTemplate?: string;
   postulantPapierIncludeQdrogue?: boolean;
+  postulantPapierMatricule?: string;
   triageMedicalRequis?: boolean;
   selectedDossierJobId1: string;
   selectedDossierJobId2: string;

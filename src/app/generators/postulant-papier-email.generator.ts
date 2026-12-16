@@ -19,7 +19,22 @@ function resolveText(ctx: any, key: string, lang: AppLang): string {
   return dict[key] || EMAILS_POSTULANT_PAPIER_FR[key] || key;
 }
 
-function buildSectionPlain(ctx: any, lang: AppLang, includeQdrogue: boolean): string {
+function escapeHtml(text: string): string {
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function getMatricule(ctx: any): string {
+  return typeof ctx?.postulantPapierMatricule === 'function'
+    ? (ctx.postulantPapierMatricule() || '').trim()
+    : '';
+}
+
+function buildSectionPlain(ctx: any, lang: AppLang, includeQdrogue: boolean, matricule: string): string {
   const t = (key: string) => resolveText(ctx, key, lang);
   const introKey = includeQdrogue ? 'postulantPapier.introTwoTasks' : 'postulantPapier.introOneTask';
   const qdUrl = lang === 'en' ? QDROGUE_URL_EN : QDROGUE_URL_FR;
@@ -42,8 +57,9 @@ function buildSectionPlain(ctx: any, lang: AppLang, includeQdrogue: boolean): st
   }
 
   const seafNum = includeQdrogue ? '2' : '1';
+  const matriculeSuffix = matricule ? ` ${matricule}` : '';
   lines.push(
-    `${seafNum}.\t${t('postulantPapier.task2Text')} ${SEAF_QUALTRICS_URL}`,
+    `${seafNum}.\t${t('postulantPapier.task2Text')}${matriculeSuffix}\n\t${SEAF_QUALTRICS_URL}`,
     '',
     t('postulantPapier.closing'),
   );
@@ -51,7 +67,7 @@ function buildSectionPlain(ctx: any, lang: AppLang, includeQdrogue: boolean): st
   return lines.join('\n');
 }
 
-function buildSectionHtml(ctx: any, lang: AppLang, includeQdrogue: boolean): string {
+function buildSectionHtml(ctx: any, lang: AppLang, includeQdrogue: boolean, matricule: string): string {
   const t = (key: string) => resolveText(ctx, key, lang);
   const introKey = includeQdrogue ? 'postulantPapier.introTwoTasks' : 'postulantPapier.introOneTask';
   const qdUrl = lang === 'en' ? QDROGUE_URL_EN : QDROGUE_URL_FR;
@@ -69,7 +85,8 @@ function buildSectionHtml(ctx: any, lang: AppLang, includeQdrogue: boolean): str
     html += `<li style="margin-bottom: 10px;">${t('postulantPapier.task1Prefix')} (<a href="mailto:${QDROGUE_EMAIL}" style="${linkStyle}">${QDROGUE_EMAIL}</a>).<br>${t('postulantPapier.task1LinkPrefix')} <a href="${qdUrl}" target="_blank" style="${linkStyle}">${t('postulantPapier.task1LinkTitle')}</a></li>`;
   }
 
-  html += `<li style="margin-bottom: 10px;">${t('postulantPapier.task2Text')}<br><a href="${SEAF_QUALTRICS_URL}" target="_blank" style="${linkStyle}">${SEAF_QUALTRICS_URL}</a></li>`;
+  const matriculeHtml = matricule ? ` <strong>${escapeHtml(matricule)}</strong>` : '';
+  html += `<li style="margin-bottom: 10px;">${t('postulantPapier.task2Text')}${matriculeHtml}<br><a href="${SEAF_QUALTRICS_URL}" target="_blank" style="${linkStyle}">${SEAF_QUALTRICS_URL}</a></li>`;
   html += `</ol>`;
   html += `<p style="${pStyle}">${t('postulantPapier.closing')}</p>`;
 
@@ -80,28 +97,28 @@ function buildSectionHtml(ctx: any, lang: AppLang, includeQdrogue: boolean): str
 export function getPostulantPapierEmailPlain(this: any): string {
   const isEn = this.i18n?.isEn ? this.i18n.isEn() : (this.i18n?.lang?.() === 'en');
   const includeQdrogue = typeof this.postulantPapierIncludeQdrogue === 'function' ? this.postulantPapierIncludeQdrogue() : false;
+  const matricule = getMatricule(this);
 
-  const frBody = buildSectionPlain(this, 'fr', includeQdrogue);
-  const enBody = buildSectionPlain(this, 'en', includeQdrogue);
+  const frBody = buildSectionPlain(this, 'fr', includeQdrogue, matricule);
+  const enBody = buildSectionPlain(this, 'en', includeQdrogue, matricule);
   const sigFr = this.getSignatureFr();
   const sigEn = this.getSignatureEn();
 
   if (isEn) {
-    const matriculeHeader = resolveText(this, 'postulantPapier.serviceNumberLabel', 'en');
-    return `${matriculeHeader}\n\nUn message en français suivra.\n\n${enBody}\n\n${sigEn}\n\n______________________________________________________________________________\n\n${frBody}\n\n${sigFr}`;
+    return `Un message en français suivra.\n\n${enBody}\n\n${sigEn}\n\n______________________________________________________________________________\n\n${frBody}\n\n${sigFr}`;
   }
 
-  const matriculeHeader = resolveText(this, 'postulantPapier.serviceNumberLabel', 'fr');
-  return `${matriculeHeader}\n\nEnglish message will follow.\n\n${frBody}\n\n${sigFr}\n\n______________________________________________________________________________\n\n${enBody}\n\n${sigEn}`;
+  return `English message will follow.\n\n${frBody}\n\n${sigFr}\n\n______________________________________________________________________________\n\n${enBody}\n\n${sigEn}`;
 }
 
 // @temporary-portal-offline
 export function getPostulantPapierEmailHtml(this: any): string {
   const isEn = this.i18n?.isEn ? this.i18n.isEn() : (this.i18n?.lang?.() === 'en');
   const includeQdrogue = typeof this.postulantPapierIncludeQdrogue === 'function' ? this.postulantPapierIncludeQdrogue() : false;
+  const matricule = getMatricule(this);
 
-  const frBody = buildSectionHtml(this, 'fr', includeQdrogue);
-  const enBody = buildSectionHtml(this, 'en', includeQdrogue);
+  const frBody = buildSectionHtml(this, 'fr', includeQdrogue, matricule);
+  const enBody = buildSectionHtml(this, 'en', includeQdrogue, matricule);
   const sigFr = this.getHtmlSignatureFr();
   const sigEn = this.getHtmlSignatureEn();
 
@@ -109,8 +126,6 @@ export function getPostulantPapierEmailHtml(this: any): string {
 
   let html = `<div style="font-family: Calibri, sans-serif; font-size: 11pt; color: #000;">`;
   if (isEn) {
-    const matriculeHeader = resolveText(this, 'postulantPapier.serviceNumberLabel', 'en');
-    html += `<p style="${pStyle}"><strong>${matriculeHeader}</strong></p>`;
     html += `<p style="${pStyle}"><span style="background-color: yellow;">Un message en français suivra.</span></p>`;
     html += enBody;
     html += `<p style="${pStyle}">${sigEn}</p>`;
@@ -118,8 +133,6 @@ export function getPostulantPapierEmailHtml(this: any): string {
     html += frBody;
     html += `<p style="${pStyle}">${sigFr}</p>`;
   } else {
-    const matriculeHeader = resolveText(this, 'postulantPapier.serviceNumberLabel', 'fr');
-    html += `<p style="${pStyle}"><strong>${matriculeHeader}</strong></p>`;
     html += `<p style="${pStyle}"><span style="background-color: yellow;">English message will follow.</span></p>`;
     html += frBody;
     html += `<p style="${pStyle}">${sigFr}</p>`;

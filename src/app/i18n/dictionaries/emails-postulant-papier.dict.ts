@@ -5,7 +5,6 @@ import { TranslationDictionary } from '../i18n.models';
  * Bilingual dictionary for the temporary Quebec AOR "Postulant papier" email template.
  */
 export const EMAILS_POSTULANT_PAPIER_FR: TranslationDictionary = {
-  'postulantPapier.serviceNumberLabel': 'Numéro de matricule :',
   'postulantPapier.greeting': 'Bonjour,',
   'postulantPapier.thankYouInterest': 'Nous vous remercions de votre intérêt pour les Forces armées canadiennes.',
   'postulantPapier.portalOutage':
@@ -19,13 +18,12 @@ export const EMAILS_POSTULANT_PAPIER_FR: TranslationDictionary = {
   'postulantPapier.task1LinkPrefix': 'Lien vers le formulaire :',
   'postulantPapier.task1LinkTitle': 'Questionnaire sur la consommation de drogues (PDF)',
   'postulantPapier.task2Text':
-    'Votre FDEN, à compléter en cliquant sur le lien fourni. Veuillez vous assurer d’inscrire votre numéro de matricule exactement tel qu’il apparaît ci-dessus.',
+    'Votre FDEN, à compléter en cliquant sur le lien fourni. Veuillez vous assurer d’inscrire votre numéro de matricule tel qu’il apparaît ici :',
   'postulantPapier.closing':
     'Nous vous remercions de votre collaboration et demeurons à votre disposition pour toute question.',
 };
 
 export const EMAILS_POSTULANT_PAPIER_EN: TranslationDictionary = {
-  'postulantPapier.serviceNumberLabel': 'Service Number:',
   'postulantPapier.greeting': 'Hello,',
   'postulantPapier.thankYouInterest': 'Thank you for your interest in the Canadian Armed Forces.',
   'postulantPapier.portalOutage':
@@ -39,7 +37,7 @@ export const EMAILS_POSTULANT_PAPIER_EN: TranslationDictionary = {
   'postulantPapier.task1LinkPrefix': 'Form link:',
   'postulantPapier.task1LinkTitle': 'Drug Use Questionnaire (PDF)',
   'postulantPapier.task2Text':
-    'Your SEAF, to be completed by clicking on the provided link. Please ensure that you enter your Service Number exactly as it appears above.',
+    'Your SEAF, to be completed by clicking on the provided link. Please ensure that you enter your Service Number as it appears here:',
   'postulantPapier.closing':
     'Thank you for your cooperation, and we remain at your disposal should you have any questions.',
 };

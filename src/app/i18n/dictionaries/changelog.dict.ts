@@ -37,6 +37,12 @@ export const CHANGELOG_FR: TranslationDictionary = {
   'changelog.resetFilters': 'Réinitialiser les filtres',
 
   // Changelog Entries (newest first)
+  'changelog.entry.2026_12_16_preview_panels_refactor.title': 'Refactorisation des panneaux Courriel & Note en sous-composants dédiés',
+  'changelog.entry.2026_12_16_preview_panels_refactor.summary': "Découpage des panneaux Courriel & Note (volets Recruteur et Gestionnaire de dossier) et des contrôles d'en-tête « Postulant papier » en sous-composants autonomes pour alléger l'architecture et faciliter la maintenance, sans modification du comportement existant.",
+
+  'changelog.entry.2026_12_16_postulant_papier_matricule_field.title': 'Ajout du champ de numéro de matricule pour le courriel « Postulant papier »',
+  'changelog.entry.2026_12_16_postulant_papier_matricule_field.summary': "Ajout d'un champ « Matricule » dans l'en-tête du panneau Courriel & Note (volets Recruteur et Gestionnaire de dossier, AOR de Québec) afin de remplir automatiquement le numéro de matricule directement dans le point 2 du courriel « Postulant papier », et retrait de la mention en haut du courriel, en français et en anglais.",
+
   'changelog.entry.2026_12_15_pfor_attentes_truthful_note.title': 'Correction de la note au registre en gestion des attentes PFOR',
   'changelog.entry.2026_12_15_pfor_attentes_truthful_note.summary': "Lorsqu'au moins un métier au dossier est en gestion des attentes (PFOR), la note au registre reflète désormais fidèlement la situation réelle de chaque métier au dossier, tout comme le courriel (places disponibles comblées ou traitement fermé pour les métiers en gestion des attentes, ainsi que les motifs d'inadmissibilité réels comme le domaine d'admission au CMR, l'âge, la citoyenneté, les limitations médicales ou les tests supplémentaires pour chaque métier), en français et en anglais.",
 
@@ -183,6 +189,12 @@ export const CHANGELOG_EN: TranslationDictionary = {
   'changelog.resetFilters': 'Reset filters',
 
   // Changelog Entries (newest first)
+  'changelog.entry.2026_12_16_preview_panels_refactor.title': 'Refactored Email & Note preview panels into dedicated sub-components',
+  'changelog.entry.2026_12_16_preview_panels_refactor.summary': 'Split the Email & Note preview panels (Recruiter and File Manager streams) and the “Paper Applicant” header controls into standalone sub-components to streamline the architecture and improve maintainability, with zero change to existing behavior.',
+
+  'changelog.entry.2026_12_16_postulant_papier_matricule_field.title': 'Added Service Number field for the “Paper Applicant” email',
+  'changelog.entry.2026_12_16_postulant_papier_matricule_field.summary': 'Added a “Service No.” field in the header of the Email & Note panel (Recruiter and File Manager streams, Quebec AOR) to automatically populate the service number directly inside item 2 of the “Paper Applicant” email, and removed the service number header from the top of the email, in both French and English.',
+
   'changelog.entry.2026_12_15_pfor_attentes_truthful_note.title': 'Fixed ROTP expectations management registry note accuracy',
   'changelog.entry.2026_12_15_pfor_attentes_truthful_note.summary': 'When at least one occupation on file is in expectations management (ROTP), the registry note now accurately reflects the actual status of each occupation on file just like the email (available positions filled or processing closed for expectations management trades, along with actual ineligibility reasons such as RMC admission stream, age, citizenship, medical limitations, or additional selection tests for each trade), in both French and English.',
 

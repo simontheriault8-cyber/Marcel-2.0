@@ -6,6 +6,22 @@ import { ChangelogEntry } from '../models/changelog.models';
  */
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: '2026_12_16_preview_panels_refactor',
+    date: '2026-12-16',
+    category: 'changed',
+    scope: 'general',
+    titleKey: 'changelog.entry.2026_12_16_preview_panels_refactor.title',
+    summaryKey: 'changelog.entry.2026_12_16_preview_panels_refactor.summary',
+  },
+  {
+    id: '2026_12_16_postulant_papier_matricule_field',
+    date: '2026-12-16',
+    category: 'changed',
+    scope: 'general',
+    titleKey: 'changelog.entry.2026_12_16_postulant_papier_matricule_field.title',
+    summaryKey: 'changelog.entry.2026_12_16_postulant_papier_matricule_field.summary',
+  },
+  {
     id: '2026_12_15_pfor_attentes_truthful_note',
     date: '2026-12-15',
     category: 'fixed',
